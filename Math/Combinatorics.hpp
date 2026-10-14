@@ -1,6 +1,6 @@
-#include "Math/Concepts.hpp"
+#pragma once
 
-template<Field T>
+template<typename T>
 struct Combinatorics {
     vector<T> fac, invfac;
     Combinatorics(int n): fac(n + 1), invfac(n + 1) {

@@ -1,8 +1,6 @@
 #pragma once
 
-#include "Concepts.hpp"
-
-template<Field T>
+template<typename T>
 struct Matrix {
     int n, m;
     vector<valarray<T>> mat;

@@ -2,7 +2,7 @@
 
 #include "Matrix.hpp"
 
-template<Field T>
+template<typename T>
 struct GaussJordan {
     int rank = 0; T det = 1; // UB if n!=m
     Matrix<T> rref, inv;

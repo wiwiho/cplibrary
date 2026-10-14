@@ -4,7 +4,7 @@
 #include "SSSP.hpp"
 
 template<typename T, bool D, typename EW, typename VW>
-requires std::convertible_to<EW, T> && addable<T>
+requires std::convertible_to<EW, T>
 ShortestPathTree<T> dijkstra(const Graph<D, EW, VW> &g, int s) {
     ShortestPathTree<T> sssp(g.n());
     priority_queue<pair<T, int>, vector<pair<T, int>>, greater<>> pq;

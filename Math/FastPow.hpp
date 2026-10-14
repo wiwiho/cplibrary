@@ -1,8 +1,6 @@
 #pragma once
 
-#include "Concepts.hpp"
-
-template<multiplicable T>
+template<typename T>
 T fast_pow(T a, integral auto b, T identity) {
     T ans = move(identity);
     while (b > 0) {
