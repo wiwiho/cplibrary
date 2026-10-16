@@ -1,4 +1,4 @@
-#define PROBLEM "https://judge.yosupo.jp/problem/sort_points_by_argument"
+#define PROBLEM "https://judge.yosupo.jp/problem/static_convex_hull"
 
 #include "Basic/DefaultCode.hpp"
 #include "Geometry/Point.hpp"
