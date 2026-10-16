@@ -1,0 +1,51 @@
+# AGENTS.md
+
+This is a library for competitive programming. Files are expected to be included without any manual modification, so appropriate interface design is important.
+
+## Language and toolchain
+
+- Use C++23. Use `g++-16` to compile.
+- Note that `<bits/stdc++.h>` of `g++-16` does not provide `assert`; `<cassert>` must be included separately.
+
+## Header files
+
+- Header files use the `.hpp` extension and start with `#pragma once`.
+- A header file may assume the file including it has `#include <cassert>` and `#include <bits/stdc++.h>`, but neither `using namespace std` nor `#include "Basic/DefaultCode.hpp"`.
+- Do not rely on any other macro or alias from `Basic/DefaultCode.hpp` either (e.g. `ll`, `pii`, `iter`, `pb`, `StarBurstStream`).
+- Qualify every standard library name with `std::`. Be careful with math functions such as `abs` and `sqrt`: an unqualified call may silently resolve to the C version in the global namespace (e.g. `::abs(int)` truncates `long long`).
+- Include other headers of this library by a path relative to the current file (e.g. `#include "Point.hpp"`) or to the repository root (e.g. `#include "Basic/Type.hpp"`).
+- Files in `Basic/` (`DefaultCode.hpp`, `template.cpp`, `Debug.hpp`) are the contest template, not library headers, so the rules above do not apply to them.
+
+## Design
+
+- Prefer templates rather than inheritance.
+- Clear template type requirements are good (use `requires` or concepts), but avoid unnecessary and over-complicated template metaprogramming. Use it only if it enhances readability.
+- Prefer range algorithms such as `std::ranges::sort` rather than `std::sort`.
+- Keep the code short and readable; it may be copied into a contest submission.
+
+## Style
+
+- Indent with 4 spaces.
+- Types use `PascalCase`; functions and variables use `snake_case`. The only exception is `DSU::findDSU` and `DSU::unionDSU` in `DataStructure/DSU.hpp`; keep them as they are.
+- Constructor parameters that would shadow a member use a leading underscore (e.g. `DSU(int _n): n(_n)`).
+- Comments are in plain English and kept short. Add one only when the behavior is not obvious from the code (e.g. ordering of the output, edge cases, preconditions).
+
+## Geometry
+
+- Points are `Point<T, eps, MulT>` (`Geometry/Point.hpp`). `T` is the coordinate type, `eps` the tolerance, and `MulT` the type of products such as `dot` and `cross` (e.g. `Point<int, 0, long long>`).
+- Compare with `P::sign` and `P::cmp` instead of raw comparisons, so that `eps` is respected.
+- Functions that produce non-exact results take a `Ret` template parameter (default `DefaultFloat<T>`). Use `eps_for<Ret, T, eps>` to choose the eps of the returned point type.
+- Prefer integer coordinates when exact results are not needed.
+
+## Tests
+
+- Tests are verified with [online-judge-verify-helper](https://github.com/online-judge-tools/verification-helper): `oj-verify run <files>`. The compiler and flags are set in `.verify-helper/config.toml`.
+- Library Checker tests live in `test/library_checker/<category>/<problem>.test.cpp`, where `<category>` and `<problem>` follow the directory names of [library-checker-problems](https://github.com/yosupo06/library-checker-problems) (e.g. `geo/static_convex_hull`).
+- Tests for judges that oj-verify cannot run (e.g. CSES) live in `test/<judge>/` and add `#define IGNORE`.
+- Each test starts with `#define PROBLEM "<url>"`, then the library headers are included.
+- Every test must `#include <cassert>` and `#include <bits/stdc++.h>` (in this order, before the library headers), even if it does not use `assert` itself.
+- Tests must not use `using namespace std` and must not include `Basic/DefaultCode.hpp`.
+
+## Git
+
+- Commit messages follow Conventional Commits (e.g. `feat: ...`, `refactor: ...`, `test: ...`, `chore: ...`).
