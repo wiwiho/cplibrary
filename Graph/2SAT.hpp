@@ -3,7 +3,7 @@
 
 struct SAT {
     int n;
-    vector<bool> istrue;
+    std::vector<bool> istrue;
     Graph<true> g;
     SAT(int _n): n(_n), istrue(n + n), g(n + n) {}
     int neg(int a) {

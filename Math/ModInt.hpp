@@ -2,7 +2,7 @@
 
 #include "FastPow.hpp"
 
-template<signed_integral T, auto MOD>
+template<std::signed_integral T, auto MOD>
 struct ModInt {
     using V = std::conditional_t<(sizeof(T) <= 4), long long, __int128>;
     T val;
@@ -22,10 +22,10 @@ struct ModInt {
     ModInt &operator/=(ModInt rhs) { return val = val * V(rhs.inv().val) % MOD, *this; }
     ModInt pow(auto b) const { return fast_pow(*this, b, ModInt(1)); }
     ModInt inv() const { return pow(MOD - 2); }
-    friend ostream &operator<<(ostream &o, const ModInt &v) {
+    friend std::ostream &operator<<(std::ostream &o, const ModInt &v) {
         return o << v.val;
     }
-    friend istream &operator>>(istream &i, ModInt &v) {
+    friend std::istream &operator>>(std::istream &i, ModInt &v) {
         T tmp;
         i >> tmp;
         v = ModInt(tmp);

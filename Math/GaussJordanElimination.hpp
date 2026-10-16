@@ -6,7 +6,7 @@ template<typename T>
 struct GaussJordan {
     int rank = 0; T det = 1; // UB if n!=m
     Matrix<T> rref, inv;
-    vector<int> cols;
+    std::vector<int> cols;
     GaussJordan(const Matrix<T> &_rref, bool compute_inv = false): 
             rref(_rref), inv(compute_inv ? Matrix<T>::identity(rref.n) : 0) {
         if (rref.mat.empty()) return;
@@ -34,7 +34,7 @@ struct GaussJordan {
             mul_row(rank, T(1) / rref[rank][i]);
             for (int j = 0; j < n; j++)
                 if (j != rank) minus_row(j, rank, rref[j][i]);
-            cols.pb(i); rank++;
+            cols.emplace_back(i); rank++;
         }
         if (rank < n) det = T(0);
     }

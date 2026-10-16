@@ -1,10 +1,10 @@
 struct TreeTools {
     int n, lg;
-    vector<vector<int>> g;
-    vector<vector<int>> anc;
-    vector<int> in, out, dpt, par;
+    std::vector<std::vector<int>> g;
+    std::vector<std::vector<int>> anc;
+    std::vector<int> in, out, dpt, par;
     explicit TreeTools(int _n): 
-            n(_n), lg(__lg(n) + 1), g(n) {
+            n(_n), lg(std::__lg(n) + 1), g(n) {
     }
     void add_edge(int x, int y) {
         g[x].emplace_back(y);
@@ -32,7 +32,7 @@ struct TreeTools {
             if (par[i] == -1) dfs1(dfs1, i, i);
     }
     void build_anc() {
-        anc.assign(lg, vector<int>(n));
+        anc.assign(lg, std::vector<int>(n));
         anc[0] = par;
         for (int i = 0; i < n; i++) if (anc[0][i] == -1) anc[0][i] = i;
         for (int i = 1; i < lg; i++)
@@ -49,7 +49,7 @@ struct TreeTools {
         return anc[0][a];
     }
     int jump(int v, int x) {
-        x = min(x, n);
+        x = std::min(x, n);
         for (int i = 0; i < lg; i++)
             if (1 << i & x)
                 v = anc[i][v];

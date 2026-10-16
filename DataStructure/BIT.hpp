@@ -1,11 +1,11 @@
 #pragma once
 
-template<typename T, typename Op = plus<>>
+template<typename T, typename Op = std::plus<>>
 struct BIT {
     int n;
     T identity;
     Op op;
-    vector<T> bit;
+    std::vector<T> bit;
     static int lowbit(int x) {
         return x & -x;
     }

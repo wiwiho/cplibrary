@@ -14,11 +14,11 @@ struct Point {
     static int sign(auto x) { return (x > eps) - (x < -eps); }
     static int cmp(auto x, auto y) { return sign(x - y); }
 
-    friend ostream &operator<<(ostream &o, const Point &p) {
+    friend std::ostream &operator<<(std::ostream &o, const Point &p) {
         return o << '(' << p.x << ',' << p.y << ')';
     }
 
-    friend strong_ordering operator<=>(const Point &a, const Point &b) {
+    friend std::strong_ordering operator<=>(const Point &a, const Point &b) {
         if (auto res = cmp(a.x, b.x); res != 0)
             return res <=> 0;
         return cmp(a.y, b.y) <=> 0;
@@ -66,7 +66,7 @@ struct Point {
 
     template<typename Ret = DefaultFloat<T>>
     friend Ret abs(const Point &a) {
-        return sqrt(static_cast<Ret>(abs2(a))); 
+        return std::sqrt(static_cast<Ret>(abs2(a))); 
     }
     template<typename Ret = DefaultFloat<T>>
     friend Ret dist(const Point &a, const Point &b) {
@@ -101,11 +101,11 @@ struct Point {
     }
     template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
     friend Point<Ret, _eps, _MulT> rotate(const Point &p, Ret ang) {
-        return Point<Ret, _eps, _MulT>(Ret(p.x) * cos(ang) - Ret(p.y) * sin(ang), Ret(p.x) * sin(ang) + Ret(p.y) * cos(ang));
+        return Point<Ret, _eps, _MulT>(Ret(p.x) * std::cos(ang) - Ret(p.y) * std::sin(ang), Ret(p.x) * std::sin(ang) + Ret(p.y) * std::cos(ang));
     }
     template<typename Ret = DefaultFloat<T>>
     friend Ret angle(const Point &p) {
-        return atan2(Ret(p.y), Ret(p.x));
+        return std::atan2(Ret(p.y), Ret(p.x));
     }
 
     friend bool _between_angle(const Point &o, const Point &a, const Point &b, const Point &p, int strict) {

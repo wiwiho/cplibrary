@@ -7,7 +7,7 @@ template<typename T, bool D, typename EW, typename VW>
 requires std::convertible_to<EW, T>
 ShortestPathTree<T> dijkstra(const Graph<D, EW, VW> &g, int s) {
     ShortestPathTree<T> sssp(g.n());
-    priority_queue<pair<T, int>, vector<pair<T, int>>, greater<>> pq;
+    std::priority_queue<std::pair<T, int>, std::vector<std::pair<T, int>>, std::greater<>> pq;
     auto relax = [&](int u, T w, int f, int fedge) {
         if (sssp.relax(u, w, f, fedge))
             pq.emplace(w, u);

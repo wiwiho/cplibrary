@@ -1,24 +1,26 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/matrix_rank"
 
-#include "Basic/DefaultCode.hpp"
+#include <cassert>
+#include <bits/stdc++.h>
 #include "Math/ModInt.hpp"
 #include "Math/GaussJordanElimination.hpp"
 
 int main(){
-    StarBurstStream;
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(0);
 
     int n, m;
-    cin >> n >> m;
+    std::cin >> n >> m;
 
-    const ll MOD = 998244353;
-    using modint = ModInt<ll, MOD>;
+    const long long MOD = 998244353;
+    using modint = ModInt<long long, MOD>;
     using matrix = Matrix<modint>;
 
     matrix a(n, m);
     for (int i = 0; i < n; i++)
         for (int j = 0; j < m; j++)
-            cin >> a[i][j];
+            std::cin >> a[i][j];
     GaussJordan elim(a);
-    cout << elim.rank << "\n";
+    std::cout << elim.rank << "\n";
 
 }

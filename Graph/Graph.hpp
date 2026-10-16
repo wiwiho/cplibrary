@@ -4,24 +4,24 @@
 
 template<typename EdgeWeight = void>
 struct GraphEdge {
-    static constexpr bool has_edge_weight = !is_void_v<EdgeWeight>;
+    static constexpr bool has_edge_weight = !std::is_void_v<EdgeWeight>;
     int from, to;
-    [[no_unique_address]] conditional_t<has_edge_weight, EdgeWeight, Empty> weight;
+    [[no_unique_address]] std::conditional_t<has_edge_weight, EdgeWeight, Empty> weight;
     GraphEdge() {}
     GraphEdge(int u, int v): from(u), to(v) {}
     GraphEdge(int u, int v, const auto &w) requires has_edge_weight : from(u), to(v), weight(w) {}
     GraphEdge reversed() const {
         GraphEdge res = *this;
-        swap(res.from, res.to);
+        std::swap(res.from, res.to);
         return res;
     }
-    template<size_t I>
+    template<std::size_t I>
     decltype(auto) get() const {
         if constexpr (I == 0) return from;
         else if constexpr (I == 1) return to;
         else return weight;
     }
-    friend ostream &operator<<(ostream &o, const GraphEdge &e) {
+    friend std::ostream &operator<<(std::ostream &o, const GraphEdge &e) {
         if constexpr (has_edge_weight) return o << '(' << e.from << ',' << e.to << ',' << e.weight << ')';
         else return o << '(' << e.from << ',' << e.to << ')';
     }
@@ -40,13 +40,13 @@ namespace std { // for structured binding only
 
 template<bool directed = true, typename EdgeWeight = void, typename VertexWeight = void>
 struct Graph {
-    static constexpr bool has_edge_weight = !is_void_v<EdgeWeight>;
-    static constexpr bool has_vertex_weight = !is_void_v<VertexWeight>;
+    static constexpr bool has_edge_weight = !std::is_void_v<EdgeWeight>;
+    static constexpr bool has_vertex_weight = !std::is_void_v<VertexWeight>;
     using Edge = GraphEdge<EdgeWeight>;
 
-    vector<vector<pair<int, int>>> g;
-    vector<Edge> edges;
-    [[no_unique_address]] conditional_t<has_vertex_weight, vector<VertexWeight>, Empty> vertex_weight;
+    std::vector<std::vector<std::pair<int, int>>> g;
+    std::vector<Edge> edges;
+    [[no_unique_address]] std::conditional_t<has_vertex_weight, std::vector<VertexWeight>, Empty> vertex_weight;
     Graph(int _n = 0): g(_n) {
         if constexpr (has_vertex_weight) vertex_weight.resize(_n);
     }
@@ -82,20 +82,20 @@ struct Graph {
         edges.pop_back();
     }
 
-    const vector<pair<int, int>> &operator[](int v) const {
+    const std::vector<std::pair<int, int>> &operator[](int v) const {
         return g[v];
     }
 
-    vector<int> in_degree() const {
-        vector<int> res(n());
+    std::vector<int> in_degree() const {
+        std::vector<int> res(n());
         for (auto &e : edges) {
             if constexpr (!directed) res[e.from]++;
             res[e.to]++;
         }
         return res;
     }
-    vector<int> out_degree() const {
-        vector<int> res(n());
+    std::vector<int> out_degree() const {
+        std::vector<int> res(n());
         for (auto &e : edges) {
             if constexpr (!directed) res[e.to]++;
             res[e.from]++;
@@ -113,7 +113,7 @@ struct Graph {
         return res;
     }
 
-    Graph<true, EdgeWeight, VertexWeight> oriented(const vector<int> &rk) const requires (!directed) {
+    Graph<true, EdgeWeight, VertexWeight> oriented(const std::vector<int> &rk) const requires (!directed) {
         Graph<true, EdgeWeight, VertexWeight> res(n());
         for (auto &e : edges)
             if (rk[e.from] < rk[e.to]) res.add_edge(e);
@@ -121,10 +121,10 @@ struct Graph {
         return res;
     }
 
-    Graph induced(const vector<int> &subset) const {
-        vector<int> idx(n(), -1);
+    Graph induced(const std::vector<int> &subset) const {
+        std::vector<int> idx(n(), -1);
         for (int cnt = 0; int i : subset) idx[i] = cnt++;
-        Graph res(ssize(subset));
+        Graph res(std::ssize(subset));
         for (auto e : edges) {
             e.from = idx[e.from], e.to = idx[e.to];
             if (e.to == -1 || e.from == -1) continue;

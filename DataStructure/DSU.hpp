@@ -2,9 +2,9 @@
 
 struct DSU {
     int n;
-    vector<int> dsu, sz;
+    std::vector<int> dsu, sz;
     explicit DSU(int _n): n(_n), dsu(n), sz(n, 1) {
-        iota(dsu.begin(), dsu.end(), 0);
+        std::iota(dsu.begin(), dsu.end(), 0);
     }
     int findDSU(int a) {
         if (dsu[a] != a) dsu[a] = findDSU(dsu[a]);
@@ -14,7 +14,7 @@ struct DSU {
         a = findDSU(a);
         b = findDSU(b);
         if (a == b) return false;
-        if (sz[a] < sz[b]) swap(a, b);
+        if (sz[a] < sz[b]) std::swap(a, b);
         dsu[b] = a;
         sz[a] += sz[b];
         return true;

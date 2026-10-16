@@ -12,7 +12,7 @@ struct Line {
     Line() {}
     Line(const P &_a, const P &_b): a(_a), b(_b) {}
 
-    friend ostream &operator<<(ostream &o, const Line &ln) {
+    friend std::ostream &operator<<(std::ostream &o, const Line &ln) {
         return o << ln.a << "--" << ln.b;
     }
 
@@ -42,7 +42,7 @@ struct Line {
     template<typename Ret = DefaultFloat<T>>
     friend Ret point_to_line_dist(const P &p, const Line &l) {
         if (l.a == l.b) { return dist<Ret>(p, l.a); }
-        return abs(cross(l.a - l.b, l.a - p)) / abs<Ret>(l.direction());
+        return std::abs(cross(l.a - l.b, l.a - p)) / abs<Ret>(l.direction());
     }
 
     friend int side(const P &p, const Line &l) {
@@ -70,8 +70,8 @@ struct Line {
     }
 
     static bool overlap(auto l1, auto r1, auto l2, auto r2) {
-        if (l1 > r1) { swap(l1, r1); }
-        if (l2 > r2) { swap(l2, r2); }
+        if (l1 > r1) { std::swap(l1, r1); }
+        if (l2 > r2) { std::swap(l2, r2); }
         return P::cmp(r1, l2) != -1 && P::cmp(r2, l1) != -1;
     }
     friend bool seg_intersect(const Line &l1, const Line &l2) {
@@ -95,12 +95,12 @@ struct Line {
         auto d = l.direction();
         if (P::sign(dot(p - l.a, d)) >= 0 && P::sign(dot(p - l.b, d)) <= 0)
             return point_to_line_dist<Ret>(p, l);
-        return min(dist<Ret>(p, l.a), dist<Ret>(p, l.b));
+        return std::min(dist<Ret>(p, l.a), dist<Ret>(p, l.b));
     }
     template<typename Ret = DefaultFloat<T>>
     friend Ret seg_dist(const Line &l1, const Line &l2) {
         if (seg_intersect(l1, l2)) { return Ret(0); }
-        return min({point_to_seg_dist<Ret>(l1.a, l2), point_to_seg_dist<Ret>(l1.b, l2),
+        return std::min({point_to_seg_dist<Ret>(l1.a, l2), point_to_seg_dist<Ret>(l1.b, l2),
                     point_to_seg_dist<Ret>(l2.a, l1), point_to_seg_dist<Ret>(l2.b, l1)});
     }
 };

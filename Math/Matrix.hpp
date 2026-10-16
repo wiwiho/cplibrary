@@ -3,14 +3,14 @@
 template<typename T>
 struct Matrix {
     int n, m;
-    vector<valarray<T>> mat;
-    Matrix(int _n = 0, int _m = 0): n(_n), m(_m), mat(n, valarray(T(0), m)) {}
-    Matrix(initializer_list<initializer_list<T>> list) {
+    std::vector<std::valarray<T>> mat;
+    Matrix(int _n = 0, int _m = 0): n(_n), m(_m), mat(n, std::valarray(T(0), m)) {}
+    Matrix(std::initializer_list<std::initializer_list<T>> list) {
         n = list.size();
         m = n > 0 ? list.begin()->size() : 0;
         mat.reserve(n);
         for (const auto &row : list) {
-            assert(ssize(row) == m);
+            assert(std::ssize(row) == m);
             mat.emplace_back(row);
         }
     }
@@ -20,7 +20,7 @@ struct Matrix {
         return res;
     }
     static Matrix zero(int n, int m) { return Matrix(n, m); }
-    valarray<T> &operator[](int i) {
+    std::valarray<T> &operator[](int i) {
         return mat[i];
     }
     Matrix operator*(const Matrix &rhs) const {

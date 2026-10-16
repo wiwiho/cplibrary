@@ -1,18 +1,19 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/jump_on_tree"
 
-#include "Basic/DefaultCode.hpp"
+#include <bits/stdc++.h>
 #include "Graph/TreeTools.hpp"
 
 int main(){
-    StarBurstStream;
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(0);
     
     int n, q;
-    cin >> n >> q;
+    std::cin >> n >> q;
 
     TreeTools tree(n);
     for (int i = 0; i < n - 1; i++) {
         int u, v;
-        cin >> u >> v;
+        std::cin >> u >> v;
         tree.add_edge(u, v);
     }
     tree.build_tree();
@@ -27,8 +28,8 @@ int main(){
     };
     while (q--) {
         int u, v, i;
-        cin >> u >> v >> i;
-        cout << query(u, v, i) << "\n";
+        std::cin >> u >> v >> i;
+        std::cout << query(u, v, i) << "\n";
     }
 
 }

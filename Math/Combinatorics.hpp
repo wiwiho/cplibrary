@@ -2,7 +2,7 @@
 
 template<typename T>
 struct Combinatorics {
-    vector<T> fac, invfac;
+    std::vector<T> fac, invfac;
     Combinatorics(int n): fac(n + 1), invfac(n + 1) {
         fac[0] = invfac[0] = T(1);
         for (int i = 1; i <= n; i++)

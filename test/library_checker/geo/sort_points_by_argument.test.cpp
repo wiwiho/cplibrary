@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/sort_points_by_argument"
 
-#include "Basic/DefaultCode.hpp"
+#include <bits/stdc++.h>
 #include "Geometry/Point.hpp"
 
 using Pt = Point<long long>;
@@ -13,20 +13,21 @@ int group(const Pt &p) {
 }
 
 int main(){
-    StarBurstStream;
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(0);
 
     int n;
-    cin >> n;
+    std::cin >> n;
 
-    vector<Pt> pts(n);
-    for (int i = 0; i < n; i++) cin >> pts[i].x >> pts[i].y;
+    std::vector<Pt> pts(n);
+    for (int i = 0; i < n; i++) std::cin >> pts[i].x >> pts[i].y;
 
-    ranges::sort(pts, [&](const Pt &a, const Pt &b){
+    std::ranges::sort(pts, [&](const Pt &a, const Pt &b){
         if (int A = group(a), B = group(b); A != B)
             return A < B;
         return cross(a, b) > 0;
     });
 
-    for (auto p : pts) cout << p.x << " " << p.y << "\n";
+    for (auto p : pts) std::cout << p.x << " " << p.y << "\n";
 
 }
