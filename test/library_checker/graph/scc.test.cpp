@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/scc"
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Graph/SCC.hpp"
 

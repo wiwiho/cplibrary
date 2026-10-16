@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/static_convex_hull"
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Geometry/Point.hpp"
 #include "Geometry/ConvexHull.hpp"

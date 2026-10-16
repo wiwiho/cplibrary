@@ -1,6 +1,7 @@
 #define PROBLEM "https://cses.fi/problemset/task/2195"
 #define IGNORE
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Geometry/Point.hpp"
 #include "Geometry/ConvexHull.hpp"

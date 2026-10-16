@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/sort_points_by_argument"
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Geometry/Point.hpp"
 

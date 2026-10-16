@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/two_sat"
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Graph/2SAT.hpp"
 

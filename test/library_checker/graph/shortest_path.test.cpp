@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/shortest_path"
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Graph/Dijkstra.hpp"
 

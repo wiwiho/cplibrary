@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/jump_on_tree"
 
+#include <cassert>
 #include <bits/stdc++.h>
 #include "Graph/TreeTools.hpp"
 
