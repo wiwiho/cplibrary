@@ -33,7 +33,7 @@ This is a library for competitive programming. Files are expected to be included
 ## Geometry
 
 - Points are `Point<T, eps, MulT>` (`Geometry/Point.hpp`). `T` is the coordinate type, `eps` the tolerance, and `MulT` the type of products such as `dot` and `cross` (e.g. `Point<int, 0, long long>`).
-- Compare with `P::sign` and `P::cmp` instead of raw comparisons, so that `eps` is respected.
+- Compare with `Pt::sign` and `Pt::cmp` instead of raw comparisons, so that `eps` is respected.
 - Functions that produce non-exact results take a `Ret` template parameter (default `DefaultFloat<T>`). Use `eps_for<Ret, T, eps>` to choose the eps of the returned point type.
 - Prefer integer coordinates when exact results are not needed.
 

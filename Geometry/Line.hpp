@@ -5,18 +5,20 @@
 
 template<typename T, T eps = default_eps<T>, typename MulT = T>
 struct Line {
-    using P = Point<T, eps, MulT>;
+    using Pt = Point<T, eps, MulT>;
+    using value_type = T;
+    static constexpr T eps_val = eps;
     
-    P a, b;
+    Pt a, b;
     
     Line() {}
-    Line(const P &_a, const P &_b): a(_a), b(_b) {}
+    Line(const Pt &_a, const Pt &_b): a(_a), b(_b) {}
 
     friend std::ostream &operator<<(std::ostream &o, const Line &ln) {
         return o << ln.a << "--" << ln.b;
     }
 
-    P direction() const {
+    Pt direction() const {
         return b - a;
     }
 
@@ -28,24 +30,24 @@ struct Line {
     }
 
     template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
-    friend Point<Ret, _eps, _MulT> projection(const P &p, const Line &l) {
+    friend Point<Ret, _eps, _MulT> projection(const Pt &p, const Line &l) {
         using RetP = Point<Ret, _eps, _MulT>;
         auto d = l.direction();
         return RetP(l.a) + RetP(d) * (Ret(dot(p - l.a, d)) / Ret(abs2(d)));
     }
     template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
-    friend Point<Ret, _eps, _MulT> reflection(const P &p, const Line &l) {
+    friend Point<Ret, _eps, _MulT> reflection(const Pt &p, const Line &l) {
         using RetP = Point<Ret, _eps, _MulT>;
         return projection<Ret, _eps, _MulT>(p, l) * Ret(2) - RetP(p);
     }
 
     template<typename Ret = DefaultFloat<T>>
-    friend Ret point_to_line_dist(const P &p, const Line &l) {
+    friend Ret point_to_line_dist(const Pt &p, const Line &l) {
         if (l.a == l.b) { return dist<Ret>(p, l.a); }
         return std::abs(cross(l.a - l.b, l.a - p)) / abs<Ret>(l.direction());
     }
 
-    friend int side(const P &p, const Line &l) {
+    friend int side(const Pt &p, const Line &l) {
         return ori(l.a, l.b, p);
     }
 
@@ -59,20 +61,20 @@ struct Line {
 
     // l <= r is not explicitly required
     static bool between(auto m, auto l, auto r) {
-        return P::cmp(l, m) == 0 || P::cmp(m, r) == 0 || (l < m) != (r < m);
+        return Pt::cmp(l, m) == 0 || Pt::cmp(m, r) == 0 || (l < m) != (r < m);
     }
-    friend bool point_on_seg(const P &p, const Line &l) {
+    friend bool point_on_seg(const Pt &p, const Line &l) {
         return side(p, l) == 0 && between(p.x, l.a.x, l.b.x) && between(p.y, l.a.y, l.b.y);
     }
-    friend bool point_strictly_on_seg(const P &p, const Line &l) {
+    friend bool point_strictly_on_seg(const Pt &p, const Line &l) {
         auto d = l.direction();
-        return side(p, l) == 0 && P::sign(dot(p - l.a, d)) * P::sign(dot(p - l.b, d)) < 0;
+        return side(p, l) == 0 && Pt::sign(dot(p - l.a, d)) * Pt::sign(dot(p - l.b, d)) < 0;
     }
 
     static bool overlap(auto l1, auto r1, auto l2, auto r2) {
         if (l1 > r1) { std::swap(l1, r1); }
         if (l2 > r2) { std::swap(l2, r2); }
-        return P::cmp(r1, l2) != -1 && P::cmp(r2, l1) != -1;
+        return Pt::cmp(r1, l2) != -1 && Pt::cmp(r2, l1) != -1;
     }
     friend bool seg_intersect(const Line &l1, const Line &l2) {
         return overlap(l1.a.x, l1.b.x, l2.a.x, l2.b.x) && overlap(l1.a.y, l1.b.y, l2.a.y, l2.b.y) &&
@@ -86,14 +88,14 @@ struct Line {
     }
     // parallel or intersect at source doesn't count
     friend bool ray_intersect(const Line &l1, const Line &l2) {
-        int x = P::sign(cross(l1.direction(), l2.direction()));
+        int x = Pt::sign(cross(l1.direction(), l2.direction()));
         return x == 0 ? false : side(l1.a, l2) == x && side(l2.a, l1) == -x;
     }
 
     template<typename Ret = DefaultFloat<T>>
-    friend Ret point_to_seg_dist(const P &p, const Line &l) {
+    friend Ret point_to_seg_dist(const Pt &p, const Line &l) {
         auto d = l.direction();
-        if (P::sign(dot(p - l.a, d)) >= 0 && P::sign(dot(p - l.b, d)) <= 0)
+        if (Pt::sign(dot(p - l.a, d)) >= 0 && Pt::sign(dot(p - l.b, d)) <= 0)
             return point_to_line_dist<Ret>(p, l);
         return std::min(dist<Ret>(p, l.a), dist<Ret>(p, l.b));
     }
