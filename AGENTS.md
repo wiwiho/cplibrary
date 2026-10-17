@@ -41,6 +41,7 @@ This is a library for competitive programming. Files are expected to be included
 
 - Tests are verified with [online-judge-verify-helper](https://github.com/online-judge-tools/verification-helper): `oj-verify run <files>`. The compiler and flags are set in `.verify-helper/config.toml`.
 - Library Checker tests live in `test/library_checker/<category>/<problem>.test.cpp`, where `<category>` and `<problem>` follow the directory names of [library-checker-problems](https://github.com/yosupo06/library-checker-problems) (e.g. `geo/static_convex_hull`).
+- AOJ tests live in `test/aoj/<problem id>_<problem name>.test.cpp` (e.g. `test/aoj/CGL_7_A_intersection_of_circles.test.cpp`). Add `#define ERROR <tolerance>` for problems with floating-point output.
 - Tests for judges that oj-verify cannot run (e.g. CSES) live in `test/<judge>/` and add `#define IGNORE`.
 - Each test starts with `#define PROBLEM "<url>"`, then the library headers are included.
 - Every test must `#include <cassert>` and `#include <bits/stdc++.h>` (in this order, before the library headers), even if it does not use `assert` itself.
