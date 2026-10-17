@@ -8,6 +8,8 @@ struct Line {
     using Pt = Point<T, eps, MulT>;
     using value_type = T;
     using mul_type = MulT;
+    // holds the product of two cross products
+    using wide_mul_type = std::conditional_t<std::integral<T>, WideInt<MulT>, MulT>;
     static constexpr T eps_val = eps;
     
     Pt a, b;
@@ -58,6 +60,18 @@ struct Line {
         using RetP = Point<Ret, _eps, _MulT>;
         auto d1 = l1.direction(), d2 = l2.direction();
         return RetP(l1.a) - RetP(d1) * (Ret(cross(d2, l1.a - l2.a)) / Ret(cross(d2, d1)));
+    }
+    // side of the intersection of l1 and l2 relative to l, without computing the intersection
+    // l1 and l2 shouldn't be parallel, _MulT should hold the product of two cross products
+    template<typename _MulT = wide_mul_type>
+    friend int intersection_side(const Line &l1, const Line &l2, const Line &l) {
+        auto area_pair = [](const Line &a, const Line &b) {
+            return std::pair(cross(a.direction(), b.a - a.a), cross(a.direction(), b.b - a.a));
+        };
+        auto [a02x, a02y] = area_pair(l, l2);
+        auto [a12x, a12y] = area_pair(l1, l2);
+        if (Pt::cmp(a12x, a12y) < 0) a12x *= -1, a12y *= -1;
+        return Pt::cmp(_MulT(a02y) * _MulT(a12x), _MulT(a02x) * _MulT(a12y));
     }
 
     // l <= r is not explicitly required
