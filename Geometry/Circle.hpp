@@ -78,7 +78,7 @@ struct Circle {
         using RetP = Point<Ret, _eps, _MulT>;
         int type = count_common_tangents(c1, c2);
         if (type == 0 || type == 4) return {};
-        Ret r1 = c1.r, r2 = c2.r;
+        Ret r1(c1.r), r2(c2.r);
         Ret d = std::clamp(dist<Ret>(c1.o, c2.o), std::abs(r1 - r2), r1 + r2);
         Ret y = (r1 * r1 + d * d - r2 * r2) / (2 * d);
         Ret x = std::sqrt(std::max(r1 * r1 - y * y, Ret(0)));
@@ -140,7 +140,7 @@ struct Circle {
         auto angle = [](const RetP &u, const RetP &v) {
             return std::atan2(Ret(cross(u, v)), Ret(dot(u, v)));
         };
-        Ret r = c.r;
+        Ret r(c.r);
         RetP p1(a - c.o), p2(b - c.o);
         auto v = circle_line_intersection<Ret, _eps, _MulT>(Circle<Ret, _eps, _MulT>(RetP(), r), Line<Ret, _eps, _MulT>(p1, p2));
         if (v.empty()) return r * r * angle(p1, p2) / 2;
@@ -160,7 +160,7 @@ struct Circle {
         int type = count_common_tangents(c1, c2);
         if (type >= 3) return 0;
         if (type <= 1) {
-            Ret r = std::min(c1.r, c2.r);
+            Ret r(std::min(c1.r, c2.r));
             return r * r * std::numbers::pi_v<Ret>;
         }
         Ret d = dist<Ret>(c1.o, c2.o);
@@ -169,7 +169,7 @@ struct Circle {
             Ret alpha = std::acos(std::clamp((r2 * r2 + d * d - r1 * r1) / (2 * r2 * d), Ret(-1), Ret(1)));
             return r2 * r2 * (alpha - std::sin(alpha) * std::cos(alpha));
         };
-        return segment(c1.r, c2.r) + segment(c2.r, c1.r);
+        return segment(Ret(c1.r), Ret(c2.r)) + segment(Ret(c2.r), Ret(c1.r));
     }
 };
 

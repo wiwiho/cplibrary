@@ -45,7 +45,7 @@ struct Line {
     template<typename Ret = DefaultFloat<T>>
     friend Ret point_to_line_dist(const Pt &p, const Line &l) {
         if (l.a == l.b) { return dist<Ret>(p, l.a); }
-        return std::abs(cross(l.a - l.b, l.a - p)) / abs<Ret>(l.direction());
+        return std::abs(Ret(cross(l.a - l.b, l.a - p))) / abs<Ret>(l.direction());
     }
 
     friend int side(const Pt &p, const Line &l) {

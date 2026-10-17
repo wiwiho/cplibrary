@@ -5,7 +5,7 @@ using DefaultFloat = std::conditional_t<std::is_floating_point_v<T>, T, double>;
 
 template<typename T>
 inline constexpr T default_eps = []() {
-    if constexpr (std::integral<T>)
+    if constexpr (!std::is_floating_point_v<T>)
         return T(0);
     else if constexpr (std::is_same_v<T, float>)
         return T(1e-6);
@@ -21,7 +21,12 @@ inline constexpr T default_eps = []() {
 
 // eps for Ret, reuse eps if Ret is the same as T
 template<typename Ret, typename T, T eps>
-inline constexpr Ret eps_for = std::is_same_v<T, Ret> ? eps : default_eps<Ret>;
+inline constexpr Ret eps_for = []() {
+    if constexpr (std::is_same_v<T, Ret>)
+        return eps;
+    else
+        return default_eps<Ret>;
+}();
 
 // integer type twice as wide as T, at most __int128
 template<typename T>
