@@ -30,10 +30,13 @@ data:
     \ eps not available for this type.\");\n        return T{};\n    }\n}();\n\n//\
     \ eps for Ret, reuse eps if Ret is the same as T\ntemplate<typename Ret, typename\
     \ T, T eps>\ninline constexpr Ret eps_for = std::is_same_v<T, Ret> ? eps : default_eps<Ret>;\n\
-    #line 4 \"Geometry/Point.hpp\"\n\ntemplate<typename T, T eps = default_eps<T>,\
-    \ typename MulT = T>\nstruct Point {\n    T x, y;\n    Point(): x(0), y(0) {}\n\
-    \    Point(T _x, T _y): x(_x), y(_y) {}\n\n    template<typename U, U _eps, typename\
-    \ _MulT>\n    Point(const Point<U, _eps, _MulT> &other): x(static_cast<T>(other.x)),\
+    \n// integer type twice as wide as T, at most __int128\ntemplate<typename T>\n\
+    using WideInt = std::conditional_t<(sizeof(T) <= 4), long long, __int128>;\n#line\
+    \ 4 \"Geometry/Point.hpp\"\n\ntemplate<typename T, T eps = default_eps<T>, typename\
+    \ MulT = T>\nstruct Point {\n    using value_type = T;\n    using mul_type = MulT;\n\
+    \    static constexpr T eps_val = eps;\n\n    T x, y;\n    Point(): x(0), y(0)\
+    \ {}\n    Point(T _x, T _y): x(_x), y(_y) {}\n\n    template<typename U, U _eps,\
+    \ typename _MulT>\n    Point(const Point<U, _eps, _MulT> &other): x(static_cast<T>(other.x)),\
     \ y(static_cast<T>(other.y)) {}\n\n    static int sign(auto x) { return (x > eps)\
     \ - (x < -eps); }\n    static int cmp(auto x, auto y) { return sign(x - y); }\n\
     \n    friend std::ostream &operator<<(std::ostream &o, const Point &p) {\n   \
@@ -112,7 +115,7 @@ data:
   isVerificationFile: true
   path: test/library_checker/geo/sort_points_by_argument.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:51:13+08:00'
+  timestamp: '2026-10-17 20:59:26+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/geo/sort_points_by_argument.test.cpp

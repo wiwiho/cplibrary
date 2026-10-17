@@ -28,10 +28,19 @@ data:
       title: DataStructure/SparseTable.hpp
   - name: Geometry
     pages:
+    - icon: ':heavy_check_mark:'
+      path: Geometry/Centers.hpp
+      title: Geometry/Centers.hpp
+    - icon: ':heavy_check_mark:'
+      path: Geometry/Circle.hpp
+      title: Geometry/Circle.hpp
     - icon: ':question:'
       path: Geometry/ConvexHull.hpp
       title: Geometry/ConvexHull.hpp
     - icon: ':warning:'
+      path: Geometry/HalfPlaneIntersection.hpp
+      title: Geometry/HalfPlaneIntersection.hpp
+    - icon: ':heavy_check_mark:'
       path: Geometry/Line.hpp
       title: Geometry/Line.hpp
     - icon: ':question:'
@@ -91,6 +100,35 @@ data:
     - icon: ':x:'
       path: test/CSES/2196_convex_hull.test.cpp
       title: test/CSES/2196_convex_hull.test.cpp
+  - name: test/aoj
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+      title: test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_B_incircle_of_a_triangle.test.cpp
+      title: test/aoj/CGL_7_B_incircle_of_a_triangle.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp
+      title: test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
+      title: test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
+      title: test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+      title: test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_G_common_tangent.test.cpp
+      title: test/aoj/CGL_7_G_common_tangent.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
+      title: test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
+      title: test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
   - name: test/library_checker/convolution
     pages:
     - icon: ':heavy_check_mark:'

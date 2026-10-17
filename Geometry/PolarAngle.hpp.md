@@ -7,7 +7,10 @@ data:
   - icon: ':question:'
     path: Geometry/utils.hpp
     title: Geometry/utils.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: Geometry/HalfPlaneIntersection.hpp
+    title: Geometry/HalfPlaneIntersection.hpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -25,10 +28,13 @@ data:
     \ eps not available for this type.\");\n        return T{};\n    }\n}();\n\n//\
     \ eps for Ret, reuse eps if Ret is the same as T\ntemplate<typename Ret, typename\
     \ T, T eps>\ninline constexpr Ret eps_for = std::is_same_v<T, Ret> ? eps : default_eps<Ret>;\n\
-    #line 4 \"Geometry/Point.hpp\"\n\ntemplate<typename T, T eps = default_eps<T>,\
-    \ typename MulT = T>\nstruct Point {\n    T x, y;\n    Point(): x(0), y(0) {}\n\
-    \    Point(T _x, T _y): x(_x), y(_y) {}\n\n    template<typename U, U _eps, typename\
-    \ _MulT>\n    Point(const Point<U, _eps, _MulT> &other): x(static_cast<T>(other.x)),\
+    \n// integer type twice as wide as T, at most __int128\ntemplate<typename T>\n\
+    using WideInt = std::conditional_t<(sizeof(T) <= 4), long long, __int128>;\n#line\
+    \ 4 \"Geometry/Point.hpp\"\n\ntemplate<typename T, T eps = default_eps<T>, typename\
+    \ MulT = T>\nstruct Point {\n    using value_type = T;\n    using mul_type = MulT;\n\
+    \    static constexpr T eps_val = eps;\n\n    T x, y;\n    Point(): x(0), y(0)\
+    \ {}\n    Point(T _x, T _y): x(_x), y(_y) {}\n\n    template<typename U, U _eps,\
+    \ typename _MulT>\n    Point(const Point<U, _eps, _MulT> &other): x(static_cast<T>(other.x)),\
     \ y(static_cast<T>(other.y)) {}\n\n    static int sign(auto x) { return (x > eps)\
     \ - (x < -eps); }\n    static int cmp(auto x, auto y) { return sign(x - y); }\n\
     \n    friend std::ostream &operator<<(std::ostream &o, const Point &p) {\n   \
@@ -83,32 +89,33 @@ data:
     \  }\n};\n#line 4 \"Geometry/PolarAngle.hpp\"\n\ntemplate<typename T, T eps =\
     \ default_eps<T>, typename MulT = T>\nint half_plane(const Point<T, eps, MulT>\
     \ &a, const Point<T, eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n    using\
-    \ P = Point<T, eps, MulT>;\n    int c = P::sign(cross(base, a));\n    return c\
-    \ < 0 || (c == 0 && P::sign(dot(base, a)) < 0);\n}\ntemplate<typename T, T eps\
-    \ = default_eps<T>, typename MulT = T>\nbool polar_compare(const Point<T, eps,\
-    \ MulT> &a, \n                   const Point<T, eps, MulT> &b, \n            \
-    \       const Point<T, eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n    using\
-    \ P = Point<T, eps, MulT>;\n    if (int A = half_plane(a, base), B = half_plane(b,\
-    \ base); A != B)\n        return A < B;\n    if (int res = P::sign(cross(a, b));\
-    \ res != 0)\n        return res > 0;\n    return abs2(a) < abs2(b);\n}\n\n"
+    \ Pt = Point<T, eps, MulT>;\n    int c = Pt::sign(cross(base, a));\n    return\
+    \ c < 0 || (c == 0 && Pt::sign(dot(base, a)) < 0);\n}\ntemplate<typename T, T\
+    \ eps = default_eps<T>, typename MulT = T>\nbool polar_compare(const Point<T,\
+    \ eps, MulT> &a, \n                   const Point<T, eps, MulT> &b, \n       \
+    \            const Point<T, eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n\
+    \    using Pt = Point<T, eps, MulT>;\n    if (int A = half_plane(a, base), B =\
+    \ half_plane(b, base); A != B)\n        return A < B;\n    if (int res = Pt::sign(cross(a,\
+    \ b)); res != 0)\n        return res > 0;\n    return abs2(a) < abs2(b);\n}\n\n"
   code: "#pragma once\n\n#include \"Point.hpp\"\n\ntemplate<typename T, T eps = default_eps<T>,\
     \ typename MulT = T>\nint half_plane(const Point<T, eps, MulT> &a, const Point<T,\
-    \ eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n    using P = Point<T, eps,\
-    \ MulT>;\n    int c = P::sign(cross(base, a));\n    return c < 0 || (c == 0 &&\
-    \ P::sign(dot(base, a)) < 0);\n}\ntemplate<typename T, T eps = default_eps<T>,\
+    \ eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n    using Pt = Point<T, eps,\
+    \ MulT>;\n    int c = Pt::sign(cross(base, a));\n    return c < 0 || (c == 0 &&\
+    \ Pt::sign(dot(base, a)) < 0);\n}\ntemplate<typename T, T eps = default_eps<T>,\
     \ typename MulT = T>\nbool polar_compare(const Point<T, eps, MulT> &a, \n    \
     \               const Point<T, eps, MulT> &b, \n                   const Point<T,\
-    \ eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n    using P = Point<T, eps,\
+    \ eps, MulT> &base = Point<T, eps, MulT>(1, 0)) {\n    using Pt = Point<T, eps,\
     \ MulT>;\n    if (int A = half_plane(a, base), B = half_plane(b, base); A != B)\n\
-    \        return A < B;\n    if (int res = P::sign(cross(a, b)); res != 0)\n  \
-    \      return res > 0;\n    return abs2(a) < abs2(b);\n}\n\n"
+    \        return A < B;\n    if (int res = Pt::sign(cross(a, b)); res != 0)\n \
+    \       return res > 0;\n    return abs2(a) < abs2(b);\n}\n\n"
   dependsOn:
   - Geometry/Point.hpp
   - Geometry/utils.hpp
   isVerificationFile: false
   path: Geometry/PolarAngle.hpp
-  requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
+  requiredBy:
+  - Geometry/HalfPlaneIntersection.hpp
+  timestamp: '2026-10-17 20:59:26+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Geometry/PolarAngle.hpp
