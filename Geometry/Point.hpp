@@ -5,6 +5,7 @@
 template<typename T, T eps = default_eps<T>, typename MulT = T>
 struct Point {
     using value_type = T;
+    using mul_type = MulT;
     static constexpr T eps_val = eps;
 
     T x, y;

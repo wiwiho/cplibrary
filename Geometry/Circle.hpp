@@ -9,6 +9,7 @@ struct Circle {
     using Pt = Point<T, eps, MulT>;
     using Ln = Line<T, eps, MulT>;
     using value_type = T;
+    using mul_type = MulT;
     static constexpr T eps_val = eps;
 
     Pt o;

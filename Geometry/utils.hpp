@@ -22,3 +22,7 @@ inline constexpr T default_eps = []() {
 // eps for Ret, reuse eps if Ret is the same as T
 template<typename Ret, typename T, T eps>
 inline constexpr Ret eps_for = std::is_same_v<T, Ret> ? eps : default_eps<Ret>;
+
+// integer type twice as wide as T, at most __int128
+template<typename T>
+using WideInt = std::conditional_t<(sizeof(T) <= 4), long long, __int128>;
