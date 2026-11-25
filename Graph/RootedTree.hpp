@@ -17,10 +17,11 @@ struct RootedTree {
     RootedTree(const Graph<false, EW, VW> &g, int root = 0): RootedTree(g.n()) {
         build(root, [&](int v, auto f) { for (auto [u, eid] : g[v]) f(u, eid); });
     }
-    // p[v] = -1 for roots, par_edge is -1
-    static RootedTree from_parents(const std::vector<int> &p) {
+    // p[v] = -1 for roots, par_edge is -1 if pe is empty
+    static RootedTree from_parents(const std::vector<int> &p, const std::vector<int> &pe = {}) {
         RootedTree t(std::ssize(p));
         t.par = p;
+        if (!pe.empty()) t.par_edge = pe;
         for (int v = 0; v < t.n; v++)
             if (p[v] != -1) t.ch[p[v]].push_back(v);
         std::vector<int> roots;
