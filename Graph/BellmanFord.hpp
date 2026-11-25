@@ -4,9 +4,9 @@
 #include "ShortestPaths.hpp"
 
 // negative weights allowed, an undirected negative edge is a negative cycle, O(nm)
-template<typename T, bool D, typename EW, typename VW>
+template<typename T, bool D, typename EW>
 requires std::convertible_to<EW, T>
-ShortestPaths<T> bellman_ford(const Graph<D, EW, VW> &g, int s) {
+ShortestPaths<T> bellman_ford(const Graph<D, EW> &g, int s) {
     int n = g.n();
     ShortestPaths<T> sp(n);
     sp.relax(s, T(0), -1, -1);

@@ -38,29 +38,19 @@ namespace std { // for structured binding only
     };
 }
 
-template<bool directed = true, typename EdgeWeight = void, typename VertexWeight = void>
+template<bool directed = true, typename EdgeWeight = void>
 struct Graph {
     static constexpr bool has_edge_weight = !std::is_void_v<EdgeWeight>;
-    static constexpr bool has_vertex_weight = !std::is_void_v<VertexWeight>;
     using Edge = GraphEdge<EdgeWeight>;
 
     std::vector<std::vector<std::pair<int, int>>> g;
     std::vector<Edge> edges;
-    [[no_unique_address]] std::conditional_t<has_vertex_weight, std::vector<VertexWeight>, Empty> vertex_weight;
-    Graph(int _n = 0): g(_n) {
-        if constexpr (has_vertex_weight) vertex_weight.resize(_n);
-    }
+    Graph(int _n = 0): g(_n) {}
     int n() const { return g.size(); }
     int m() const { return edges.size(); }
     int opposite(int u, int eid) const { return edges[eid].from ^ edges[eid].to ^ u; }
 
     const Edge &get_edge(int eid) const { return edges[eid]; }
-    const auto &get_vertex_weight(int v) const requires (has_vertex_weight) {
-        return vertex_weight[v];
-    }
-    void set_vertex_weight(int v, const auto &weight) requires (has_vertex_weight) {
-        vertex_weight[v] = weight;
-    }
 
     void add_edge(int from, int to) {
         g[from].emplace_back(to, edges.size());
@@ -107,14 +97,11 @@ struct Graph {
         Graph res(n());
         for (auto &e : edges)
             res.add_edge(e.reversed());
-        if constexpr (has_vertex_weight) 
-            for (int i = 0; i < n(); i++)
-                res.set_vertex_weight(i, get_vertex_weight(i));
         return res;
     }
 
-    Graph<true, EdgeWeight, VertexWeight> oriented(const std::vector<int> &rk) const requires (!directed) {
-        Graph<true, EdgeWeight, VertexWeight> res(n());
+    Graph<true, EdgeWeight> oriented(const std::vector<int> &rk) const requires (!directed) {
+        Graph<true, EdgeWeight> res(n());
         for (auto &e : edges)
             if (rk[e.from] < rk[e.to]) res.add_edge(e);
             else res.add_edge(e.reversed());

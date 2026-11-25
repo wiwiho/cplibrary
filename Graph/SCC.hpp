@@ -20,8 +20,8 @@ struct SCC { // index should be in reversed topo order
     }
 };
 
-template<typename EW, typename VW>
-SCC tarjan_SCC(const Graph<true, EW, VW> &g) {
+template<typename EW>
+SCC tarjan_SCC(const Graph<true, EW> &g) {
     int n = g.n();
     std::vector<int> in(n, -1), low(n), stk;
     std::vector<bool> instk(n);

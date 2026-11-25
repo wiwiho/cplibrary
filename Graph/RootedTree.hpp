@@ -13,8 +13,8 @@ struct RootedTree {
     RootedTree(const std::vector<std::vector<int>> &g, int root = 0): RootedTree(std::ssize(g)) {
         build(root, [&](int v, auto f) { for (int u : g[v]) f(u, -1); });
     }
-    template<typename EW, typename VW>
-    RootedTree(const Graph<false, EW, VW> &g, int root = 0): RootedTree(g.n()) {
+    template<typename EW>
+    RootedTree(const Graph<false, EW> &g, int root = 0): RootedTree(g.n()) {
         build(root, [&](int v, auto f) { for (auto [u, eid] : g[v]) f(u, eid); });
     }
     // p[v] = -1 for roots, par_edge is -1 if pe is empty

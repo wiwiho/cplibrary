@@ -6,9 +6,9 @@
 // all-pairs shortest paths with negative weights, O(nm log m)
 // f(s, sp) is called for each source s in increasing order, parent_edge refers to the edges of g
 // returns false (before any call) if there is a negative cycle
-template<typename T, bool D, typename EW, typename VW, std::invocable<int, const ShortestPaths<T> &> F>
+template<typename T, bool D, typename EW, std::invocable<int, const ShortestPaths<T> &> F>
 requires std::convertible_to<EW, T>
-bool johnson(const Graph<D, EW, VW> &g, F f) {
+bool johnson(const Graph<D, EW> &g, F f) {
     int n = g.n();
     // potential: bellman-ford from a virtual source with 0-weight edges to every vertex
     std::vector<T> h(n, T(0));
@@ -33,9 +33,9 @@ bool johnson(const Graph<D, EW, VW> &g, F f) {
 }
 
 // dis[s][v], inf if unreachable, nullopt if there is a negative cycle
-template<typename T, bool D, typename EW, typename VW>
+template<typename T, bool D, typename EW>
 requires std::convertible_to<EW, T>
-std::optional<std::vector<std::vector<T>>> johnson_dist(const Graph<D, EW, VW> &g, T inf) {
+std::optional<std::vector<std::vector<T>>> johnson_dist(const Graph<D, EW> &g, T inf) {
     std::vector<std::vector<T>> res(g.n(), std::vector<T>(g.n(), inf));
     bool ok = johnson<T>(g, [&](int s, const ShortestPaths<T> &sp) {
         for (int v = 0; v < g.n(); v++)

@@ -4,9 +4,9 @@
 #include "ShortestPaths.hpp"
 
 // weights must be non-negative, O(m log m)
-template<typename T, bool D, typename EW, typename VW>
+template<typename T, bool D, typename EW>
 requires std::convertible_to<EW, T>
-ShortestPaths<T> dijkstra(const Graph<D, EW, VW> &g, int s) {
+ShortestPaths<T> dijkstra(const Graph<D, EW> &g, int s) {
     ShortestPaths<T> sp(g.n());
     std::priority_queue<std::pair<T, int>, std::vector<std::pair<T, int>>, std::greater<>> pq;
     sp.relax(s, T(0), -1, -1);

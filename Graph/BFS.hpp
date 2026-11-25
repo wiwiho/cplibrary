@@ -4,8 +4,8 @@
 #include "ShortestPaths.hpp"
 
 // unweighted, O(n + m)
-template<bool D, typename EW, typename VW>
-ShortestPaths<int> bfs(const Graph<D, EW, VW> &g, int s) {
+template<bool D, typename EW>
+ShortestPaths<int> bfs(const Graph<D, EW> &g, int s) {
     ShortestPaths<int> sp(g.n());
     std::vector<int> q{s};
     sp.relax(s, 0, -1, -1);
@@ -30,9 +30,9 @@ inline ShortestPaths<int> bfs(const std::vector<std::vector<int>> &g, int s) {
 }
 
 // weights must be 0 or 1, O(n + m)
-template<typename T = int, bool D, typename EW, typename VW>
+template<typename T = int, bool D, typename EW>
 requires std::convertible_to<EW, T>
-ShortestPaths<T> zero_one_bfs(const Graph<D, EW, VW> &g, int s) {
+ShortestPaths<T> zero_one_bfs(const Graph<D, EW> &g, int s) {
     ShortestPaths<T> sp(g.n());
     std::deque<std::pair<T, int>> dq;
     sp.relax(s, T(0), -1, -1);
