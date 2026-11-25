@@ -47,6 +47,28 @@ struct RootedTree {
         return a;
     }
 
+    // f(v, par[v]) in preorder, the parent of a root is -1
+    template<std::invocable<int, int> F>
+    void pre_dfs(F f) const {
+        for (int v : order) f(v, par[v]);
+    }
+    // f(v, par[v], enter) as a dfs would, enter is true before the subtree of v and false after it
+    template<std::invocable<int, int, bool> F>
+    void dfs(F f) const {
+        int x = -1;
+        for (int v : order) {
+            // the vertices from the previous one up to par[v] are finished
+            for (; x != par[v]; x = par[x]) f(x, par[x], false);
+            f(v, par[v], true);
+            x = v;
+        }
+        for (; x != -1; x = par[x]) f(x, par[x], false);
+    }
+    // f(v, par[v]) in postorder
+    template<std::invocable<int, int> F>
+    void post_dfs(F f) const {
+        dfs([&](int v, int p, bool enter) { if (!enter) f(v, p); });
+    }
 
 private:
     explicit RootedTree(int _n): n(_n), par(n, -1), par_edge(n, -1), dpt(n), sz(n, 1), heavy(n, -1),
