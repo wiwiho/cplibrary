@@ -1,25 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Math/FastPow.hpp
-    title: Math/FastPow.hpp
-  - icon: ':heavy_check_mark:'
-    path: Math/Matrix.hpp
-    title: Math/Matrix.hpp
-  - icon: ':heavy_check_mark:'
-    path: Math/ModInt.hpp
-    title: Math/ModInt.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/pow_of_matrix
-    links:
-    - https://judge.yosupo.jp/problem/pow_of_matrix
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/linear_algebra/pow_of_matrix.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/pow_of_matrix\"\n\n#include\
     \ <cassert>\n#include <bits/stdc++.h>\n#line 2 \"Math/ModInt.hpp\"\n\n#line 2\
@@ -94,15 +81,12 @@ data:
     \n    matrix c = fast_pow(a, K, matrix::identity(n));\n    for (int i = 0; i <\
     \ n; i++)\n        for (int j = 0; j < n; j++)\n            std::cout << c[i][j]\
     \ << \" \\n\"[j == n - 1];\n\n\n}\n"
-  dependsOn:
-  - Math/ModInt.hpp
-  - Math/FastPow.hpp
-  - Math/Matrix.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/linear_algebra/pow_of_matrix.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/linear_algebra/pow_of_matrix.test.cpp
 layout: document

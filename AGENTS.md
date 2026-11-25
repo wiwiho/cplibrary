@@ -36,6 +36,7 @@ This is a library for competitive programming. Files are expected to be included
 - Compare with `Pt::sign` and `Pt::cmp` instead of raw comparisons, so that `eps` is respected.
 - Functions that produce non-exact results take a `Ret` template parameter (default `DefaultFloat<T>`). Use `eps_for<Ret, T, eps>` to choose the eps of the returned point type.
 - Prefer integer coordinates when exact results are not needed.
+- Geometry templates must also work with `Fraction` (`Numeric/Fraction.hpp`) as `T`. It only converts to floating-point types explicitly, so write `Ret(x)` instead of relying on an implicit conversion (e.g. `Ret r(c.r);`, not `Ret r = c.r;`), and convert to `Ret` before calling math functions such as `std::abs`.
 
 ## Tests
 

@@ -1,28 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Basic/Type.hpp
-    title: Basic/Type.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/2SAT.hpp
-    title: Graph/2SAT.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Graph.hpp
-    title: Graph/Graph.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/SCC.hpp
-    title: Graph/SCC.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/two_sat
-    links:
-    - https://judge.yosupo.jp/problem/two_sat
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/other/two_sat.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.yosupo.jp/problem/two_sat\"\n\n#include <cassert>\n#include\
     \ <bits/stdc++.h>\n#line 2 \"Graph/SCC.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\n\n\
@@ -138,16 +122,12 @@ data:
     \ {\n        if (sat.istrue[i]) std::cout << i + 1;\n        else std::cout <<\
     \ -(i + 1);\n        std::cout << \" \";\n    }\n    std::cout << \"0\\n\";\n\n\
     }\n"
-  dependsOn:
-  - Graph/2SAT.hpp
-  - Graph/SCC.hpp
-  - Graph/Graph.hpp
-  - Basic/Type.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/other/two_sat.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:51:13+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/other/two_sat.test.cpp
 layout: document

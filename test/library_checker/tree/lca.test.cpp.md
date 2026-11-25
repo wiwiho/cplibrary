@@ -1,19 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Graph/TreeTools.hpp
-    title: Graph/TreeTools.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/lca
-    links:
-    - https://judge.yosupo.jp/problem/lca
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/tree/lca.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.yosupo.jp/problem/lca\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n\
     #line 1 \"Graph/TreeTools.hpp\"\nstruct TreeTools {\n    int n, lg;\n    std::vector<std::vector<int>>\
@@ -55,13 +48,12 @@ data:
     \ i);\n    }\n    tree.build_tree(0);\n    tree.build_anc();\n    while (q--)\
     \ {\n        int u, v;\n        std::cin >> u >> v;\n        std::cout << tree.get_lca(u,\
     \ v) << \"\\n\";\n    }\n\n}\n"
-  dependsOn:
-  - Graph/TreeTools.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/tree/lca.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:51:13+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/tree/lca.test.cpp
 layout: document

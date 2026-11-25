@@ -1,32 +1,11 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Basic/Type.hpp
-    title: Basic/Type.hpp
-  _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
-    path: Graph/2SAT.hpp
-    title: Graph/2SAT.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Dijkstra.hpp
-    title: Graph/Dijkstra.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/SCC.hpp
-    title: Graph/SCC.hpp
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/graph/scc.test.cpp
-    title: test/library_checker/graph/scc.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/graph/shortest_path.test.cpp
-    title: test/library_checker/graph/shortest_path.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/other/two_sat.test.cpp
-    title: test/library_checker/other/two_sat.test.cpp
+  _extendedDependsOn: []
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/Graph.hpp\"\n\n#line 2 \"Basic/Type.hpp\"\n\nstruct\
@@ -150,20 +129,13 @@ data:
     \  for (auto e : edges) {\n            e.from = idx[e.from], e.to = idx[e.to];\n\
     \            if (e.to == -1 || e.from == -1) continue;\n            res.add_edge(e);\n\
     \        }\n        return res;\n    }\n};\n"
-  dependsOn:
-  - Basic/Type.hpp
+  dependsOn: []
   isVerificationFile: false
   path: Graph/Graph.hpp
-  requiredBy:
-  - Graph/SCC.hpp
-  - Graph/2SAT.hpp
-  - Graph/Dijkstra.hpp
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/library_checker/graph/shortest_path.test.cpp
-  - test/library_checker/graph/scc.test.cpp
-  - test/library_checker/other/two_sat.test.cpp
+  requiredBy: []
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: Graph/Graph.hpp
 layout: document
 redirect_from:

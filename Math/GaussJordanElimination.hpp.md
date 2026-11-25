@@ -1,26 +1,11 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Math/Matrix.hpp
-    title: Math/Matrix.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/linear_algebra/inverse_matrix.test.cpp
-    title: test/library_checker/linear_algebra/inverse_matrix.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/linear_algebra/matrix_det.test.cpp
-    title: test/library_checker/linear_algebra/matrix_det.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/linear_algebra/matrix_product.test.cpp
-    title: test/library_checker/linear_algebra/matrix_product.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/linear_algebra/matrix_rank.test.cpp
-    title: test/library_checker/linear_algebra/matrix_rank.test.cpp
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Math/GaussJordanElimination.hpp\"\n\n#line 2 \"Math/Matrix.hpp\"\
@@ -88,18 +73,13 @@ data:
     \ / rref[rank][i]);\n            for (int j = 0; j < n; j++)\n               \
     \ if (j != rank) minus_row(j, rank, rref[j][i]);\n            cols.emplace_back(i);\
     \ rank++;\n        }\n        if (rank < n) det = T(0);\n    }\n};\n"
-  dependsOn:
-  - Math/Matrix.hpp
+  dependsOn: []
   isVerificationFile: false
   path: Math/GaussJordanElimination.hpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/library_checker/linear_algebra/matrix_product.test.cpp
-  - test/library_checker/linear_algebra/inverse_matrix.test.cpp
-  - test/library_checker/linear_algebra/matrix_rank.test.cpp
-  - test/library_checker/linear_algebra/matrix_det.test.cpp
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: Math/GaussJordanElimination.hpp
 layout: document
 redirect_from:

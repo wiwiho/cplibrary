@@ -1,25 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Math/FastPow.hpp
-    title: Math/FastPow.hpp
-  - icon: ':heavy_check_mark:'
-    path: Math/ModInt.hpp
-    title: Math/ModInt.hpp
-  - icon: ':heavy_check_mark:'
-    path: Polynomial/NTT.hpp
-    title: Polynomial/NTT.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/convolution_mod
-    links:
-    - https://judge.yosupo.jp/problem/convolution_mod
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/convolution/convolution_mod.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/convolution_mod\"\n\n#include\
     \ <cassert>\n#include <bits/stdc++.h>\n#line 2 \"Math/ModInt.hpp\"\n\n#line 2\
@@ -90,15 +77,12 @@ data:
     \ i = 0; i < m; i++) std::cin >> b[i];\n\n    NTT<1 << 20, int, MOD, 3> ntt;\n\
     \    std::vector<modint> c = ntt.convolution(a, b);\n    for (int i = 0; i < std::ssize(c);\
     \ i++)\n        std::cout << c[i] << \" \\n\"[i + 1 == std::ssize(c)];\n\n\n}\n"
-  dependsOn:
-  - Polynomial/NTT.hpp
-  - Math/ModInt.hpp
-  - Math/FastPow.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/convolution/convolution_mod.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/convolution/convolution_mod.test.cpp
 layout: document

@@ -32,7 +32,7 @@ data:
   isVerificationFile: false
   path: Math/Combinatorics.hpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
+  timestamp: '1970-01-01 00:00:00+00:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Math/Combinatorics.hpp

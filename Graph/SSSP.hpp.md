@@ -1,17 +1,11 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
-    path: Graph/Dijkstra.hpp
-    title: Graph/Dijkstra.hpp
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/graph/shortest_path.test.cpp
-    title: test/library_checker/graph/shortest_path.test.cpp
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/SSSP.hpp\"\n\ntemplate<typename T>\nstruct ShortestPathTree\
@@ -45,12 +39,10 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: Graph/SSSP.hpp
-  requiredBy:
-  - Graph/Dijkstra.hpp
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/library_checker/graph/shortest_path.test.cpp
+  requiredBy: []
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: Graph/SSSP.hpp
 layout: document
 redirect_from:

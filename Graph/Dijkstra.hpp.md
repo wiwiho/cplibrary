@@ -1,23 +1,11 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Basic/Type.hpp
-    title: Basic/Type.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Graph.hpp
-    title: Graph/Graph.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/SSSP.hpp
-    title: Graph/SSSP.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/graph/shortest_path.test.cpp
-    title: test/library_checker/graph/shortest_path.test.cpp
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/Dijkstra.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\n\n\
@@ -116,17 +104,13 @@ data:
     \        sssp.reachable[now] = true;\n        for (auto [to, eid] : g[now])\n\
     \            relax(to, d + g.edges[eid].weight, now, eid);\n    }\n    return\
     \ sssp;\n}\n"
-  dependsOn:
-  - Graph/Graph.hpp
-  - Basic/Type.hpp
-  - Graph/SSSP.hpp
+  dependsOn: []
   isVerificationFile: false
   path: Graph/Dijkstra.hpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/library_checker/graph/shortest_path.test.cpp
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: Graph/Dijkstra.hpp
 layout: document
 redirect_from:

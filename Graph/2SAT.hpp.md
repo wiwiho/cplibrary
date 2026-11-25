@@ -1,23 +1,11 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Basic/Type.hpp
-    title: Basic/Type.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Graph.hpp
-    title: Graph/Graph.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/SCC.hpp
-    title: Graph/SCC.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/other/two_sat.test.cpp
-    title: test/library_checker/other/two_sat.test.cpp
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/SCC.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\n\n#line\
@@ -121,17 +109,13 @@ data:
     \ i = 0; i < n; ++i) {\n            if (scc[i] == scc[i + n]) return false;\n\
     \            istrue[i] = scc[i] < scc[i + n];\n            istrue[i + n] = !istrue[i];\n\
     \        }\n        return true;\n    }\n};\n"
-  dependsOn:
-  - Graph/SCC.hpp
-  - Graph/Graph.hpp
-  - Basic/Type.hpp
+  dependsOn: []
   isVerificationFile: false
   path: Graph/2SAT.hpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/library_checker/other/two_sat.test.cpp
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: Graph/2SAT.hpp
 layout: document
 redirect_from:

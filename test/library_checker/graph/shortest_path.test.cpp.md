@@ -1,28 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Basic/Type.hpp
-    title: Basic/Type.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Dijkstra.hpp
-    title: Graph/Dijkstra.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Graph.hpp
-    title: Graph/Graph.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/SSSP.hpp
-    title: Graph/SSSP.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/shortest_path
-    links:
-    - https://judge.yosupo.jp/problem/shortest_path
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/graph/shortest_path.test.cpp\"\n#define\
     \ PROBLEM \"https://judge.yosupo.jp/problem/shortest_path\"\n\n#include <cassert>\n\
     #include <bits/stdc++.h>\n#line 2 \"Graph/Dijkstra.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\
@@ -130,16 +114,12 @@ data:
     \ = sssp.get_path(t);\n    std::cout << sssp.dis[t] << \" \" << std::ssize(path)\
     \ - 1 << \"\\n\";\n    for (int i = 0; i + 1 < std::ssize(path); i++) {\n    \
     \    std::cout << path[i] << \" \" << path[i + 1] << \"\\n\";\n    }\n\n}\n"
-  dependsOn:
-  - Graph/Dijkstra.hpp
-  - Graph/Graph.hpp
-  - Basic/Type.hpp
-  - Graph/SSSP.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/graph/shortest_path.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:51:13+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/graph/shortest_path.test.cpp
 layout: document

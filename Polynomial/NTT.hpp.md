@@ -1,20 +1,11 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Math/FastPow.hpp
-    title: Math/FastPow.hpp
-  - icon: ':heavy_check_mark:'
-    path: Math/ModInt.hpp
-    title: Math/ModInt.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/library_checker/convolution/convolution_mod.test.cpp
-    title: test/library_checker/convolution/convolution_mod.test.cpp
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Math/ModInt.hpp\"\n\n#line 2 \"Math/FastPow.hpp\"\n\ntemplate<typename\
@@ -98,16 +89,13 @@ data:
     \ b.begin());\n        operator()(a, m);\n        operator()(b, m);\n        for\
     \ (int i = 0; i < m; i++)\n            a[i] = a[i] * b[i];\n        operator()(a,\
     \ m, true);\n        a.resize(sz);\n        return a;\n    }\n};\n"
-  dependsOn:
-  - Math/ModInt.hpp
-  - Math/FastPow.hpp
+  dependsOn: []
   isVerificationFile: false
   path: Polynomial/NTT.hpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/library_checker/convolution/convolution_mod.test.cpp
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: Polynomial/NTT.hpp
 layout: document
 redirect_from:

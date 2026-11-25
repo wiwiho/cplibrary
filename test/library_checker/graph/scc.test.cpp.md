@@ -1,25 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: Basic/Type.hpp
-    title: Basic/Type.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/Graph.hpp
-    title: Graph/Graph.hpp
-  - icon: ':heavy_check_mark:'
-    path: Graph/SCC.hpp
-    title: Graph/SCC.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/scc
-    links:
-    - https://judge.yosupo.jp/problem/scc
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/graph/scc.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.yosupo.jp/problem/scc\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n\
     #line 2 \"Graph/SCC.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\n\n#line 2 \"Basic/Type.hpp\"\
@@ -117,15 +104,12 @@ data:
     \    std::cout << scc.cnt << \"\\n\";\n    for (auto &v : scc.components() | std::views::reverse)\
     \ {\n        std::cout << std::ssize(v);\n        for (int i : v) std::cout <<\
     \ \" \" << i;\n        std::cout << \"\\n\";\n    }\n    \n\n}\n"
-  dependsOn:
-  - Graph/SCC.hpp
-  - Graph/Graph.hpp
-  - Basic/Type.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/graph/scc.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:51:13+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/graph/scc.test.cpp
 layout: document

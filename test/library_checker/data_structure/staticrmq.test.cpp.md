@@ -1,19 +1,12 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: DataStructure/SparseTable.hpp
-    title: DataStructure/SparseTable.hpp
+  _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
-  attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/staticrmq
-    links:
-    - https://judge.yosupo.jp/problem/staticrmq
+  _verificationStatusIcon: ':x:'
+  attributes: {}
   bundledCode: "#line 1 \"test/library_checker/data_structure/staticrmq.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/staticrmq\"\n\n#include <cassert>\n\
     #include <bits/stdc++.h>\n#line 2 \"DataStructure/SparseTable.hpp\"\n\ntemplate<typename\
@@ -42,13 +35,12 @@ data:
     \  for (int i = 0; i < n; i++) std::cin >> a[i];\n    SparseTable<int> tab(n,\
     \ a);\n\n    while (q--) {\n        int l, r;\n        std::cin >> l >> r;\n \
     \       std::cout << tab.query(l, r - 1).second << \"\\n\";\n    }\n\n\n}\n"
-  dependsOn:
-  - DataStructure/SparseTable.hpp
+  dependsOn: []
   isVerificationFile: true
   path: test/library_checker/data_structure/staticrmq.test.cpp
   requiredBy: []
-  timestamp: '2026-10-17 00:36:21+08:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '1970-01-01 00:00:00+00:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/library_checker/data_structure/staticrmq.test.cpp
 layout: document
