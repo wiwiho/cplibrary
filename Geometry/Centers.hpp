@@ -18,7 +18,7 @@ template<typename Pt, typename RetPt = FloatPoint<Pt>>
 RetPt circumcenter(const Pt &a, const Pt &b, const Pt &c) {
     using Ret = typename RetPt::value_type;
     RetPt ba(b - a), ca(c - a);
-    Ret db = abs2(ba), dc = abs2(ca), d = 2 * cross(ba, ca);
+    Ret db = dist2(ba), dc = dist2(ca), d = 2 * cross(ba, ca);
     return RetPt(a) - RetPt(ba.y * dc - ca.y * db, ca.x * db - ba.x * dc) / d;
 }
 
@@ -34,6 +34,6 @@ RetPt orthocenter(const Pt &a, const Pt &b, const Pt &c) {
 template<typename Pt>
 int point_in_circumcircle(const Pt &a, const Pt &b, const Pt &c, const Pt &q) {
     Pt x = a - q, y = b - q, z = c - q;
-    auto det = abs2(x) * cross(y, z) + abs2(y) * cross(z, x) + abs2(z) * cross(x, y);
+    auto det = dist2(x) * cross(y, z) + dist2(y) * cross(z, x) + dist2(z) * cross(x, y);
     return -Pt::sign(det);
 }

@@ -17,6 +17,6 @@ bool polar_compare(const Point<T, eps, MulT> &a,
         return A < B;
     if (int res = Pt::sign(cross(a, b)); res != 0)
         return res > 0;
-    return abs2(a) < abs2(b);
+    return dist2(a) < dist2(b);
 }
 

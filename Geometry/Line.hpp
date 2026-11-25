@@ -39,7 +39,7 @@ struct Line {
     friend Point<Ret, _eps, _MulT> projection(const Pt &p, const Line &l) {
         using RetP = Point<Ret, _eps, _MulT>;
         auto d = l.direction();
-        return RetP(l.a) + RetP(d) * (Ret(dot(p - l.a, d)) / Ret(abs2(d)));
+        return RetP(l.a) + RetP(d) * (Ret(dot(p - l.a, d)) / Ret(dist2(d)));
     }
     template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
     friend Point<Ret, _eps, _MulT> reflection(const Pt &p, const Line &l) {
@@ -50,14 +50,14 @@ struct Line {
     template<typename Ret = DefaultFloat<T>>
     friend Ret point_to_line_dist(const Pt &p, const Line &l) {
         if (l.a == l.b) { return dist<Ret>(p, l.a); }
-        return std::abs(Ret(cross(l.a - l.b, l.a - p))) / abs<Ret>(l.direction());
+        return std::abs(Ret(cross(l.a - l.b, l.a - p))) / dist<Ret>(l.direction());
     }
     // squared distances are exact with the default Ret, but comparing two of them needs O(C^6)
     template<typename Ret = DefaultRational<T, MulT>>
     friend Ret point_to_line_dist2(const Pt &p, const Line &l) {
         if (l.a == l.b) { return Ret(dist2(p, l.a)); }
         Ret c(cross(l.direction(), p - l.a));
-        return c * c / Ret(abs2(l.direction()));
+        return c * c / Ret(dist2(l.direction()));
     }
 
     friend int side(const Pt &p, const Line &l) {

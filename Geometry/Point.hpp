@@ -61,24 +61,25 @@ struct Point {
     friend MulT cross(const Point &a, const Point &b) {
         return MulT(a.x) * MulT(b.y) - MulT(a.y) * MulT(b.x);
     }
-    friend MulT abs2(const Point &p) {
+    // the one-argument versions are the distance from the origin
+    friend MulT dist2(const Point &p) {
         return dot(p, p);
     }
     friend MulT dist2(const Point &a, const Point &b) {
-        return abs2(a - b);
+        return dist2(a - b);
     }
 
     template<typename Ret = DefaultFloat<T>>
-    friend Ret abs(const Point &a) {
-        return std::sqrt(static_cast<Ret>(abs2(a))); 
+    friend Ret dist(const Point &a) {
+        return std::sqrt(static_cast<Ret>(dist2(a))); 
     }
     template<typename Ret = DefaultFloat<T>>
     friend Ret dist(const Point &a, const Point &b) {
-        return abs<Ret>(a - b); 
+        return dist<Ret>(a - b); 
     }
     template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
     friend Point<Ret, _eps, _MulT> normal(const Point &a) {
-        return Point<Ret, _eps, _MulT>(a) / abs<Ret>(a);
+        return Point<Ret, _eps, _MulT>(a) / dist<Ret>(a);
     }
 
     friend MulT area(const Point &a, const Point &b, const Point &c) {

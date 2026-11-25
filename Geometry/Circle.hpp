@@ -57,7 +57,7 @@ struct Circle {
     friend std::vector<Point<Ret, _eps, _MulT>> circle_line_intersection(const Circle &c, const Ln &l) {
         using RetP = Point<Ret, _eps, _MulT>;
         auto p = projection<Ret, _eps, _MulT>(c.o, l);
-        Ret h = Ret(c.r) * Ret(c.r) - Ret(abs2(p - RetP(c.o)));
+        Ret h = Ret(c.r) * Ret(c.r) - Ret(dist2(p - RetP(c.o)));
         if (RetP::sign(h) < 0) return {};
         auto q = normal<Ret, _eps, _MulT>(l.direction()) * std::sqrt(std::max(h, Ret(0)));
         return {p - q, p + q};
@@ -93,7 +93,7 @@ struct Circle {
     template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
     friend std::vector<Point<Ret, _eps, _MulT>> point_circle_tangent(const Pt &p, const Circle &c) {
         using RetP = Point<Ret, _eps, _MulT>;
-        MulT x = abs2(p - c.o), d = x - MulT(c.r) * MulT(c.r);
+        MulT x = dist2(p - c.o), d = x - MulT(c.r) * MulT(c.r);
         if (Pt::sign(d) <= 0) return {};
         auto v = RetP(p - c.o);
         auto q1 = RetP(c.o) + v * (Ret(c.r) * Ret(c.r) / Ret(x));
@@ -145,7 +145,7 @@ struct Circle {
         RetP p1(a - c.o), p2(b - c.o);
         auto v = circle_line_intersection<Ret, _eps, _MulT>(Circle<Ret, _eps, _MulT>(RetP(), r), Line<Ret, _eps, _MulT>(p1, p2));
         if (v.empty()) return r * r * angle(p1, p2) / 2;
-        bool b1 = RetP::cmp(abs2(p1), r * r) > 0, b2 = RetP::cmp(abs2(p2), r * r) > 0;
+        bool b1 = RetP::cmp(dist2(p1), r * r) > 0, b2 = RetP::cmp(dist2(p2), r * r) > 0;
         if (b1 && b2) {
             if (RetP::sign(dot(p1 - v[0], p2 - v[0])) <= 0 && RetP::sign(dot(p1 - v[1], p2 - v[1])) <= 0)
                 return (r * r * (angle(p1, v[0]) + angle(v[1], p2)) + cross(v[0], v[1])) / 2;
