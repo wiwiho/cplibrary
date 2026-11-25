@@ -33,10 +33,19 @@ struct Fraction {
     Fraction operator+() const { return *this; }
     Fraction operator-() const { return Fraction(-n, d); }
 
-    Fraction &operator+=(const Fraction &b) { return *this = Fraction(n * b.d + b.n * d, d * b.d); }
-    Fraction &operator-=(const Fraction &b) { return *this = Fraction(n * b.d - b.n * d, d * b.d); }
+    Fraction &operator+=(const Fraction &b) {
+        if (d == b.d) return *this = Fraction(n + b.n, d);
+        return *this = Fraction(n * b.d + b.n * d, d * b.d);
+    }
+    Fraction &operator-=(const Fraction &b) {
+        if (d == b.d) return *this = Fraction(n - b.n, d);
+        return *this = Fraction(n * b.d - b.n * d, d * b.d);
+    }
     Fraction &operator*=(const Fraction &b) { return *this = Fraction(n * b.n, d * b.d); }
-    Fraction &operator/=(const Fraction &b) { return *this = Fraction(n * b.d, d * b.n); }
+    Fraction &operator/=(const Fraction &b) {
+        if (d == b.d) return *this = Fraction(n, b.n);
+        return *this = Fraction(n * b.d, d * b.n);
+    }
 
     friend Fraction operator+(const Fraction &a, const Fraction &b) { return Fraction(a) += b; }
     friend Fraction operator-(const Fraction &a, const Fraction &b) { return Fraction(a) -= b; }
@@ -45,9 +54,10 @@ struct Fraction {
 
     friend bool operator==(const Fraction &a, const Fraction &b) {
         if constexpr (use_gcd) return a.n == b.n && a.d == b.d;
-        else return a.n * b.d == b.n * a.d;
+        else return a.d == b.d ? a.n == b.n : a.n * b.d == b.n * a.d;
     }
     friend std::strong_ordering operator<=>(const Fraction &a, const Fraction &b) {
+        if (a.d == b.d) return a.n <=> b.n;
         return a.n * b.d <=> b.n * a.d;
     }
 
