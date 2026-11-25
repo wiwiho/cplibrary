@@ -18,7 +18,7 @@ struct SparseTable {
                         [&](int x){ return arr[x]; });
         }
     }
-    std::pair<int, T> query(int l, int r) {
+    std::pair<int, T> query(int l, int r) const {
         assert(l <= r);
         int t = std::__lg(r - l + 1);
         int idx = std::ranges::min(tab[t][l], tab[t][r - (1 << t) + 1], comp, 
