@@ -17,6 +17,9 @@ struct Line {
     Line() {}
     Line(const Pt &_a, const Pt &_b): a(_a), b(_b) {}
 
+    template<typename U, U _eps, typename _MulT>
+    Line(const Line<U, _eps, _MulT> &other): a(other.a), b(other.b) {}
+
     friend std::ostream &operator<<(std::ostream &o, const Line &ln) {
         return o << ln.a << "--" << ln.b;
     }
@@ -48,6 +51,13 @@ struct Line {
     friend Ret point_to_line_dist(const Pt &p, const Line &l) {
         if (l.a == l.b) { return dist<Ret>(p, l.a); }
         return std::abs(Ret(cross(l.a - l.b, l.a - p))) / abs<Ret>(l.direction());
+    }
+    // squared distances are exact with the default Ret, but comparing two of them needs O(C^6)
+    template<typename Ret = DefaultRational<T, MulT>>
+    friend Ret point_to_line_dist2(const Pt &p, const Line &l) {
+        if (l.a == l.b) { return Ret(dist2(p, l.a)); }
+        Ret c(cross(l.direction(), p - l.a));
+        return c * c / Ret(abs2(l.direction()));
     }
 
     friend int side(const Pt &p, const Line &l) {
@@ -114,11 +124,25 @@ struct Line {
             return point_to_line_dist<Ret>(p, l);
         return std::min(dist<Ret>(p, l.a), dist<Ret>(p, l.b));
     }
+    template<typename Ret = DefaultRational<T, MulT>>
+    friend Ret point_to_seg_dist2(const Pt &p, const Line &l) {
+        auto d = l.direction();
+        if (Pt::sign(dot(p - l.a, d)) >= 0 && Pt::sign(dot(p - l.b, d)) <= 0)
+            return point_to_line_dist2<Ret>(p, l);
+        return Ret(std::min(dist2(p, l.a), dist2(p, l.b)));
+    }
     template<typename Ret = DefaultFloat<T>>
     friend Ret seg_dist(const Line &l1, const Line &l2) {
         if (seg_intersect(l1, l2)) { return Ret(0); }
         return std::min({point_to_seg_dist<Ret>(l1.a, l2), point_to_seg_dist<Ret>(l1.b, l2),
                     point_to_seg_dist<Ret>(l2.a, l1), point_to_seg_dist<Ret>(l2.b, l1)});
+    }
+    // Ret should hold O(C^6) since the results are compared
+    template<typename Ret = DefaultRational<T, MulT>>
+    friend Ret seg_dist2(const Line &l1, const Line &l2) {
+        if (seg_intersect(l1, l2)) { return Ret(0); }
+        return std::min({point_to_seg_dist2<Ret>(l1.a, l2), point_to_seg_dist2<Ret>(l1.b, l2),
+                    point_to_seg_dist2<Ret>(l2.a, l1), point_to_seg_dist2<Ret>(l2.b, l1)});
     }
 };
 

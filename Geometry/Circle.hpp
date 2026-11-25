@@ -64,11 +64,12 @@ struct Circle {
     }
 
     // whether the segment intersects the boundary of the circle
-    template<typename Ret = DefaultFloat<T>>
+    template<typename Ret = DefaultRational<T, MulT>>
     friend bool seg_circle_intersect(const Ln &l, const Circle &c) {
         using RetP = Point<Ret, eps_for<Ret, T, eps>>;
+        Ret r(c.r);
         return std::max(point_to_circle(l.a, c), point_to_circle(l.b, c)) >= 0 &&
-               RetP::cmp(point_to_seg_dist<Ret>(c.o, l), Ret(c.r)) <= 0;
+               RetP::cmp(point_to_seg_dist2<Ret>(c.o, l), r * r) <= 0;
     }
 
     // circles shouldn't be identical

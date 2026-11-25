@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Numeric/Fraction.hpp"
+
 template <typename T>
 using DefaultFloat = std::conditional_t<std::is_floating_point_v<T>, T, double>;
 
@@ -29,3 +31,7 @@ inline constexpr Ret eps_for = []() {
 
 template<typename T>
 using WideInt = std::conditional_t<(sizeof(T) <= 4), long long, __int128>;
+
+// exact type for rational results such as squared distances
+template<typename T, typename MulT>
+using DefaultRational = std::conditional_t<std::integral<T>, Fraction<WideInt<MulT>>, MulT>;
