@@ -1,0 +1,66 @@
+---
+title: KMP
+documentation_of: ../../String/KMP.hpp
+---
+
+The failure function of a pattern, viewed as an automaton whose state is the number of matched characters.
+
+```cpp
+template<typename S = std::string> struct KMP;
+KMP(const S &s);
+int go(int st, const Char &c) const; // the state after reading c
+std::vector<int> match(const auto &t) const; // starting positions of s in t
+```
+
+* `S` can be any random access range compared with `==`, e.g. `std::vector<int>`; no alphabet is needed.
+* States are $0, \dots, n$, where $n = |s|$. State $n$ is a full match, and `go` from it continues as if from `link[n]`.
+* `link[i]` is the length of the longest proper border of `s[0, i)`, with `link[0]` $= -1$. Its tree is the border tree: [`link_tree(kmp)`](AutomatonGraph.hpp.html), rooted at $0$.
+* $O(n)$ to build. `go` is amortized $O(1)$ when reading a text in order, and `match` is $O(|t|)$.
+* `match` requires $n \ge 1$.
+
+## Members
+
+| Member | Description |
+| --- | --- |
+| `s`, `n` | the pattern and its length |
+| `link[i]` | the longest proper border of `s[0, i)`, $-1$ for $i = 0$ |
+| `size()` | number of states, $n + 1$ |
+| `go(st, c)` | the next state |
+| `match(t)` | starting positions of the occurrences of `s` in `t` |
+
+## Examples
+
+### Example: occurrences and the shortest period
+
+```cpp
+std::string s = "abab", t = "abababab";
+KMP kmp(s);
+std::vector<int> pos = kmp.match(t); // {0, 2, 4}
+int period = kmp.n - kmp.link[kmp.n]; // 2
+```
+
+### Example: occurrences of every prefix
+
+The prefix of length $i$ occurs in $s$ once for every prefix of length $j$ having it as a border, i.e. for every $j$ in the subtree of $i$ in the border tree.
+
+```cpp
+std::string s = "aabaa";
+KMP kmp(s);
+std::vector<int> occ(kmp.size(), 1);
+occ[0] = 0;
+for (int i = kmp.n; i > 0; i--) occ[kmp.link[i]] += occ[i]; // link[i] < i
+// occ[1] = 4 ("a"), occ[2] = 2 ("aa")
+```
+
+### Example: longest common border of two prefixes
+
+Borders of a prefix are its proper ancestors in the border tree.
+
+```cpp
+std::string s = "aabaabaa";
+KMP kmp(s);
+RootedTree t = link_tree(kmp);
+SparseTableLCA lca(t);
+auto common_border = [&](int p, int q) { return lca.lca(kmp.link[p], kmp.link[q]); };
+assert(common_border(5, 8) == 2);
+```
