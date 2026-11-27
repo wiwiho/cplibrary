@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':x:'
+  - icon: ':question:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
   - icon: ':question:'
@@ -12,9 +12,9 @@ data:
     title: Trie
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/number_of_substrings
@@ -111,7 +111,7 @@ data:
   path: test/library_checker/string/number_of_substrings.test.cpp
   requiredBy: []
   timestamp: '2026-11-28 02:25:08+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/string/number_of_substrings.test.cpp
 layout: document

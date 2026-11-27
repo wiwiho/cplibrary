@@ -29,7 +29,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/BellmanFord.hpp
     title: Bellman-Ford
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/BinaryLifting.hpp
     title: Binary Lifting
   - icon: ':heavy_check_mark:'
@@ -47,7 +47,7 @@ data:
   - icon: ':question:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/HLD.hpp
     title: Heavy-Light Decomposition
   - icon: ':heavy_check_mark:'
@@ -65,7 +65,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/ShortestPaths.hpp
     title: Shortest Paths (result)
-  - icon: ':x:'
+  - icon: ':question:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
   - icon: ':x:'
@@ -120,19 +120,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/library_checker/other/two_sat.test.cpp
     title: test/library_checker/other/two_sat.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/tree/jump_on_tree.test.cpp
     title: test/library_checker/tree/jump_on_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/tree/lca.test.cpp
     title: test/library_checker/tree/lca.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/tree/tree_diameter.test.cpp
     title: test/library_checker/tree/tree_diameter.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/tree/vertex_add_path_sum.test.cpp
     title: test/library_checker/tree/vertex_add_path_sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
     title: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
   - icon: ':heavy_check_mark:'

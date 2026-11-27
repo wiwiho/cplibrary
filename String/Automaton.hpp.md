@@ -11,10 +11,10 @@ data:
   - icon: ':question:'
     path: String/KMP.hpp
     title: KMP
-  - icon: ':x:'
+  - icon: ':question:'
     path: String/PalindromicTree.hpp
     title: Palindromic Tree
-  - icon: ':x:'
+  - icon: ':question:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
   - icon: ':question:'
@@ -36,10 +36,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/library_checker/string/aho_corasick.test.cpp
     title: test/library_checker/string/aho_corasick.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/eertree.test.cpp
     title: test/library_checker/string/eertree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings.test.cpp
     title: test/library_checker/string/number_of_substrings.test.cpp
   - icon: ':x:'

@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixArray.hpp
     title: Suffix Array
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixTree.hpp
     title: Suffix Tree
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/number_of_substrings
@@ -92,7 +92,7 @@ data:
   path: test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
   requiredBy: []
   timestamp: '2026-11-28 02:49:40+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
 layout: document

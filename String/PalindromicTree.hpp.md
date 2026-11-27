@@ -9,12 +9,12 @@ data:
   - icon: ':x:'
     path: test/codeforces/932G_palindrome_partition.test.cpp
     title: test/codeforces/932G_palindrome_partition.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/eertree.test.cpp
     title: test/library_checker/string/eertree.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/PalindromicTree.hpp\"\n\n#line 2 \"String/Automaton.hpp\"\
@@ -103,7 +103,7 @@ data:
   path: String/PalindromicTree.hpp
   requiredBy: []
   timestamp: '2026-11-28 02:25:12+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/library_checker/string/eertree.test.cpp
   - test/codeforces/932G_palindrome_partition.test.cpp

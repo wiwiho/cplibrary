@@ -8,7 +8,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: String/AhoCorasick.hpp
     title: Aho-Corasick
-  - icon: ':x:'
+  - icon: ':question:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
   _extendedVerifiedWith:
@@ -21,7 +21,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/library_checker/string/aho_corasick.test.cpp
     title: test/library_checker/string/aho_corasick.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings.test.cpp
     title: test/library_checker/string/number_of_substrings.test.cpp
   - icon: ':x:'

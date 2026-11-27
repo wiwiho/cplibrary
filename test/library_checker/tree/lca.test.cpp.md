@@ -7,26 +7,26 @@ data:
   - icon: ':question:'
     path: DataStructure/SparseTable.hpp
     title: Sparse Table
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/BinaryLifting.hpp
     title: Binary Lifting
   - icon: ':question:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/HLD.hpp
     title: Heavy-Light Decomposition
   - icon: ':question:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
-  - icon: ':x:'
+  - icon: ':question:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/lca
@@ -256,7 +256,7 @@ data:
   path: test/library_checker/tree/lca.test.cpp
   requiredBy: []
   timestamp: '2026-11-28 01:20:04+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/tree/lca.test.cpp
 layout: document

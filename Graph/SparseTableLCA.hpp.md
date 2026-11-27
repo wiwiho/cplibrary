@@ -15,7 +15,7 @@ data:
     title: Rooted Tree
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/tree/lca.test.cpp
     title: test/library_checker/tree/lca.test.cpp
   - icon: ':x:'
@@ -23,7 +23,7 @@ data:
     title: test/luogu/P5829_failure_tree.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/SparseTableLCA.hpp\"\n\n#line 2 \"Graph/RootedTree.hpp\"\
@@ -190,7 +190,7 @@ data:
   path: Graph/SparseTableLCA.hpp
   requiredBy: []
   timestamp: '2026-11-28 01:20:04+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/library_checker/tree/lca.test.cpp
   - test/luogu/P5829_failure_tree.test.cpp

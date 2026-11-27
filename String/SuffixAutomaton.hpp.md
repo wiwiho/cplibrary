@@ -9,7 +9,7 @@ data:
     title: Trie
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings.test.cpp
     title: test/library_checker/string/number_of_substrings.test.cpp
   - icon: ':x:'
@@ -20,7 +20,7 @@ data:
     title: test/luogu/P6139_generalized_suffix_automaton.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/SuffixAutomaton.hpp\"\n\n#line 2 \"String/Trie.hpp\"\
@@ -128,7 +128,7 @@ data:
   path: String/SuffixAutomaton.hpp
   requiredBy: []
   timestamp: '2026-11-28 02:25:08+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/library_checker/string/number_of_substrings.test.cpp
   - test/luogu/P6139_generalized_suffix_automaton.test.cpp

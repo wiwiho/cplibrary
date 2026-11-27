@@ -13,7 +13,7 @@ data:
   - icon: ':question:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
-  - icon: ':x:'
+  - icon: ':question:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
   - icon: ':question:'

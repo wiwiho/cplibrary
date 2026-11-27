@@ -19,7 +19,7 @@ data:
   - icon: ':question:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/HLD.hpp
     title: Heavy-Light Decomposition
   - icon: ':question:'

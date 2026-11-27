@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':x:'
+  - icon: ':question:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
   - icon: ':question:'

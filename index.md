@@ -17,7 +17,7 @@ data:
       title: Basic/template.cpp
   - name: DataStructure
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/BIT.hpp
       title: DataStructure/BIT.hpp
     - icon: ':warning:'
@@ -83,7 +83,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/BellmanFord.hpp
       title: Bellman-Ford
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/BinaryLifting.hpp
       title: Binary Lifting
     - icon: ':heavy_check_mark:'
@@ -104,7 +104,7 @@ data:
     - icon: ':question:'
       path: Graph/Graph.hpp
       title: Graph
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/HLD.hpp
       title: Heavy-Light Decomposition
     - icon: ':heavy_check_mark:'
@@ -122,7 +122,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/ShortestPaths.hpp
       title: Shortest Paths (result)
-    - icon: ':x:'
+    - icon: ':question:'
       path: Graph/SparseTableLCA.hpp
       title: LCA by Sparse Table
     - icon: ':x:'
@@ -178,31 +178,31 @@ data:
     - icon: ':question:'
       path: String/KMP.hpp
       title: KMP
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/LyndonFactorization.hpp
       title: Lyndon Factorization
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/MainLorentz.hpp
       title: Main-Lorentz
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/Manacher.hpp
       title: Manacher
-    - icon: ':x:'
+    - icon: ':question:'
       path: String/PalindromicTree.hpp
       title: Palindromic Tree
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/SuffixArray.hpp
       title: Suffix Array
-    - icon: ':x:'
+    - icon: ':question:'
       path: String/SuffixAutomaton.hpp
       title: Suffix Automaton
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/SuffixTree.hpp
       title: Suffix Tree
     - icon: ':question:'
       path: String/Trie.hpp
       title: Trie
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/ZFunction.hpp
       title: Z Function
   verificationCategories:
@@ -345,48 +345,48 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/library_checker/string/aho_corasick.test.cpp
       title: test/library_checker/string/aho_corasick.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/eertree.test.cpp
       title: test/library_checker/string/eertree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/enumerate_palindromes.test.cpp
       title: test/library_checker/string/enumerate_palindromes.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/lyndon_factorization.test.cpp
       title: test/library_checker/string/lyndon_factorization.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/number_of_substrings.test.cpp
       title: test/library_checker/string/number_of_substrings.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/number_of_substrings_suffix_array.test.cpp
       title: test/library_checker/string/number_of_substrings_suffix_array.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
       title: test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/runenumerate.test.cpp
       title: test/library_checker/string/runenumerate.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/suffixarray.test.cpp
       title: test/library_checker/string/suffixarray.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/string/zalgorithm.test.cpp
       title: test/library_checker/string/zalgorithm.test.cpp
   - name: test/library_checker/tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/tree/jump_on_tree.test.cpp
       title: test/library_checker/tree/jump_on_tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/tree/lca.test.cpp
       title: test/library_checker/tree/lca.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/tree/tree_diameter.test.cpp
       title: test/library_checker/tree/tree_diameter.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/tree/vertex_add_path_sum.test.cpp
       title: test/library_checker/tree/vertex_add_path_sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
       title: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
   - name: test/luogu

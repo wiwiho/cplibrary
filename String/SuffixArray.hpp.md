@@ -2,22 +2,22 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixTree.hpp
     title: Suffix Tree
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings_suffix_array.test.cpp
     title: test/library_checker/string/number_of_substrings_suffix_array.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
     title: test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/suffixarray.test.cpp
     title: test/library_checker/string/suffixarray.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/SuffixArray.hpp\"\n\n// SA-IS, s[n - 1] = 0 must\
@@ -96,7 +96,7 @@ data:
   requiredBy:
   - String/SuffixTree.hpp
   timestamp: '2026-11-28 02:35:16+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/library_checker/string/number_of_substrings_suffix_array.test.cpp
   - test/library_checker/string/number_of_substrings_suffix_tree.test.cpp

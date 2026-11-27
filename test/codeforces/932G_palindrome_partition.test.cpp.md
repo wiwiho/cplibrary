@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':x:'
+  - icon: ':question:'
     path: String/PalindromicTree.hpp
     title: Palindromic Tree
   _extendedRequiredBy: []

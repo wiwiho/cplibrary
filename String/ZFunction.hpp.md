@@ -2,19 +2,19 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/MainLorentz.hpp
     title: Main-Lorentz
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/runenumerate.test.cpp
     title: test/library_checker/string/runenumerate.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/library_checker/string/zalgorithm.test.cpp
     title: test/library_checker/string/zalgorithm.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/ZFunction.hpp\"\n\n// z[i] = lcp of s and s[i, n),\
@@ -36,7 +36,7 @@ data:
   requiredBy:
   - String/MainLorentz.hpp
   timestamp: '2026-11-28 02:35:16+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/library_checker/string/runenumerate.test.cpp
   - test/library_checker/string/zalgorithm.test.cpp
