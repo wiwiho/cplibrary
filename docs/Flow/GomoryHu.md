@@ -29,7 +29,7 @@ for (int v = 0; v < n; v++)
 SparseTable<int> st(n, w);
 auto cut = [&](int u, int v) {
     int res = INT_MAX;
-    hld.path(u, v, true, [&](int l, int r, bool) { res = std::min(res, st.query(l, r - 1).second); });
+    hld.path(u, v, true, [&](int l, int r, bool) { res = std::min(res, st.query(l, r).second); });
     return res;
 };
 ```

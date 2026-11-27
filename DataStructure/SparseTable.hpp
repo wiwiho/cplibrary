@@ -18,10 +18,11 @@ struct SparseTable {
                         [&](int x){ return arr[x]; });
         }
     }
+    // [l, r), returns (index, value) of the minimum
     std::pair<int, T> query(int l, int r) const {
-        assert(l <= r);
-        int t = std::__lg(r - l + 1);
-        int idx = std::ranges::min(tab[t][l], tab[t][r - (1 << t) + 1], comp, 
+        assert(l < r);
+        int t = std::__lg(r - l);
+        int idx = std::ranges::min(tab[t][l], tab[t][r - (1 << t)], comp, 
                 [&](int x){ return arr[x]; });
         return std::make_pair(idx, arr[idx]);
     }

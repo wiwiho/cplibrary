@@ -43,7 +43,7 @@ int main(){
         std::cin >> u >> v;
         int ans = INT_MAX;
         hld.path(u, v, true, [&](int l, int r, [[maybe_unused]] bool up) {
-            ans = std::min(ans, tab.query(l, r - 1).second);
+            ans = std::min(ans, tab.query(l, r).second);
         });
         std::cout << ans << "\n";
     }

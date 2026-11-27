@@ -22,7 +22,7 @@ struct SparseTableLCA {
     int lca(int u, int v) const {
         if (u == v) return u;
         auto [l, r] = std::minmax(t.in[u], t.in[v]);
-        return t.order[st.query(l + 1, r).second];
+        return t.order[st.query(l + 1, r + 1).second];
     }
 };
 static_assert(LCAImpl<SparseTableLCA>);

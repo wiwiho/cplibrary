@@ -17,7 +17,7 @@ int main(){
     while (q--) {
         int l, r;
         std::cin >> l >> r;
-        std::cout << tab.query(l, r - 1).second << "\n";
+        std::cout << tab.query(l, r).second << "\n";
     }
 
 
