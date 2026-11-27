@@ -27,8 +27,18 @@ jobs:
     - name: Install g++-16
       run: |
         sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-        sudo apt-get update
-        sudo apt-get install -y g++-16
+        for i in 1 2 3; do
+          sudo apt-get update && sudo apt-get install -y g++-16 && break
+          echo "attempt $i failed, retrying"
+          sleep 30
+        done
+
+    # oj-verify lists dependencies with the compiler, even for verified and IGNORE tests;
+    # without it every timestamp is dropped and the cleared file is pushed, so stop here instead
+    - name: Check g++-16
+      run: |
+        g++-16 --version
+        printf '#include <cassert>\n#include <bits/stdc++.h>\nint main() {}\n' | g++-16 -std=c++23 -x c++ - -o /dev/null
 
     - name: Install dependencies
       run: |
