@@ -1,12 +1,32 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Centers.hpp
+    title: Geometry/Centers.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    ERROR: '0.000001'
+    PROBLEM: https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_C
+    links:
+    - https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_C
   bundledCode: "#line 1 \"test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp\"\
     \n#define PROBLEM \"https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_C\"\
     \n#define ERROR 0.000001\n\n#include <cassert>\n#include <bits/stdc++.h>\n#line\
@@ -168,12 +188,17 @@ data:
     \ c;\n    std::cin >> a.x >> a.y >> b.x >> b.y >> c.x >> c.y;\n    auto o = circumcenter(a,\
     \ b, c);\n    std::cout << std::fixed << std::setprecision(10) << o.x << ' ' <<\
     \ o.y << ' ' << dist(o, decltype(o)(a)) << '\\n';\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Centers.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
+  - Geometry/Point.hpp
   isVerificationFile: true
   path: test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-25 22:29:35+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp
 layout: document

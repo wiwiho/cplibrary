@@ -1,12 +1,35 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Circle.hpp
+    title: Geometry/Circle.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Line.hpp
+    title: Geometry/Line.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    ERROR: '0.00001'
+    PROBLEM: https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_G
+    links:
+    - https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_G
   bundledCode: "#line 1 \"test/aoj/CGL_7_G_common_tangent.test.cpp\"\n#define PROBLEM\
     \ \"https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_G\"\n#define\
     \ ERROR 0.00001\n\n#include <cassert>\n#include <bits/stdc++.h>\n#line 2 \"Geometry/Circle.hpp\"\
@@ -344,12 +367,18 @@ data:
     \ count_common_tangents(c1, c2); type == 1 || type == 3)\n        res.push_back(circle_intersection(c1,\
     \ c2)[0]);\n    std::ranges::sort(res);\n    std::cout << std::fixed << std::setprecision(10);\n\
     \    for (auto q : res) std::cout << q.x << ' ' << q.y << '\\n';\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Circle.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
+  - Geometry/Point.hpp
+  - Geometry/Line.hpp
   isVerificationFile: true
   path: test/aoj/CGL_7_G_common_tangent.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-25 22:29:35+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/aoj/CGL_7_G_common_tangent.test.cpp
 layout: document

@@ -1,11 +1,29 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/CSES/2195_convex_hull.test.cpp
+    title: test/CSES/2195_convex_hull.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/library_checker/geo/static_convex_hull.test.cpp
+    title: test/library_checker/geo/static_convex_hull.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Geometry/ConvexHull.hpp\"\n\n#line 2 \"Geometry/Point.hpp\"\
@@ -182,13 +200,19 @@ data:
     \ pts[hull.back()], pts[j]) < 0)\n                hull.pop_back();\n         \
     \   hull.push_back(j);\n        }\n        hull.pop_back();\n        std::ranges::reverse(id);\n\
     \    }\n    return hull;\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Point.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
   isVerificationFile: false
   path: Geometry/ConvexHull.hpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-11-25 22:29:35+08:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/CSES/2195_convex_hull.test.cpp
+  - test/library_checker/geo/static_convex_hull.test.cpp
 documentation_of: Geometry/ConvexHull.hpp
 layout: document
 redirect_from:

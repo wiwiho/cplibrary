@@ -1,7 +1,22 @@
 ---
 data:
-  _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: Geometry/HalfPlaneIntersection.hpp
+    title: Geometry/HalfPlaneIntersection.hpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -157,11 +172,16 @@ data:
     \ MulT>;\n    if (int A = half_plane(a, base), B = half_plane(b, base); A != B)\n\
     \        return A < B;\n    if (int res = Pt::sign(cross(a, b)); res != 0)\n \
     \       return res > 0;\n    return dist2(a) < dist2(b);\n}\n\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Point.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
   isVerificationFile: false
   path: Geometry/PolarAngle.hpp
-  requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
+  requiredBy:
+  - Geometry/HalfPlaneIntersection.hpp
+  timestamp: '2026-11-25 22:29:35+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Geometry/PolarAngle.hpp

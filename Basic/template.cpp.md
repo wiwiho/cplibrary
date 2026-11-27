@@ -52,7 +52,7 @@ data:
   isVerificationFile: false
   path: Basic/template.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
+  timestamp: '2026-10-14 23:00:23+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Basic/template.cpp

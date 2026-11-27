@@ -1,12 +1,19 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Numeric/BigInt.hpp
+    title: Numeric/BigInt.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    PROBLEM: https://judge.yosupo.jp/problem/many_aplusb_128bit
+    links:
+    - https://judge.yosupo.jp/problem/many_aplusb_128bit
   bundledCode: "#line 1 \"test/library_checker/sample/many_aplusb_128bit.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/many_aplusb_128bit\"\n\n#include\
     \ <cassert>\n#include <bits/stdc++.h>\n#line 2 \"Numeric/BigInt.hpp\"\n\n// The\
@@ -148,12 +155,13 @@ data:
     \n    int t;\n    std::cin >> t;\n    while (t--) {\n        BigInt<4> a, b;\n\
     \        std::cin >> a >> b;\n        std::cout << a + b << \"\\n\";\n    }\n\
     }\n"
-  dependsOn: []
+  dependsOn:
+  - Numeric/BigInt.hpp
   isVerificationFile: true
   path: test/library_checker/sample/many_aplusb_128bit.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-25 22:29:21+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/sample/many_aplusb_128bit.test.cpp
 layout: document

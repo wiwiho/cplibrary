@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/library_checker/sample/many_aplusb_128bit.test.cpp
+    title: test/library_checker/sample/many_aplusb_128bit.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Numeric/BigInt.hpp\"\n\n// The header contains a lot of\
@@ -269,9 +272,10 @@ data:
   isVerificationFile: false
   path: Numeric/BigInt.hpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-11-25 22:29:21+08:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/library_checker/sample/many_aplusb_128bit.test.cpp
 documentation_of: Numeric/BigInt.hpp
 layout: document
 redirect_from:

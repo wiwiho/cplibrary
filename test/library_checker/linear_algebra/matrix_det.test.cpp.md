@@ -1,12 +1,28 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Math/FastPow.hpp
+    title: Math/FastPow.hpp
+  - icon: ':heavy_check_mark:'
+    path: Math/GaussJordanElimination.hpp
+    title: Math/GaussJordanElimination.hpp
+  - icon: ':heavy_check_mark:'
+    path: Math/Matrix.hpp
+    title: Math/Matrix.hpp
+  - icon: ':heavy_check_mark:'
+    path: Math/ModInt.hpp
+    title: Math/ModInt.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    PROBLEM: https://judge.yosupo.jp/problem/matrix_det
+    links:
+    - https://judge.yosupo.jp/problem/matrix_det
   bundledCode: "#line 1 \"test/library_checker/linear_algebra/matrix_det.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/matrix_det\"\n\n#include <cassert>\n\
     #include <bits/stdc++.h>\n#line 2 \"Math/ModInt.hpp\"\n\n#line 2 \"Math/FastPow.hpp\"\
@@ -95,12 +111,16 @@ data:
     \ = Matrix<modint>;\n\n    matrix a(n, n);\n    for (int i = 0; i < n; i++)\n\
     \        for (int j = 0; j < n; j++)\n            std::cin >> a[i][j];\n\n   \
     \ GaussJordan elim(a);\n    std::cout << elim.det << \"\\n\";\n\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Math/ModInt.hpp
+  - Math/FastPow.hpp
+  - Math/GaussJordanElimination.hpp
+  - Math/Matrix.hpp
   isVerificationFile: true
   path: test/library_checker/linear_algebra/matrix_det.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-10-17 00:36:21+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/linear_algebra/matrix_det.test.cpp
 layout: document

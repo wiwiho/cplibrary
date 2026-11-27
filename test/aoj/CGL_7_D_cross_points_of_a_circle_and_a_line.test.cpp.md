@@ -1,12 +1,35 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Circle.hpp
+    title: Geometry/Circle.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Line.hpp
+    title: Geometry/Line.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    ERROR: '0.000001'
+    PROBLEM: https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_D
+    links:
+    - https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_D
   bundledCode: "#line 1 \"test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp\"\
     \n#define PROBLEM \"https://onlinejudge.u-aizu.ac.jp/courses/library/4/CGL/all/CGL_7_D\"\
     \n#define ERROR 0.000001\n\n#include <cassert>\n#include <bits/stdc++.h>\n#line\
@@ -342,12 +365,18 @@ data:
     \ >> l.a.x >> l.a.y >> l.b.x >> l.b.y;\n        auto res = circle_line_intersection(c,\
     \ l);\n        std::ranges::sort(res);\n        std::cout << res[0].x << ' ' <<\
     \ res[0].y << ' ' << res[1].x << ' ' << res[1].y << '\\n';\n    }\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Circle.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
+  - Geometry/Point.hpp
+  - Geometry/Line.hpp
   isVerificationFile: true
   path: test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-25 22:29:35+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
 layout: document

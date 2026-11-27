@@ -1,11 +1,50 @@
 ---
 data:
-  _extendedDependsOn: []
-  _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Circle.hpp
+    title: Geometry/Circle.hpp
+  - icon: ':warning:'
+    path: Geometry/HalfPlaneIntersection.hpp
+    title: Geometry/HalfPlaneIntersection.hpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+    title: test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
+    title: test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
+    title: test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+    title: test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_G_common_tangent.test.cpp
+    title: test/aoj/CGL_7_G_common_tangent.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
+    title: test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
+    title: test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Geometry/Line.hpp\"\n\n#line 2 \"Geometry/utils.hpp\"\n\n\
@@ -305,13 +344,26 @@ data:
     \ l1)});\n    }\n};\n\ntemplate<typename PointType>\nstruct LineType;\n\ntemplate<typename\
     \ T, T eps, typename MulT>\nstruct LineType<Point<T, eps, MulT>> {\n    using\
     \ type = Line<T, eps, MulT>;\n};\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
+  - Geometry/Point.hpp
   isVerificationFile: false
   path: Geometry/Line.hpp
-  requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  requiredBy:
+  - Geometry/HalfPlaneIntersection.hpp
+  - Geometry/Circle.hpp
+  timestamp: '2026-11-25 22:29:35+08:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+  - test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
+  - test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+  - test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
+  - test/aoj/CGL_7_G_common_tangent.test.cpp
+  - test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
+  - test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
 documentation_of: Geometry/Line.hpp
 layout: document
 redirect_from:

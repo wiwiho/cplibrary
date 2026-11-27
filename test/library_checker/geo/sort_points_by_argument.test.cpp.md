@@ -1,12 +1,28 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    PROBLEM: https://judge.yosupo.jp/problem/sort_points_by_argument
+    links:
+    - https://judge.yosupo.jp/problem/sort_points_by_argument
   bundledCode: "#line 1 \"test/library_checker/geo/sort_points_by_argument.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sort_points_by_argument\"\n\
     \n#include <cassert>\n#include <bits/stdc++.h>\n#line 2 \"Geometry/Point.hpp\"\
@@ -156,12 +172,16 @@ data:
     \ = group(a), B = group(b); A != B)\n            return A < B;\n        return\
     \ cross(a, b) > 0;\n    });\n\n    for (auto p : pts) std::cout << p.x << \" \"\
     \ << p.y << \"\\n\";\n\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Point.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
   isVerificationFile: true
   path: test/library_checker/geo/sort_points_by_argument.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-25 22:29:35+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/geo/sort_points_by_argument.test.cpp
 layout: document

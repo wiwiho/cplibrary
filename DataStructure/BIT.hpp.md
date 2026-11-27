@@ -2,10 +2,16 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _extendedVerifiedWith:
+  - icon: ':x:'
+    path: test/library_checker/tree/vertex_add_path_sum.test.cpp
+    title: test/library_checker/tree/vertex_add_path_sum.test.cpp
+  - icon: ':x:'
+    path: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
+    title: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"DataStructure/BIT.hpp\"\n\ntemplate<typename T, typename\
@@ -29,9 +35,11 @@ data:
   isVerificationFile: false
   path: DataStructure/BIT.hpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-10-17 00:36:21+08:00'
+  verificationStatus: LIBRARY_ALL_WA
+  verifiedWith:
+  - test/library_checker/tree/vertex_add_subtree_sum.test.cpp
+  - test/library_checker/tree/vertex_add_path_sum.test.cpp
 documentation_of: DataStructure/BIT.hpp
 layout: document
 redirect_from:

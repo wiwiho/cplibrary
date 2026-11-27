@@ -1,13 +1,33 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/ConvexHull.hpp
+    title: Geometry/ConvexHull.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
-  attributes: {}
-  bundledCode: "#line 1 \"test/CSES/2196_convex_hull.test.cpp\"\n#define PROBLEM \"\
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    IGNORE: ''
+    IGNORE_IF_GCC: ''
+    links:
+    - https://cses.fi/problemset/task/2195
+  bundledCode: "#line 1 \"test/CSES/2195_convex_hull.test.cpp\"\n#define PROBLEM \"\
     https://cses.fi/problemset/task/2195\"\n#define IGNORE\n\n#include <cassert>\n\
     #include <bits/stdc++.h>\n#line 2 \"Geometry/Point.hpp\"\n\n#line 2 \"Geometry/utils.hpp\"\
     \n\n#line 2 \"Numeric/Fraction.hpp\"\n\n#line 2 \"Numeric/i128.hpp\"\n\ninline\
@@ -159,7 +179,7 @@ data:
     \ - sz >= 2 && ori(pts[hull.end()[-2]], pts[hull.back()], pts[j]) < 0)\n     \
     \           hull.pop_back();\n            hull.push_back(j);\n        }\n    \
     \    hull.pop_back();\n        std::ranges::reverse(id);\n    }\n    return hull;\n\
-    }\n#line 8 \"test/CSES/2196_convex_hull.test.cpp\"\n\nusing Pt = Point<int, 0,\
+    }\n#line 8 \"test/CSES/2195_convex_hull.test.cpp\"\n\nusing Pt = Point<int, 0,\
     \ long long>;\n\nint main(){\n    std::ios_base::sync_with_stdio(false);\n   \
     \ std::cin.tie(0);\n    \n    int n;\n    std::cin >> n;\n\n    std::vector<Pt>\
     \ pts(n);\n    for (int i = 0; i < n; i++) std::cin >> pts[i].x >> pts[i].y;\n\
@@ -175,17 +195,22 @@ data:
     \ = get_convex_hull_nonstrict(pts);\n\n    std::cout << std::ssize(convex_hull)\
     \ << \"\\n\";\n    for (auto id : convex_hull) {\n        auto p = pts[id];\n\
     \        std::cout << p.x << \" \" << p.y << \"\\n\";\n    }\n\n}\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/Point.hpp
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
+  - Geometry/ConvexHull.hpp
   isVerificationFile: true
-  path: test/CSES/2196_convex_hull.test.cpp
+  path: test/CSES/2195_convex_hull.test.cpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-27 20:34:59+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/CSES/2196_convex_hull.test.cpp
+documentation_of: test/CSES/2195_convex_hull.test.cpp
 layout: document
 redirect_from:
-- /verify/test/CSES/2196_convex_hull.test.cpp
-- /verify/test/CSES/2196_convex_hull.test.cpp.html
-title: test/CSES/2196_convex_hull.test.cpp
+- /verify/test/CSES/2195_convex_hull.test.cpp
+- /verify/test/CSES/2195_convex_hull.test.cpp.html
+title: test/CSES/2195_convex_hull.test.cpp
 ---

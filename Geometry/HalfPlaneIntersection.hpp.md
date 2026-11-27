@@ -1,6 +1,24 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Line.hpp
+    title: Geometry/Line.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/Point.hpp
+    title: Geometry/Point.hpp
+  - icon: ':warning:'
+    path: Geometry/PolarAngle.hpp
+    title: Geometry/PolarAngle.hpp
+  - icon: ':heavy_check_mark:'
+    path: Geometry/utils.hpp
+    title: Geometry/utils.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/Fraction.hpp
+    title: Numeric/Fraction.hpp
+  - icon: ':heavy_check_mark:'
+    path: Numeric/i128.hpp
+    title: Numeric/i128.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false
@@ -276,11 +294,17 @@ data:
     \            pop_back(2, p), pop_front(2, p), dq.push_back(p);\n    pop_back(3,\
     \ dq[0]), pop_front(3, dq.back());\n    return std::vector<Ln>(dq.begin(), dq.end());\n\
     }\n"
-  dependsOn: []
+  dependsOn:
+  - Geometry/utils.hpp
+  - Numeric/Fraction.hpp
+  - Numeric/i128.hpp
+  - Geometry/Point.hpp
+  - Geometry/Line.hpp
+  - Geometry/PolarAngle.hpp
   isVerificationFile: false
   path: Geometry/HalfPlaneIntersection.hpp
   requiredBy: []
-  timestamp: '1970-01-01 00:00:00+00:00'
+  timestamp: '2026-11-25 22:29:35+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Geometry/HalfPlaneIntersection.hpp
