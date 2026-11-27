@@ -6,9 +6,10 @@ documentation_of: ../../Graph/BipartiteMatching.hpp
 Maximum matching on a [BipartiteGraph](BipartiteGraph.hpp.html), by Kuhn's algorithm or Hopcroft-Karp, and what follows from it.
 
 ```cpp
-BipartiteMatching(const BipartiteGraph &g);
+template<typename W> BipartiteMatching(const BipartiteGraph<W> &g);
 ```
 
+* Weights are ignored; see [KuhnMunkres](KuhnMunkres.hpp.html) for weighted matching.
 * It keeps a reference to `g`, which must outlive it. Edges may be added to `g` at any time; the algorithms continue from the current matching.
 * Both sides are fixed when it is constructed.
 

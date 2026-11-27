@@ -3,15 +3,17 @@
 #include "BipartiteGraph.hpp"
 
 // both algorithms continue from the current matching, so edges can be added to g in between
+// weights of g are ignored
+template<typename W>
 struct BipartiteMatching {
-    const BipartiteGraph &g;
+    const BipartiteGraph<W> &g;
     // partners, -1 if unmatched; mle[l] is the id of the matched edge of l
     std::vector<int> ml, mr, mle;
     int size = 0;
 
-    BipartiteMatching(const BipartiteGraph &_g): g(_g), ml(g.nl, -1), mr(g.nr, -1), mle(g.nl, -1),
+    BipartiteMatching(const BipartiteGraph<W> &_g): g(_g), ml(g.nl, -1), mr(g.nr, -1), mle(g.nl, -1),
             vis(g.nr), dis(g.nl), it(g.nl) {}
-    BipartiteMatching(const BipartiteGraph &&) = delete;
+    BipartiteMatching(const BipartiteGraph<W> &&) = delete;
 
     void reset() {
         std::ranges::fill(ml, -1), std::ranges::fill(mr, -1), std::ranges::fill(mle, -1);
@@ -48,7 +50,7 @@ struct BipartiteMatching {
     Graph<true> alternating_graph() const {
         Graph<true> res(g.nl + g.nr);
         for (int eid = 0; eid < g.m(); eid++) {
-            auto [l, r] = g.edges[eid];
+            int l = g.edges[eid].from, r = g.edges[eid].to;
             if (mle[l] == eid) res.add_edge(g.nl + r, l);
             else res.add_edge(l, g.nl + r);
         }
