@@ -19,6 +19,19 @@ struct BipartiteMatching {
         std::ranges::fill(ml, -1), std::ranges::fill(mr, -1), std::ranges::fill(mle, -1);
         size = 0;
     }
+    bool is_matched(int eid) const { return mle[g.edges[eid].from] == eid; }
+    // adds edge eid to the matching, its endpoints must be unmatched
+    void match(int eid) {
+        int l = g.edges[eid].from, r = g.edges[eid].to;
+        assert(ml[l] == -1 && mr[r] == -1);
+        ml[l] = r, mr[r] = l, mle[l] = eid, size++;
+    }
+    // removes edge eid from the matching, it must be matched
+    void unmatch(int eid) {
+        int l = g.edges[eid].from;
+        assert(mle[l] == eid);
+        mr[ml[l]] = -1, ml[l] = mle[l] = -1, size--;
+    }
     // one dfs from an unmatched l, O(V + E); returns whether the matching grew
     bool augment(int l) {
         if (ml[l] != -1) return false;
@@ -51,10 +64,24 @@ struct BipartiteMatching {
         Graph<true> res(g.nl + g.nr);
         for (int eid = 0; eid < g.m(); eid++) {
             int l = g.edges[eid].from, r = g.edges[eid].to;
-            if (mle[l] == eid) res.add_edge(g.nl + r, l);
+            if (is_matched(eid)) res.add_edge(g.nl + r, l);
             else res.add_edge(l, g.nl + r);
         }
         return res;
+    }
+    // {left, right} vertices reachable by alternating paths from the unmatched left vertices
+    // (left ones by even paths, right ones by odd paths); a right vertex reached is unmatched
+    // iff there is an augmenting path to it
+    std::pair<std::vector<bool>, std::vector<bool>> alternating_reach() const {
+        std::vector<int> src;
+        for (int l = 0; l < g.nl; l++)
+            if (ml[l] == -1) src.push_back(l);
+        return reach_from(src);
+    }
+    // the same from one unmatched left vertex s
+    std::pair<std::vector<bool>, std::vector<bool>> alternating_reach(int s) const {
+        assert(ml[s] == -1);
+        return reach_from({s});
     }
     // for a maximum matching: {left, right} chosen vertices of a minimum vertex cover (Konig)
     std::pair<std::vector<bool>, std::vector<bool>> min_vertex_cover() const {
@@ -112,12 +139,9 @@ private:
         dis[l] = -1;
         return false;
     }
-    // vertices reachable from unmatched left vertices in the alternating graph
-    std::pair<std::vector<bool>, std::vector<bool>> alternating_reach() const {
+    std::pair<std::vector<bool>, std::vector<bool>> reach_from(std::vector<int> q) const {
         std::vector<bool> zl(g.nl), zr(g.nr);
-        std::vector<int> q;
-        for (int l = 0; l < g.nl; l++)
-            if (ml[l] == -1) zl[l] = true, q.push_back(l);
+        for (int l : q) zl[l] = true;
         for (int i = 0; i < std::ssize(q); i++)
             for (auto [r, eid] : g.g[q[i]])
                 if (eid != mle[q[i]] && !zr[r]) {

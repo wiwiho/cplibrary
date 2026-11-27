@@ -24,6 +24,10 @@ template<typename W> BipartiteMatching(const BipartiteGraph<W> &g);
 | `hopcroft_karp()` | the same in $O(E \sqrt{V})$ |
 | `augment(l)` | one augmenting path search from an unmatched left vertex $l$, $O(V + E)$; returns whether the matching grew |
 | `reset()` | empties the matching |
+| `is_matched(eid)` | whether edge `eid` is in the matching |
+| `match(eid)` | adds edge `eid` to the matching; its endpoints must be unmatched |
+| `unmatch(eid)` | removes edge `eid` from the matching; it must be matched |
+| `alternating_reach()`, `alternating_reach(s)` | `{left, right}` flags of the vertices reachable by alternating paths from all unmatched left vertices, or from one unmatched left vertex $s$: left ones by paths of even length, right ones by paths of odd length. A right vertex reached is unmatched iff there is an augmenting path to it |
 | `alternating_graph()` | a directed `Graph` on $nl + nr$ vertices (right $r$ is $nl + r$) where edge `eid` goes left to right if unmatched and right to left if matched; alternating paths from unmatched left vertices are exactly its paths |
 | `min_vertex_cover()` | for a maximum matching: `{left, right}` flags of a minimum vertex cover (König's theorem) |
 | `max_independent_set()` | for a maximum matching: the complement of the cover |
@@ -57,6 +61,19 @@ for (int l = 0; l < nl; l++) {
 }
 ```
 
+### Example: starting from a given matching
+
+```cpp
+BipartiteGraph g(3, 3);
+int e0 = g.add_edge(0, 0);
+g.add_edge(0, 1), g.add_edge(1, 0), g.add_edge(2, 2);
+BipartiteMatching bm(g);
+bm.match(e0);                      // 0 - 0 is matched
+auto [zl, zr] = bm.alternating_reach(1);
+bool aug = zr[1];                  // 1 -> 0 -> 0 -> 1 is augmenting, right 1 is unmatched
+bm.kuhn();                         // continues from the given matching
+```
+
 ### Example: minimum vertex cover and maximum independent set
 
 ```cpp
@@ -71,6 +88,19 @@ auto [il, ir] = bm.max_independent_set(); // nl + nr - bm.size vertices
 ### Example: left vertices that are unmatched in some maximum matching
 
 They are those reachable from an unmatched left vertex by an alternating path.
+
+```cpp
+BipartiteGraph g(3, 2);
+g.add_edge(0, 0), g.add_edge(1, 0), g.add_edge(2, 1);
+BipartiteMatching bm(g);
+bm.kuhn();
+auto [zl, zr] = bm.alternating_reach();
+for (int l = 0; l < g.nl; l++) if (zl[l]) std::cout << l << " can be unmatched\n";
+```
+
+### Example: the same with the alternating graph
+
+`alternating_graph` gives a `Graph` for anything more than reachability, e.g. shortest alternating paths or SCCs.
 
 ```cpp
 BipartiteGraph g(3, 2);
