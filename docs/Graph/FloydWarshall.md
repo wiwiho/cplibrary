@@ -12,7 +12,7 @@ template<typename N> std::vector<int> floyd_warshall_path(const N &nxt, int u, i
 ```
 
 * Before: `d[i][j]` is the edge weight (`inf` if none) and `d[i][i]` $= 0$. After: the distances.
-* Returns `false` if there is a negative cycle, and `d` is then unspecified. It stops at the first negative cycle, so the values never exceed $2(n - 1)W$ in absolute value, where $W$ is the maximum $|w|$; `inf` must be larger than that.
+* Returns `false` if there is a negative cycle, and `d` is then unspecified. It stops at the first negative cycle, so the values never exceed $2(n - 1)W$ in absolute value, where $W$ is the maximum $\lvert w \rvert$; `inf` must be larger than that.
 * The second version also fills `nxt[i][j]`, the vertex after $i$ on a shortest path from $i$ to $j$ ($-1$ if unreachable); `floyd_warshall_path` reads a path from it (empty if unreachable). It is several times slower since it cannot be vectorized.
 * $O(n^3)$ time
 

@@ -16,12 +16,12 @@ void for_each_series(int v, auto f) const; // f(u, d, k) for each series of pali
 * State $0$ has `len` $-1$ and is the root; state $1$ is the empty palindrome with `link[1]` $= 0$. So `link` is one tree rooted at $0$, and [`link_tree(pam)`](AutomatonGraph.hpp.html) works directly. The distinct nonempty palindromes are states $2, \dots$, `size() - 1`.
 * `go(v, c)` is the palindrome `c + (palindrome of v) + c`; from state $0$ it is the single character `c`.
 * `link[v]` is the longest proper palindromic suffix. New states are appended, so `link[v] < v` and `u > v` for every transition `v -> u`: loop over states in reverse to push values up the links.
-* At most $|s| + 2$ states. $O(|s|)$ amortized time with `ArrayNext` (times $O(\log \sigma)$ with `MapNext`).
+* At most $\lvert s \rvert + 2$ states. $O(\lvert s \rvert)$ amortized time with `ArrayNext` (times $O(\log \sigma)$ with `MapNext`).
 * The string is stored in `s`, and `last` is the state of its longest palindromic suffix. Only one string is supported.
 
 ## Series links
 
-The nonempty palindromic suffixes of a palindrome $v$ (the states $v$, `link[v]`, ..., up to $1$) split into $O(\log |v|)$ series whose lengths are arithmetic progressions. This is the tool for DP over all palindromic suffixes, such as palindrome partition, in $O(n \log n)$.
+The nonempty palindromic suffixes of a palindrome $v$ (the states $v$, `link[v]`, ..., up to $1$) split into $O(\log \lvert v \rvert)$ series whose lengths are arithmetic progressions. This is the tool for DP over all palindromic suffixes, such as palindrome partition, in $O(n \log n)$.
 
 * `dif[v]` $=$ `len[v] - len[link[v]]`, and `slink[v]` is the first state among `link[v]`, `link[link[v]]`, ... whose `dif` differs from `dif[v]`. Both are defined for $v \ge 2$.
 * `for_each_series(v, f)` calls `f(u, d, k)` for each series, longest first: the states `u`, `link[u]`, ... ($k$ of them, the last one's link is `slink[u]`), with lengths `len[u]`, `len[u] - d`, ..., `len[u] - (k - 1) d`. The next series starts at `slink[u]`.
