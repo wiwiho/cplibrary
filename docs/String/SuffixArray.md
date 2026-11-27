@@ -12,6 +12,7 @@ std::vector<int> sa_is(const std::vector<int> &s); // the raw SA-IS
 
 * `s` can be any random access range compared with `<` (e.g. `std::vector<long long>`, with negative or large values): values other than `char` are compressed first, in $O(n \log n)$.
 * There is no sentinel: `sa` is a permutation of $0, \dots, n - 1$.
+* [SuffixTree](SuffixTree.hpp.html) builds the suffix tree from it.
 * $O(n)$ for `std::string`.
 * `sa_is(s)` needs `s.back()` $= 0$ and every other value $\ge 1$; it uses `max(s) + 1` buckets, so keep the values small. Its result includes the sentinel, so it starts with `s.size() - 1`.
 
