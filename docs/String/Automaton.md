@@ -13,7 +13,7 @@ template<typename A> concept LinkedAutomaton;   // Automaton with link
 template<typename A> concept TableAutomaton;    // Automaton with next
 ```
 
-* States are $0, \dots$, `size() - 1`, and $0$ is the root (the empty string). `go(v, c)` is the next state, or $-1$ if there is none.
+* States are $0, \dots$, `size() - 1`, and $0$ is the root (the empty string, except in `PalindromicTree`). `go(v, c)` is the next state, or $-1$ if there is none.
 * `link[v]` is the fail / suffix link, $-1$ for the root. It always points to a state of a shorter string, so `link` is a tree rooted at $0$: [`link_tree`](AutomatonGraph.hpp.html) works on any `LinkedAutomaton`.
 * `next[v]` is the `NextTable` of $v$: [`transition_graph`](AutomatonGraph.hpp.html) works on any `TableAutomaton`.
 
@@ -22,6 +22,8 @@ template<typename A> concept TableAutomaton;    // Automaton with next
 | [KMP](KMP.hpp.html) | yes | yes | no, `go` compares with the pattern |
 | [Trie](Trie.hpp.html) | yes | no | yes |
 | [AhoCorasick](AhoCorasick.hpp.html) | yes | yes | yes |
+| [SuffixAutomaton](SuffixAutomaton.hpp.html) | yes | yes | yes |
+| [PalindromicTree](PalindromicTree.hpp.html) | yes | yes | yes |
 
 ## Transition tables
 
