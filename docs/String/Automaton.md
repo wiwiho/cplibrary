@@ -21,6 +21,7 @@ template<typename A> concept TableAutomaton;    // Automaton with next
 | --- | --- | --- | --- |
 | [KMP](KMP.hpp.html) | yes | yes | no, `go` compares with the pattern |
 | [Trie](Trie.hpp.html) | yes | no | yes |
+| [AhoCorasick](AhoCorasick.hpp.html) | yes | yes | yes |
 
 ## Transition tables
 

@@ -17,6 +17,7 @@ std::vector<int> match(const auto &t) const; // starting positions of s in t
 * `link[i]` is the length of the longest proper border of `s[0, i)`, with `link[0]` $= -1$. Its tree is the border tree: [`link_tree(kmp)`](AutomatonGraph.hpp.html), rooted at $0$.
 * $O(n)$ to build. `go` is amortized $O(1)$ when reading a text in order, and `match` is $O(|t|)$.
 * `match` requires $n \ge 1$.
+* For $O(1)$ `go` from any state (e.g. DP over the automaton), use [`AhoCorasick<Next, true>`](AhoCorasick.hpp.html) with the single word $s$; its states and `link` are the same.
 
 ## Members
 
