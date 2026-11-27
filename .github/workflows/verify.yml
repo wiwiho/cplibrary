@@ -5,6 +5,8 @@ on:
     branches:
     - main
   pull_request:
+  # run manually to continue a run that stopped at the timeout
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -49,4 +51,5 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GH_PAT: ${{ secrets.GH_PAT }}
-      run: oj-verify all -j 2
+      # oj-verify stops starting new tests after --timeout seconds (default 600)
+      run: oj-verify all -j 2 --timeout 1800
