@@ -65,6 +65,7 @@ This is a library for competitive programming. Files are expected to be included
   4. `## Examples` with `### Example: <situation>` sections for common use cases (e.g. 1-indexed input, path queries with a BIT, restoring the answer). Each example is a `cpp` block of statements that can be pasted into `main`, with no `#include` or `main` around it.
 - Every example must compile against the current headers; check them after changing an interface.
 - Never write `{` immediately followed by `{` or `%` in a page, including code, nor in this file (it is also published): Jekyll treats them as Liquid tags and the build fails. Put a space between them, e.g. `{ {0, 1}, {2, 3} }`.
+- In math, write `\lvert x \rvert` instead of `|x|` (e.g. `$O(\lvert s \rvert)$`): kramdown treats `|` as a table separator and breaks the line.
 - Link to another page by its generated name: `[ShortestPaths](ShortestPaths.hpp.html)` in the same directory, `[Dinic](../Flow/Dinic.hpp.html)` otherwise.
 - Do not put benchmark numbers in pages.
 

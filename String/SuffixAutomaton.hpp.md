@@ -152,7 +152,7 @@ std::vector<int> order() const; // states by increasing len
 * State $0$ is the empty string. Every state is an endpos class: its strings are the suffixes of its longest string with length in `(len[link[v]], len[v]]`.
 * `link[v]` is the suffix link, $-1$ for $0$, so [`link_tree(sam)`](AutomatonGraph.hpp.html) is the suffix-link tree (the suffix tree of the reversed strings). If only that tree of one string is needed, [SuffixTree](SuffixTree.hpp.html) on the reversed string builds the same tree from a suffix array, independent of the alphabet size. [`transition_graph(sam)`](AutomatonGraph.hpp.html) is the DAG whose paths from $0$ are the distinct substrings.
 * Generalized: `insert` several strings into the same automaton, or `insert` a trie, in any order. `extend` handles a transition that already exists, so no state is redundant.
-* At most $2 \sum |s|$ states. $O(\sum |s|)$ time with `ArrayNext` (times $O(\log \sigma)$ with `MapNext`), and $O(\sigma)$ memory per state with `ArrayNext`.
+* At most $2 \sum \lvert s \rvert$ states. $O(\sum \lvert s \rvert)$ time with `ArrayNext` (times $O(\log \sigma)$ with `MapNext`), and $O(\sigma)$ memory per state with `ArrayNext`.
 * `order()` is a topological order of both `link` and `next`, $O(\text{size})$. Loop over it in reverse to push values up the suffix links.
 
 ## Members

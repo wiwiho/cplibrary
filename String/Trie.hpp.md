@@ -119,7 +119,7 @@ int go(int v, Char c) const; // the child of v by c, -1 if absent
 ```
 
 * Node $0$ is the root (the empty string). `s` can be any range of characters, e.g. `std::string`, `std::vector<int>` or a view.
-* $O(|s|)$ per operation with `ArrayNext`, times $O(\log \sigma)$ with `MapNext`.
+* $O(\lvert s \rvert)$ per operation with `ArrayNext`, times $O(\log \sigma)$ with `MapNext`.
 * `par[v] < v`, so increasing node order is a BFS-like order: loop in reverse to accumulate over subtrees.
 * The trie stores no counts; keep your own arrays indexed by node and resize them to `size()` after inserting.
 
