@@ -48,6 +48,26 @@ This is a library for competitive programming. Files are expected to be included
 - Every test must `#include <cassert>` and `#include <bits/stdc++.h>` (in this order, before the library headers), even if it does not use `assert` itself.
 - Tests must not use `using namespace std` and must not include `Basic/DefaultCode.hpp`.
 
+## Documentation
+
+- Every library header has a page at `docs/<directory>/<File>.md` (e.g. `docs/Graph/RootedTree.md` for `Graph/RootedTree.hpp`). Write or update it together with the header.
+- The page starts with front matter, which `oj-verify docs` uses to attach it to the header:
+  ```
+  ---
+  title: Rooted Tree
+  documentation_of: ../../Graph/RootedTree.hpp
+  ---
+  ```
+- Contents, in English and in this order:
+  1. One or two sentences on what the header provides.
+  2. The main signatures in a `cpp` block, followed by bullets for complexity, preconditions and pitfalls (e.g. which references must outlive the object, what happens on negative cycles).
+  3. `## Members`: a table of the members and what they do, for structs with more than a couple of members.
+  4. `## Examples` with `### Example: <situation>` sections for common use cases (e.g. 1-indexed input, path queries with a BIT, restoring the answer). Each example is a `cpp` block of statements that can be pasted into `main`, with no `#include` or `main` around it.
+- Every example must compile against the current headers; check them after changing an interface.
+- Do not write `{{` or `{%` anywhere in a page, including code: Jekyll treats them as Liquid tags and the build fails. Write `{ {0, 1}, {2, 3} }` instead of `{{0, 1}, {2, 3}}`.
+- Link to another page by its generated name: `[ShortestPaths](ShortestPaths.hpp.html)` in the same directory, `[Dinic](../Flow/Dinic.hpp.html)` otherwise.
+- Do not put benchmark numbers in pages.
+
 ## Git
 
 - Commit messages follow Conventional Commits (e.g. `feat: ...`, `refactor: ...`, `test: ...`, `chore: ...`).
