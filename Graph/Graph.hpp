@@ -52,19 +52,22 @@ struct Graph {
 
     const Edge &get_edge(int eid) const { return edges[eid]; }
 
-    void add_edge(int from, int to) {
+    // returns the edge id
+    int add_edge(int from, int to) {
         g[from].emplace_back(to, edges.size());
         if constexpr (!directed) g[to].emplace_back(from, edges.size());
         edges.emplace_back(from, to);
+        return m() - 1;
     }
-    void add_edge(int from, int to, const auto &w) requires (has_edge_weight) {
+    int add_edge(int from, int to, const auto &w) requires (has_edge_weight) {
         g[from].emplace_back(to, edges.size());
         if constexpr (!directed) g[to].emplace_back(from, edges.size());
         edges.emplace_back(from, to, w);
+        return m() - 1;
     }
-    void add_edge(const Edge &e) {
-        if constexpr (has_edge_weight) add_edge(e.from, e.to, e.weight);
-        else add_edge(e.from, e.to);
+    int add_edge(const Edge &e) {
+        if constexpr (has_edge_weight) return add_edge(e.from, e.to, e.weight);
+        else return add_edge(e.from, e.to);
     }
     void pop_edge() {
         g[edges.back().from].pop_back();

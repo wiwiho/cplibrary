@@ -20,7 +20,7 @@ struct Graph;
 |---|---|
 | `Graph(int n)` | $n$ vertices, no edges |
 | `n()`, `m()` | numbers of vertices and edges |
-| `add_edge(u, v)`, `add_edge(u, v, w)`, `add_edge(e)` | adds an edge, its id is the previous `m()` |
+| `add_edge(u, v)`, `add_edge(u, v, w)`, `add_edge(e)` | adds an edge and returns its id, which is the previous `m()` |
 | `pop_edge()` | removes the last added edge |
 | `g[v]`, `operator[](v)` | neighbors of $v$ as `(to, eid)` |
 | `opposite(u, eid)` | the other endpoint of edge `eid` |
