@@ -41,9 +41,9 @@ struct SuffixAutomaton {
     }
     // adds the strings of t, returns the state of each trie node
     std::vector<int> insert(const Trie<Next> &t) {
-        std::vector<int> res(t.size());
-        for (int v = 0; v < t.size(); v++)
-            t.next[v].for_each([&](const Char &c, int u) { res[u] = extend(res[v], c); });
+        std::vector<int> res(t.size()), q{0};
+        for (int i = 0; i < std::ssize(q); i++)
+            t.next[q[i]].for_each([&](const Char &c, int u) { res[u] = extend(res[q[i]], c), q.push_back(u); });
         return res;
     }
 
