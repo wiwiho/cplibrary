@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
   - icon: ':heavy_check_mark:'
     path: Graph/GeneralMatching.hpp
     title: General Matching
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   _extendedRequiredBy: []

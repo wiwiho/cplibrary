@@ -1,20 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Trie.hpp
     title: Trie
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     IGNORE: ''
@@ -82,22 +82,22 @@ data:
     \ insert(const auto &s) {\n        std::vector<int> res;\n        for (int v =\
     \ 0; auto c : s) res.push_back(v = extend(v, c));\n        return res;\n    }\n\
     \    // adds the strings of t, returns the state of each trie node\n    std::vector<int>\
-    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size());\n   \
-    \     for (int v = 0; v < t.size(); v++)\n            t.next[v].for_each([&](const\
-    \ Char &c, int u) { res[u] = extend(res[v], c); });\n        return res;\n   \
-    \ }\n\n    // states in increasing order of len, a topological order of both link\
-    \ and next\n    std::vector<int> order() const {\n        std::vector<int> cnt(std::ranges::max(len)\
-    \ + 2), res(size());\n        for (int l : len) cnt[l + 1]++;\n        std::partial_sum(cnt.begin(),\
-    \ cnt.end(), cnt.begin());\n        for (int v = 0; v < size(); v++) res[cnt[len[v]]++]\
-    \ = v;\n        return res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>>\
-    \ && TableAutomaton<SuffixAutomaton<Lower>>);\n#line 7 \"test/luogu/P3804_suffix_automaton.test.cpp\"\
-    \n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\
-    \n    std::string s;\n    std::cin >> s;\n    SuffixAutomaton<Lower> sam;\n  \
-    \  std::vector<int> pre = sam.insert(s);\n    std::vector<long long> cnt(sam.size());\n\
-    \    for (int v : pre) cnt[v]++;\n    long long ans = 0;\n    for (int v : sam.order()\
-    \ | std::views::reverse) {\n        if (v == 0) continue;\n        if (cnt[v]\
-    \ > 1) ans = std::max(ans, cnt[v] * sam.len[v]);\n        cnt[sam.link[v]] +=\
-    \ cnt[v];\n    }\n    std::cout << ans << \"\\n\";\n}\n"
+    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size()), q{0};\n\
+    \        for (int i = 0; i < std::ssize(q); i++)\n            t.next[q[i]].for_each([&](const\
+    \ Char &c, int u) { res[u] = extend(res[q[i]], c), q.push_back(u); });\n     \
+    \   return res;\n    }\n\n    // states in increasing order of len, a topological\
+    \ order of both link and next\n    std::vector<int> order() const {\n        std::vector<int>\
+    \ cnt(std::ranges::max(len) + 2), res(size());\n        for (int l : len) cnt[l\
+    \ + 1]++;\n        std::partial_sum(cnt.begin(), cnt.end(), cnt.begin());\n  \
+    \      for (int v = 0; v < size(); v++) res[cnt[len[v]]++] = v;\n        return\
+    \ res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>> && TableAutomaton<SuffixAutomaton<Lower>>);\n\
+    #line 7 \"test/luogu/P3804_suffix_automaton.test.cpp\"\n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n\
+    \    std::cin.tie(0);\n\n    std::string s;\n    std::cin >> s;\n    SuffixAutomaton<Lower>\
+    \ sam;\n    std::vector<int> pre = sam.insert(s);\n    std::vector<long long>\
+    \ cnt(sam.size());\n    for (int v : pre) cnt[v]++;\n    long long ans = 0;\n\
+    \    for (int v : sam.order() | std::views::reverse) {\n        if (v == 0) continue;\n\
+    \        if (cnt[v] > 1) ans = std::max(ans, cnt[v] * sam.len[v]);\n        cnt[sam.link[v]]\
+    \ += cnt[v];\n    }\n    std::cout << ans << \"\\n\";\n}\n"
   code: "#define PROBLEM \"https://www.luogu.com.cn/problem/P3804\"\n#define IGNORE\n\
     \n#include <cassert>\n#include <bits/stdc++.h>\n#include \"String/SuffixAutomaton.hpp\"\
     \n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\
@@ -114,8 +114,8 @@ data:
   isVerificationFile: true
   path: test/luogu/P3804_suffix_automaton.test.cpp
   requiredBy: []
-  timestamp: '2026-11-28 02:25:08+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-28 18:41:57+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/luogu/P3804_suffix_automaton.test.cpp
 layout: document

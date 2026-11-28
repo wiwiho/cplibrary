@@ -44,7 +44,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/GeneralMatching.hpp
     title: General Matching
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   - icon: ':heavy_check_mark:'
@@ -56,7 +56,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/KuhnMunkres.hpp
     title: Kuhn-Munkres (weighted bipartite matching)
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
   - icon: ':heavy_check_mark:'
@@ -65,16 +65,16 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/ShortestPaths.hpp
     title: Shortest Paths (result)
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/StoerWagner.hpp
     title: Stoer-Wagner
   - icon: ':heavy_check_mark:'
     path: Graph/WeightedGeneralMatching.hpp
     title: Weighted General Matching
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/AutomatonGraph.hpp
     title: Automaton Graph
   _extendedVerifiedWith:
@@ -138,15 +138,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/luogu/P4897_gomory_hu_tree.test.cpp
     title: test/luogu/P4897_gomory_hu_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5632_stoer_wagner.test.cpp
     title: test/luogu/P5632_stoer_wagner.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5829_failure_tree.test.cpp
     title: test/luogu/P5829_failure_tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: '#line 2 "Basic/Type.hpp"
@@ -165,53 +165,53 @@ data:
   isVerificationFile: false
   path: Basic/Type.hpp
   requiredBy:
+  - Flow/MinCostCirculation.hpp
+  - Flow/MCMF.hpp
+  - Flow/FlowNetwork.hpp
   - Flow/GomoryHu.hpp
   - Flow/Dinic.hpp
   - Flow/BoundedFlow.hpp
-  - Flow/FlowNetwork.hpp
-  - Flow/MCMF.hpp
-  - Flow/MinCostCirculation.hpp
-  - Graph/GeneralMatching.hpp
   - Graph/BipartiteGraph.hpp
-  - Graph/Johnson.hpp
-  - Graph/StoerWagner.hpp
-  - Graph/BellmanFord.hpp
-  - Graph/BipartiteMatching.hpp
-  - Graph/BFS.hpp
-  - Graph/2SAT.hpp
-  - Graph/Dijkstra.hpp
-  - Graph/Graph.hpp
-  - Graph/SCC.hpp
-  - Graph/ShortestPaths.hpp
-  - Graph/RootedTree.hpp
   - Graph/HLD.hpp
-  - Graph/KuhnMunkres.hpp
+  - Graph/BellmanFord.hpp
+  - Graph/RootedTree.hpp
+  - Graph/SCC.hpp
+  - Graph/GeneralMatching.hpp
+  - Graph/StoerWagner.hpp
   - Graph/SparseTableLCA.hpp
-  - Graph/BinaryLifting.hpp
   - Graph/WeightedGeneralMatching.hpp
+  - Graph/Graph.hpp
+  - Graph/Dijkstra.hpp
+  - Graph/BinaryLifting.hpp
+  - Graph/KuhnMunkres.hpp
+  - Graph/Johnson.hpp
+  - Graph/BFS.hpp
+  - Graph/BipartiteMatching.hpp
+  - Graph/ShortestPaths.hpp
+  - Graph/2SAT.hpp
   - String/AutomatonGraph.hpp
   timestamp: '2026-10-14 23:06:28+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ALDS1_11_C_breadth_first_search.test.cpp
-  - test/aoj/GRL_6_A_maximum_flow.test.cpp
-  - test/aoj/GRL_1_B_single_source_shortest_path_negative_edges.test.cpp
-  - test/aoj/GRL_1_C_all_pairs_shortest_path.test.cpp
-  - test/aoj/GRL_6_B_minimum_cost_flow.test.cpp
-  - test/aoj/GRL_7_A_bipartite_matching.test.cpp
-  - test/library_checker/tree/tree_diameter.test.cpp
+  - test/library_checker/other/two_sat.test.cpp
+  - test/library_checker/tree/vertex_add_path_sum.test.cpp
   - test/library_checker/tree/vertex_add_subtree_sum.test.cpp
   - test/library_checker/tree/lca.test.cpp
   - test/library_checker/tree/jump_on_tree.test.cpp
-  - test/library_checker/tree/vertex_add_path_sum.test.cpp
-  - test/library_checker/other/two_sat.test.cpp
-  - test/library_checker/graph/assignment.test.cpp
-  - test/library_checker/graph/shortest_path.test.cpp
-  - test/library_checker/graph/general_weighted_matching.test.cpp
-  - test/library_checker/graph/scc.test.cpp
+  - test/library_checker/tree/tree_diameter.test.cpp
   - test/library_checker/graph/general_matching.test.cpp
+  - test/library_checker/graph/assignment.test.cpp
+  - test/library_checker/graph/general_weighted_matching.test.cpp
   - test/library_checker/graph/bipartitematching.test.cpp
+  - test/library_checker/graph/shortest_path.test.cpp
   - test/library_checker/graph/min_cost_b_flow.test.cpp
+  - test/library_checker/graph/scc.test.cpp
+  - test/aoj/GRL_6_B_minimum_cost_flow.test.cpp
+  - test/aoj/GRL_6_A_maximum_flow.test.cpp
+  - test/aoj/ALDS1_11_C_breadth_first_search.test.cpp
+  - test/aoj/GRL_1_C_all_pairs_shortest_path.test.cpp
+  - test/aoj/GRL_1_B_single_source_shortest_path_negative_edges.test.cpp
+  - test/aoj/GRL_7_A_bipartite_matching.test.cpp
   - test/luogu/P5632_stoer_wagner.test.cpp
   - test/luogu/P5829_failure_tree.test.cpp
   - test/luogu/P4897_gomory_hu_tree.test.cpp

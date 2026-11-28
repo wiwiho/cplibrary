@@ -211,8 +211,8 @@ data:
   timestamp: '2026-11-25 22:29:35+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/CSES/2195_convex_hull.test.cpp
   - test/library_checker/geo/static_convex_hull.test.cpp
+  - test/CSES/2195_convex_hull.test.cpp
 documentation_of: Geometry/ConvexHull.hpp
 layout: document
 redirect_from:

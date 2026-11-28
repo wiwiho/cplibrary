@@ -1,16 +1,16 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
   - icon: ':heavy_check_mark:'
     path: Graph/Dijkstra.hpp
     title: Dijkstra
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
   - icon: ':heavy_check_mark:'

@@ -4,13 +4,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: String/AhoCorasick.hpp
     title: Aho-Corasick
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/KMP.hpp
     title: KMP
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Trie.hpp
     title: Trie
   _extendedRequiredBy: []

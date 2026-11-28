@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
   _extendedVerifiedWith:
@@ -15,12 +15,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/luogu/P4897_gomory_hu_tree.test.cpp
     title: test/luogu/P4897_gomory_hu_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5829_failure_tree.test.cpp
     title: test/luogu/P5829_failure_tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"DataStructure/SparseTable.hpp\"\n\ntemplate<typename T,\
@@ -57,10 +57,10 @@ data:
   requiredBy:
   - Graph/SparseTableLCA.hpp
   timestamp: '2026-11-28 01:20:04+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library_checker/tree/lca.test.cpp
   - test/library_checker/data_structure/staticrmq.test.cpp
+  - test/library_checker/tree/lca.test.cpp
   - test/luogu/P5829_failure_tree.test.cpp
   - test/luogu/P4897_gomory_hu_tree.test.cpp
 documentation_of: DataStructure/SparseTable.hpp

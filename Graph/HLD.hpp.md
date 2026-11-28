@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
   _extendedRequiredBy: []
@@ -213,9 +213,9 @@ data:
   timestamp: '2026-11-28 01:00:25+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/library_checker/tree/vertex_add_path_sum.test.cpp
   - test/library_checker/tree/lca.test.cpp
   - test/library_checker/tree/jump_on_tree.test.cpp
-  - test/library_checker/tree/vertex_add_path_sum.test.cpp
   - test/luogu/P4897_gomory_hu_tree.test.cpp
 documentation_of: Graph/HLD.hpp
 layout: document

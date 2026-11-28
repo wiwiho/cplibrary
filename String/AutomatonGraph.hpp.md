@@ -1,26 +1,26 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5829_failure_tree.test.cpp
     title: test/luogu/P5829_failure_tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/AutomatonGraph.hpp\"\n\n#line 2 \"String/Automaton.hpp\"\
@@ -192,7 +192,7 @@ data:
   path: String/AutomatonGraph.hpp
   requiredBy: []
   timestamp: '2026-11-28 01:50:57+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/luogu/P5829_failure_tree.test.cpp
 documentation_of: String/AutomatonGraph.hpp

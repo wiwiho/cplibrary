@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
   - icon: ':heavy_check_mark:'
@@ -197,8 +197,8 @@ data:
   timestamp: '2026-11-28 01:00:25+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/GRL_1_C_all_pairs_shortest_path.test.cpp
   - test/library_checker/graph/shortest_path.test.cpp
+  - test/aoj/GRL_1_C_all_pairs_shortest_path.test.cpp
 documentation_of: Graph/Dijkstra.hpp
 layout: document
 title: Dijkstra

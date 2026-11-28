@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Trie.hpp
     title: Trie
   _extendedRequiredBy: []
@@ -12,15 +12,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings.test.cpp
     title: test/library_checker/string/number_of_substrings.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P3804_suffix_automaton.test.cpp
     title: test/luogu/P3804_suffix_automaton.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P6139_generalized_suffix_automaton.test.cpp
     title: test/luogu/P6139_generalized_suffix_automaton.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/SuffixAutomaton.hpp\"\n\n#line 2 \"String/Trie.hpp\"\
@@ -82,15 +82,15 @@ data:
     \ insert(const auto &s) {\n        std::vector<int> res;\n        for (int v =\
     \ 0; auto c : s) res.push_back(v = extend(v, c));\n        return res;\n    }\n\
     \    // adds the strings of t, returns the state of each trie node\n    std::vector<int>\
-    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size());\n   \
-    \     for (int v = 0; v < t.size(); v++)\n            t.next[v].for_each([&](const\
-    \ Char &c, int u) { res[u] = extend(res[v], c); });\n        return res;\n   \
-    \ }\n\n    // states in increasing order of len, a topological order of both link\
-    \ and next\n    std::vector<int> order() const {\n        std::vector<int> cnt(std::ranges::max(len)\
-    \ + 2), res(size());\n        for (int l : len) cnt[l + 1]++;\n        std::partial_sum(cnt.begin(),\
-    \ cnt.end(), cnt.begin());\n        for (int v = 0; v < size(); v++) res[cnt[len[v]]++]\
-    \ = v;\n        return res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>>\
-    \ && TableAutomaton<SuffixAutomaton<Lower>>);\n"
+    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size()), q{0};\n\
+    \        for (int i = 0; i < std::ssize(q); i++)\n            t.next[q[i]].for_each([&](const\
+    \ Char &c, int u) { res[u] = extend(res[q[i]], c), q.push_back(u); });\n     \
+    \   return res;\n    }\n\n    // states in increasing order of len, a topological\
+    \ order of both link and next\n    std::vector<int> order() const {\n        std::vector<int>\
+    \ cnt(std::ranges::max(len) + 2), res(size());\n        for (int l : len) cnt[l\
+    \ + 1]++;\n        std::partial_sum(cnt.begin(), cnt.end(), cnt.begin());\n  \
+    \      for (int v = 0; v < size(); v++) res[cnt[len[v]]++] = v;\n        return\
+    \ res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>> && TableAutomaton<SuffixAutomaton<Lower>>);\n"
   code: "#pragma once\n\n#include \"Trie.hpp\"\n\n// generalized suffix automaton,\
     \ state 0 is the empty string\ntemplate<NextTable Next>\nstruct SuffixAutomaton\
     \ {\n    using Char = typename Next::Char;\n    std::vector<Next> next;\n    std::vector<int>\
@@ -112,23 +112,23 @@ data:
     \ insert(const auto &s) {\n        std::vector<int> res;\n        for (int v =\
     \ 0; auto c : s) res.push_back(v = extend(v, c));\n        return res;\n    }\n\
     \    // adds the strings of t, returns the state of each trie node\n    std::vector<int>\
-    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size());\n   \
-    \     for (int v = 0; v < t.size(); v++)\n            t.next[v].for_each([&](const\
-    \ Char &c, int u) { res[u] = extend(res[v], c); });\n        return res;\n   \
-    \ }\n\n    // states in increasing order of len, a topological order of both link\
-    \ and next\n    std::vector<int> order() const {\n        std::vector<int> cnt(std::ranges::max(len)\
-    \ + 2), res(size());\n        for (int l : len) cnt[l + 1]++;\n        std::partial_sum(cnt.begin(),\
-    \ cnt.end(), cnt.begin());\n        for (int v = 0; v < size(); v++) res[cnt[len[v]]++]\
-    \ = v;\n        return res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>>\
-    \ && TableAutomaton<SuffixAutomaton<Lower>>);\n"
+    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size()), q{0};\n\
+    \        for (int i = 0; i < std::ssize(q); i++)\n            t.next[q[i]].for_each([&](const\
+    \ Char &c, int u) { res[u] = extend(res[q[i]], c), q.push_back(u); });\n     \
+    \   return res;\n    }\n\n    // states in increasing order of len, a topological\
+    \ order of both link and next\n    std::vector<int> order() const {\n        std::vector<int>\
+    \ cnt(std::ranges::max(len) + 2), res(size());\n        for (int l : len) cnt[l\
+    \ + 1]++;\n        std::partial_sum(cnt.begin(), cnt.end(), cnt.begin());\n  \
+    \      for (int v = 0; v < size(); v++) res[cnt[len[v]]++] = v;\n        return\
+    \ res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>> && TableAutomaton<SuffixAutomaton<Lower>>);\n"
   dependsOn:
   - String/Trie.hpp
   - String/Automaton.hpp
   isVerificationFile: false
   path: String/SuffixAutomaton.hpp
   requiredBy: []
-  timestamp: '2026-11-28 02:25:08+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  timestamp: '2026-11-28 18:41:57+08:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/library_checker/string/number_of_substrings.test.cpp
   - test/luogu/P6139_generalized_suffix_automaton.test.cpp
@@ -151,8 +151,9 @@ std::vector<int> order() const; // states by increasing len
 
 * State $0$ is the empty string. Every state is an endpos class: its strings are the suffixes of its longest string with length in `(len[link[v]], len[v]]`.
 * `link[v]` is the suffix link, $-1$ for $0$, so [`link_tree(sam)`](AutomatonGraph.hpp.html) is the suffix-link tree (the suffix tree of the reversed strings). If only that tree of one string is needed, [SuffixTree](SuffixTree.hpp.html) on the reversed string builds the same tree from a suffix array, independent of the alphabet size. [`transition_graph(sam)`](AutomatonGraph.hpp.html) is the DAG whose paths from $0$ are the distinct substrings.
-* Generalized: `insert` several strings into the same automaton, or `insert` a trie, in any order. `extend` handles a transition that already exists, so no state is redundant.
+* Generalized: `insert` several strings into the same automaton in any order, or `insert` a trie. `extend` handles a transition that already exists, so no state is redundant.
 * At most $2 \sum \lvert s \rvert$ states. $O(\sum \lvert s \rvert)$ time with `ArrayNext` (times $O(\log \sigma)$ with `MapNext`), and $O(\sigma)$ memory per state with `ArrayNext`.
+* `insert(t)` visits the trie $T$ in BFS order: at most $2 \lvert T \rvert$ states and $O(\lvert T \rvert \sigma)$ time, which can be much less than the total length of the strings. To build from a trie by hand, also call `extend` in BFS order (increasing depth). Any order with parents before children gives the correct automaton, but other orders such as DFS can take $\Theta(\lvert T \rvert^2)$ time. For example, take a path `a...a` with a branch `bb` at every node, numbered from the deepest branch to the shallowest.
 * `order()` is a topological order of both `link` and `next`, $O(\text{size})$. Loop over it in reverse to push values up the suffix links.
 
 ## Members

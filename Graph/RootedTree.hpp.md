@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   _extendedRequiredBy:
@@ -29,10 +29,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/ShortestPaths.hpp
     title: Shortest Paths (result)
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/AutomatonGraph.hpp
     title: Automaton Graph
   _extendedVerifiedWith:
@@ -66,12 +66,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/luogu/P4897_gomory_hu_tree.test.cpp
     title: test/luogu/P4897_gomory_hu_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5829_failure_tree.test.cpp
     title: test/luogu/P5829_failure_tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/RootedTree.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\n\n\
@@ -272,27 +272,27 @@ data:
   isVerificationFile: false
   path: Graph/RootedTree.hpp
   requiredBy:
-  - Graph/Johnson.hpp
-  - Graph/BellmanFord.hpp
-  - Graph/BFS.hpp
-  - Graph/Dijkstra.hpp
-  - Graph/ShortestPaths.hpp
   - Graph/HLD.hpp
+  - Graph/BellmanFord.hpp
   - Graph/SparseTableLCA.hpp
+  - Graph/Dijkstra.hpp
   - Graph/BinaryLifting.hpp
+  - Graph/Johnson.hpp
+  - Graph/BFS.hpp
+  - Graph/ShortestPaths.hpp
   - String/AutomatonGraph.hpp
   timestamp: '2026-11-28 01:00:25+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ALDS1_11_C_breadth_first_search.test.cpp
-  - test/aoj/GRL_1_B_single_source_shortest_path_negative_edges.test.cpp
-  - test/aoj/GRL_1_C_all_pairs_shortest_path.test.cpp
-  - test/library_checker/tree/tree_diameter.test.cpp
+  - test/library_checker/tree/vertex_add_path_sum.test.cpp
   - test/library_checker/tree/vertex_add_subtree_sum.test.cpp
   - test/library_checker/tree/lca.test.cpp
   - test/library_checker/tree/jump_on_tree.test.cpp
-  - test/library_checker/tree/vertex_add_path_sum.test.cpp
+  - test/library_checker/tree/tree_diameter.test.cpp
   - test/library_checker/graph/shortest_path.test.cpp
+  - test/aoj/ALDS1_11_C_breadth_first_search.test.cpp
+  - test/aoj/GRL_1_C_all_pairs_shortest_path.test.cpp
+  - test/aoj/GRL_1_B_single_source_shortest_path_negative_edges.test.cpp
   - test/luogu/P5829_failure_tree.test.cpp
   - test/luogu/P4897_gomory_hu_tree.test.cpp
 documentation_of: Graph/RootedTree.hpp

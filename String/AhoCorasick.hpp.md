@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Trie.hpp
     title: Trie
   _extendedRequiredBy: []
@@ -115,8 +115,8 @@ data:
   timestamp: '2026-11-28 01:54:25+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
   - test/library_checker/string/aho_corasick.test.cpp
+  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
 documentation_of: String/AhoCorasick.hpp
 layout: document
 title: Aho-Corasick

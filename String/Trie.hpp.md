@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
     path: String/AhoCorasick.hpp
     title: Aho-Corasick
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
   _extendedVerifiedWith:
@@ -24,15 +24,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings.test.cpp
     title: test/library_checker/string/number_of_substrings.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P3804_suffix_automaton.test.cpp
     title: test/luogu/P3804_suffix_automaton.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P6139_generalized_suffix_automaton.test.cpp
     title: test/luogu/P6139_generalized_suffix_automaton.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/Trie.hpp\"\n\n#line 2 \"String/Automaton.hpp\"\n\n\
@@ -91,15 +91,15 @@ data:
   isVerificationFile: false
   path: String/Trie.hpp
   requiredBy:
-  - String/SuffixAutomaton.hpp
   - String/AhoCorasick.hpp
+  - String/SuffixAutomaton.hpp
   timestamp: '2026-11-28 01:50:57+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
-  - test/library_checker/string/number_of_substrings.test.cpp
-  - test/library_checker/string/aho_corasick.test.cpp
   - test/library_checker/data_structure/set_xor_min.test.cpp
+  - test/library_checker/string/aho_corasick.test.cpp
+  - test/library_checker/string/number_of_substrings.test.cpp
+  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
   - test/luogu/P6139_generalized_suffix_automaton.test.cpp
   - test/luogu/P3804_suffix_automaton.test.cpp
 documentation_of: String/Trie.hpp

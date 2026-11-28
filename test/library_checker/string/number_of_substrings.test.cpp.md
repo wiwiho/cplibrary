@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Trie.hpp
     title: Trie
   _extendedRequiredBy: []
@@ -82,20 +82,20 @@ data:
     \ insert(const auto &s) {\n        std::vector<int> res;\n        for (int v =\
     \ 0; auto c : s) res.push_back(v = extend(v, c));\n        return res;\n    }\n\
     \    // adds the strings of t, returns the state of each trie node\n    std::vector<int>\
-    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size());\n   \
-    \     for (int v = 0; v < t.size(); v++)\n            t.next[v].for_each([&](const\
-    \ Char &c, int u) { res[u] = extend(res[v], c); });\n        return res;\n   \
-    \ }\n\n    // states in increasing order of len, a topological order of both link\
-    \ and next\n    std::vector<int> order() const {\n        std::vector<int> cnt(std::ranges::max(len)\
-    \ + 2), res(size());\n        for (int l : len) cnt[l + 1]++;\n        std::partial_sum(cnt.begin(),\
-    \ cnt.end(), cnt.begin());\n        for (int v = 0; v < size(); v++) res[cnt[len[v]]++]\
-    \ = v;\n        return res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>>\
-    \ && TableAutomaton<SuffixAutomaton<Lower>>);\n#line 6 \"test/library_checker/string/number_of_substrings.test.cpp\"\
-    \n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\
-    \n    std::string s;\n    std::cin >> s;\n    SuffixAutomaton<Lower> sam;\n  \
-    \  sam.insert(s);\n    long long ans = 0;\n    for (int v = 1; v < sam.size();\
-    \ v++) ans += sam.len[v] - sam.len[sam.link[v]];\n    std::cout << ans << \"\\\
-    n\";\n}\n"
+    \ insert(const Trie<Next> &t) {\n        std::vector<int> res(t.size()), q{0};\n\
+    \        for (int i = 0; i < std::ssize(q); i++)\n            t.next[q[i]].for_each([&](const\
+    \ Char &c, int u) { res[u] = extend(res[q[i]], c), q.push_back(u); });\n     \
+    \   return res;\n    }\n\n    // states in increasing order of len, a topological\
+    \ order of both link and next\n    std::vector<int> order() const {\n        std::vector<int>\
+    \ cnt(std::ranges::max(len) + 2), res(size());\n        for (int l : len) cnt[l\
+    \ + 1]++;\n        std::partial_sum(cnt.begin(), cnt.end(), cnt.begin());\n  \
+    \      for (int v = 0; v < size(); v++) res[cnt[len[v]]++] = v;\n        return\
+    \ res;\n    }\n};\nstatic_assert(LinkedAutomaton<SuffixAutomaton<Lower>> && TableAutomaton<SuffixAutomaton<Lower>>);\n\
+    #line 6 \"test/library_checker/string/number_of_substrings.test.cpp\"\n\nint main()\
+    \ {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\n    std::string\
+    \ s;\n    std::cin >> s;\n    SuffixAutomaton<Lower> sam;\n    sam.insert(s);\n\
+    \    long long ans = 0;\n    for (int v = 1; v < sam.size(); v++) ans += sam.len[v]\
+    \ - sam.len[sam.link[v]];\n    std::cout << ans << \"\\n\";\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/number_of_substrings\"\n\
     \n#include <cassert>\n#include <bits/stdc++.h>\n#include \"String/SuffixAutomaton.hpp\"\
     \n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\
@@ -110,7 +110,7 @@ data:
   isVerificationFile: true
   path: test/library_checker/string/number_of_substrings.test.cpp
   requiredBy: []
-  timestamp: '2026-11-28 02:25:08+08:00'
+  timestamp: '2026-11-28 18:41:57+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library_checker/string/number_of_substrings.test.cpp

@@ -38,8 +38,8 @@ data:
   timestamp: '2026-11-28 02:35:16+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library_checker/string/runenumerate.test.cpp
   - test/library_checker/string/zalgorithm.test.cpp
+  - test/library_checker/string/runenumerate.test.cpp
 documentation_of: String/ZFunction.hpp
 layout: document
 title: Z Function

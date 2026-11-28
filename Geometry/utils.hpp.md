@@ -161,28 +161,28 @@ data:
   isVerificationFile: false
   path: Geometry/utils.hpp
   requiredBy:
-  - Geometry/Point.hpp
   - Geometry/Line.hpp
-  - Geometry/HalfPlaneIntersection.hpp
+  - Geometry/Circle.hpp
   - Geometry/ConvexHull.hpp
+  - Geometry/HalfPlaneIntersection.hpp
   - Geometry/Centers.hpp
   - Geometry/PolarAngle.hpp
-  - Geometry/Circle.hpp
+  - Geometry/Point.hpp
   timestamp: '2026-11-25 22:29:30+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+  - test/library_checker/geo/static_convex_hull.test.cpp
+  - test/library_checker/geo/sort_points_by_argument.test.cpp
+  - test/CSES/2195_convex_hull.test.cpp
   - test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
-  - test/aoj/CGL_7_A_intersection_of_circles.test.cpp
-  - test/aoj/CGL_7_B_incircle_of_a_triangle.test.cpp
-  - test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
-  - test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp
-  - test/aoj/CGL_7_G_common_tangent.test.cpp
   - test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
   - test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
-  - test/CSES/2195_convex_hull.test.cpp
-  - test/library_checker/geo/sort_points_by_argument.test.cpp
-  - test/library_checker/geo/static_convex_hull.test.cpp
+  - test/aoj/CGL_7_G_common_tangent.test.cpp
+  - test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+  - test/aoj/CGL_7_B_incircle_of_a_triangle.test.cpp
+  - test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+  - test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
+  - test/aoj/CGL_7_C_circumscribed_circle_of_a_triangle.test.cpp
 documentation_of: Geometry/utils.hpp
 layout: document
 redirect_from:

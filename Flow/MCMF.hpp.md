@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
   - icon: ':heavy_check_mark:'
     path: Flow/FlowNetwork.hpp
     title: Flow Network Helpers
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   _extendedRequiredBy: []
@@ -239,8 +239,8 @@ data:
   timestamp: '2026-11-28 01:00:25+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/GRL_6_B_minimum_cost_flow.test.cpp
   - test/library_checker/graph/assignment.test.cpp
+  - test/aoj/GRL_6_B_minimum_cost_flow.test.cpp
 documentation_of: Flow/MCMF.hpp
 layout: document
 title: Min Cost Max Flow

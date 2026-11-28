@@ -1,35 +1,35 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SparseTable.hpp
     title: Sparse Table
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/AutomatonGraph.hpp
     title: Automaton Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/KMP.hpp
     title: KMP
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     IGNORE: ''
@@ -232,8 +232,7 @@ data:
     \n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\
     \n    std::string s;\n    int m;\n    std::cin >> s >> m;\n    KMP kmp(s);\n \
     \   RootedTree t = link_tree(kmp);\n    SparseTableLCA lca(t);\n    while (m--)\
-    \ {\n        int p, q;\n        std::cin >> p >> q;\n        // a border of a\
-    \ prefix is a proper ancestor in the border tree\n        int w = lca.lca(kmp.link[p],\
+    \ {\n        int p, q;\n        std::cin >> p >> q;\n        int w = lca.lca(kmp.link[p],\
     \ kmp.link[q]);\n        std::cout << w << \"\\n\";\n    }\n}\n"
   code: "#define PROBLEM \"https://www.luogu.com.cn/problem/P5829\"\n#define IGNORE\n\
     \n#include <cassert>\n#include <bits/stdc++.h>\n#include \"String/KMP.hpp\"\n\
@@ -241,8 +240,7 @@ data:
     \nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(0);\n\
     \n    std::string s;\n    int m;\n    std::cin >> s >> m;\n    KMP kmp(s);\n \
     \   RootedTree t = link_tree(kmp);\n    SparseTableLCA lca(t);\n    while (m--)\
-    \ {\n        int p, q;\n        std::cin >> p >> q;\n        // a border of a\
-    \ prefix is a proper ancestor in the border tree\n        int w = lca.lca(kmp.link[p],\
+    \ {\n        int p, q;\n        std::cin >> p >> q;\n        int w = lca.lca(kmp.link[p],\
     \ kmp.link[q]);\n        std::cout << w << \"\\n\";\n    }\n}\n"
   dependsOn:
   - String/KMP.hpp
@@ -256,8 +254,8 @@ data:
   isVerificationFile: true
   path: test/luogu/P5829_failure_tree.test.cpp
   requiredBy: []
-  timestamp: '2026-11-28 01:50:57+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-11-28 18:52:22+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/luogu/P5829_failure_tree.test.cpp
 layout: document

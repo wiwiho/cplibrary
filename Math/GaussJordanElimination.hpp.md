@@ -98,8 +98,8 @@ data:
   verifiedWith:
   - test/library_checker/linear_algebra/matrix_det.test.cpp
   - test/library_checker/linear_algebra/inverse_matrix.test.cpp
-  - test/library_checker/linear_algebra/matrix_product.test.cpp
   - test/library_checker/linear_algebra/matrix_rank.test.cpp
+  - test/library_checker/linear_algebra/matrix_product.test.cpp
 documentation_of: Math/GaussJordanElimination.hpp
 layout: document
 redirect_from:

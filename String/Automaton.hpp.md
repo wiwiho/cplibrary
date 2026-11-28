@@ -5,19 +5,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: String/AhoCorasick.hpp
     title: Aho-Corasick
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/AutomatonGraph.hpp
     title: Automaton Graph
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/KMP.hpp
     title: KMP
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/PalindromicTree.hpp
     title: Palindromic Tree
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/SuffixAutomaton.hpp
     title: Suffix Automaton
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Trie.hpp
     title: Trie
   _extendedVerifiedWith:
@@ -27,7 +27,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
     title: test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/codeforces/932G_palindrome_partition.test.cpp
     title: test/codeforces/932G_palindrome_partition.test.cpp
   - icon: ':heavy_check_mark:'
@@ -42,18 +42,18 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/library_checker/string/number_of_substrings.test.cpp
     title: test/library_checker/string/number_of_substrings.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P3804_suffix_automaton.test.cpp
     title: test/luogu/P3804_suffix_automaton.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5829_failure_tree.test.cpp
     title: test/luogu/P5829_failure_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P6139_generalized_suffix_automaton.test.cpp
     title: test/luogu/P6139_generalized_suffix_automaton.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/Automaton.hpp\"\n\n// transitions of one automaton\
@@ -109,25 +109,25 @@ data:
   isVerificationFile: false
   path: String/Automaton.hpp
   requiredBy:
-  - String/KMP.hpp
-  - String/SuffixAutomaton.hpp
-  - String/PalindromicTree.hpp
-  - String/AhoCorasick.hpp
   - String/AutomatonGraph.hpp
   - String/Trie.hpp
+  - String/KMP.hpp
+  - String/AhoCorasick.hpp
+  - String/SuffixAutomaton.hpp
+  - String/PalindromicTree.hpp
   timestamp: '2026-11-28 01:50:57+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
-  - test/aoj/ALDS1_14_B_string_search.test.cpp
+  - test/library_checker/data_structure/set_xor_min.test.cpp
+  - test/library_checker/string/aho_corasick.test.cpp
   - test/library_checker/string/eertree.test.cpp
   - test/library_checker/string/number_of_substrings.test.cpp
-  - test/library_checker/string/aho_corasick.test.cpp
-  - test/library_checker/data_structure/set_xor_min.test.cpp
+  - test/codeforces/932G_palindrome_partition.test.cpp
+  - test/aoj/ALDS1_14_B_string_search.test.cpp
+  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
+  - test/luogu/P5829_failure_tree.test.cpp
   - test/luogu/P6139_generalized_suffix_automaton.test.cpp
   - test/luogu/P3804_suffix_automaton.test.cpp
-  - test/luogu/P5829_failure_tree.test.cpp
-  - test/codeforces/932G_palindrome_partition.test.cpp
 documentation_of: String/Automaton.hpp
 layout: document
 title: Automaton

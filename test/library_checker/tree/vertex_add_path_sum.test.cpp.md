@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
   - icon: ':heavy_check_mark:'
     path: DataStructure/BIT.hpp
     title: DataStructure/BIT.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   - icon: ':heavy_check_mark:'
     path: Graph/HLD.hpp
     title: Heavy-Light Decomposition
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
   _extendedRequiredBy: []

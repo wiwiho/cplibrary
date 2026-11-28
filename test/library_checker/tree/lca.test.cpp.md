@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SparseTable.hpp
     title: Sparse Table
   - icon: ':heavy_check_mark:'
     path: Graph/BinaryLifting.hpp
     title: Binary Lifting
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   - icon: ':heavy_check_mark:'
     path: Graph/HLD.hpp
     title: Heavy-Light Decomposition
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/RootedTree.hpp
     title: Rooted Tree
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/SparseTableLCA.hpp
     title: LCA by Sparse Table
   _extendedRequiredBy: []

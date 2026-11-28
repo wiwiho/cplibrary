@@ -480,13 +480,13 @@ data:
   timestamp: '2026-11-25 22:29:35+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
   - test/aoj/CGL_7_H_intersection_of_a_circle_and_a_polygon.test.cpp
-  - test/aoj/CGL_7_A_intersection_of_circles.test.cpp
-  - test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
-  - test/aoj/CGL_7_G_common_tangent.test.cpp
   - test/aoj/CGL_7_I_area_of_intersection_between_two_circles.test.cpp
   - test/aoj/CGL_7_E_cross_points_of_circles.test.cpp
+  - test/aoj/CGL_7_G_common_tangent.test.cpp
+  - test/aoj/CGL_7_F_tangent_to_a_circle.test.cpp
+  - test/aoj/CGL_7_A_intersection_of_circles.test.cpp
+  - test/aoj/CGL_7_D_cross_points_of_a_circle_and_a_line.test.cpp
 documentation_of: Geometry/Circle.hpp
 layout: document
 redirect_from:

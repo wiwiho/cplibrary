@@ -38,8 +38,8 @@ data:
   timestamp: '2026-10-17 00:36:21+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library_checker/tree/vertex_add_subtree_sum.test.cpp
   - test/library_checker/tree/vertex_add_path_sum.test.cpp
+  - test/library_checker/tree/vertex_add_subtree_sum.test.cpp
 documentation_of: DataStructure/BIT.hpp
 layout: document
 redirect_from:

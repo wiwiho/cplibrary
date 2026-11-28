@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: String/Automaton.hpp
     title: Automaton
   _extendedRequiredBy: []
@@ -12,12 +12,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
     title: test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5829_failure_tree.test.cpp
     title: test/luogu/P5829_failure_tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"String/KMP.hpp\"\n\n#line 2 \"String/Automaton.hpp\"\n\n\
@@ -80,10 +80,10 @@ data:
   path: String/KMP.hpp
   requiredBy: []
   timestamp: '2026-11-28 01:50:57+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
   - test/aoj/ALDS1_14_B_string_search.test.cpp
+  - test/aoj/ALDS1_14_B_string_search_aho_corasick.test.cpp
   - test/luogu/P5829_failure_tree.test.cpp
 documentation_of: String/KMP.hpp
 layout: document

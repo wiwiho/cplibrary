@@ -49,12 +49,12 @@ data:
   timestamp: '2026-10-17 00:36:21+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library_checker/linear_algebra/pow_of_matrix.test.cpp
+  - test/library_checker/convolution/convolution_mod.test.cpp
   - test/library_checker/linear_algebra/matrix_det.test.cpp
   - test/library_checker/linear_algebra/inverse_matrix.test.cpp
-  - test/library_checker/linear_algebra/matrix_product.test.cpp
   - test/library_checker/linear_algebra/matrix_rank.test.cpp
-  - test/library_checker/convolution/convolution_mod.test.cpp
+  - test/library_checker/linear_algebra/matrix_product.test.cpp
+  - test/library_checker/linear_algebra/pow_of_matrix.test.cpp
 documentation_of: Math/FastPow.hpp
 layout: document
 redirect_from:

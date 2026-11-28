@@ -1,20 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Basic/Type.hpp
     title: Basic/Type.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph.hpp
     title: Graph
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/luogu/P5632_stoer_wagner.test.cpp
     title: test/luogu/P5632_stoer_wagner.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Graph/StoerWagner.hpp\"\n\n#line 2 \"Graph/Graph.hpp\"\n\
@@ -118,7 +118,7 @@ data:
   path: Graph/StoerWagner.hpp
   requiredBy: []
   timestamp: '2026-11-28 01:00:25+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/luogu/P5632_stoer_wagner.test.cpp
 documentation_of: Graph/StoerWagner.hpp

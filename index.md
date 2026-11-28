@@ -9,7 +9,7 @@ data:
     - icon: ':warning:'
       path: Basic/DefaultCode.hpp
       title: Basic/DefaultCode.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Basic/Type.hpp
       title: Basic/Type.hpp
     - icon: ':warning:'
@@ -23,7 +23,7 @@ data:
     - icon: ':warning:'
       path: DataStructure/DSU.hpp
       title: DataStructure/DSU.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SparseTable.hpp
       title: Sparse Table
   - name: Flow
@@ -101,7 +101,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/GeneralMatching.hpp
       title: General Matching
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph.hpp
       title: Graph
     - icon: ':heavy_check_mark:'
@@ -113,7 +113,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/KuhnMunkres.hpp
       title: Kuhn-Munkres (weighted bipartite matching)
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/RootedTree.hpp
       title: Rooted Tree
     - icon: ':heavy_check_mark:'
@@ -122,10 +122,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/ShortestPaths.hpp
       title: Shortest Paths (result)
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/SparseTableLCA.hpp
       title: LCA by Sparse Table
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/StoerWagner.hpp
       title: Stoer-Wagner
     - icon: ':heavy_check_mark:'
@@ -169,13 +169,13 @@ data:
     - icon: ':heavy_check_mark:'
       path: String/AhoCorasick.hpp
       title: Aho-Corasick
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: String/Automaton.hpp
       title: Automaton
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: String/AutomatonGraph.hpp
       title: Automaton Graph
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: String/KMP.hpp
       title: KMP
     - icon: ':heavy_check_mark:'
@@ -187,19 +187,19 @@ data:
     - icon: ':heavy_check_mark:'
       path: String/Manacher.hpp
       title: Manacher
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: String/PalindromicTree.hpp
       title: Palindromic Tree
     - icon: ':heavy_check_mark:'
       path: String/SuffixArray.hpp
       title: Suffix Array
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: String/SuffixAutomaton.hpp
       title: Suffix Automaton
     - icon: ':heavy_check_mark:'
       path: String/SuffixTree.hpp
       title: Suffix Tree
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: String/Trie.hpp
       title: Trie
     - icon: ':heavy_check_mark:'
@@ -266,7 +266,7 @@ data:
       title: test/aoj/GRL_7_A_bipartite_matching.test.cpp
   - name: test/codeforces
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/codeforces/932G_palindrome_partition.test.cpp
       title: test/codeforces/932G_palindrome_partition.test.cpp
   - name: test/library_checker/convolution
@@ -391,19 +391,19 @@ data:
       title: test/library_checker/tree/vertex_add_subtree_sum.test.cpp
   - name: test/luogu
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/luogu/P3804_suffix_automaton.test.cpp
       title: test/luogu/P3804_suffix_automaton.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/luogu/P4897_gomory_hu_tree.test.cpp
       title: test/luogu/P4897_gomory_hu_tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/luogu/P5632_stoer_wagner.test.cpp
       title: test/luogu/P5632_stoer_wagner.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/luogu/P5829_failure_tree.test.cpp
       title: test/luogu/P5829_failure_tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/luogu/P6139_generalized_suffix_automaton.test.cpp
       title: test/luogu/P6139_generalized_suffix_automaton.test.cpp
 layout: toppage

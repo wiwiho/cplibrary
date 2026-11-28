@@ -99,8 +99,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/library_checker/string/number_of_substrings_suffix_array.test.cpp
-  - test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
   - test/library_checker/string/suffixarray.test.cpp
+  - test/library_checker/string/number_of_substrings_suffix_tree.test.cpp
 documentation_of: String/SuffixArray.hpp
 layout: document
 title: Suffix Array
