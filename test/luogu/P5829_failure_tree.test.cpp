@@ -20,7 +20,6 @@ int main() {
     while (m--) {
         int p, q;
         std::cin >> p >> q;
-        // a border of a prefix is a proper ancestor in the border tree
         int w = lca.lca(kmp.link[p], kmp.link[q]);
         std::cout << w << "\n";
     }
