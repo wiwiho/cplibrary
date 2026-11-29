@@ -4,19 +4,19 @@ struct NoPush {
     void operator()(auto &, auto &, auto &) const {}
 };
 
-// Push for nodes with a `tag` member: apply(child, tag) on both children, then reset the tag to Node().tag.
-template<typename Apply>
+// Push for nodes with a `tag` member: add_tag(child, tag) on both children, then reset the tag to Node().tag.
+template<typename AddTag>
 struct LazyPush {
-    Apply apply;
+    AddTag add_tag;
     template<typename Node>
     void operator()(Node &p, Node &l, Node &r) const {
-        apply(l, p.tag);
-        apply(r, p.tag);
+        add_tag(l, p.tag);
+        add_tag(r, p.tag);
         p.tag = Node().tag;
     }
 };
 
-// A value with an optional pending tag. It converts from and to V, so op, query and the callbacks
+// A value with an optional pending tag. It converts from and to V, so combine, query and the callbacks
 // of find_first can be written on V directly.
 template<typename V, typename T>
 struct LazyNode {
@@ -92,7 +92,7 @@ struct HeapStorage {
 };
 
 // Index 0 is the null node. With a constant init, null reads as init, so missing subtrees cost
-// no memory (requires op(init, init) == init). With init(L, R), children are created on first access.
+// no memory (requires combine(init, init) == init). With init(L, R), children are created on first access.
 // touch() copies the null node, and, if persistent, nodes not created in the current modification.
 template<typename Node, typename Init, bool persist = false>
 struct DynamicStorage {
@@ -153,7 +153,7 @@ concept NodeModifier = std::invocable<F, Node &> &&
 template<typename F, typename Node>
 concept NodeMerger = std::invocable<F, const Node &, const Node &> &&
         std::convertible_to<std::invoke_result_t<F, const Node &, const Node &>, Node>;
-// g(a, b) -> R folds nodes into R, where R is the result type of g on two nodes and nodes convert to R
+// fold(a, b) -> R folds nodes into R, where R is the result type of fold on two nodes and nodes convert to R
 template<typename F, typename Node>
 using FoldResult = std::decay_t<std::invoke_result_t<F, const Node &, const Node &>>;
 template<typename F, typename Node>
@@ -161,41 +161,41 @@ concept NodeFolder = std::invocable<F, const Node &, const Node &> &&
         std::convertible_to<const Node &, FoldResult<F, Node>> &&
         std::convertible_to<std::invoke_result_t<F, const FoldResult<F, Node> &, const Node &>, FoldResult<F, Node>>;
 
-// Positions are [lo, hi). op(a, b) merges two children and must return a node with an empty tag.
-template<typename Node, NodeMerger<Node> Op, std::invocable<Node &, Node &, Node &> Push = NoPush,
+// Positions are [lo, hi). combine(a, b) merges two children and must return a node with an empty tag.
+template<typename Node, NodeMerger<Node> Combine, std::invocable<Node &, Node &, Node &> Push = NoPush,
         template<typename, typename> typename StorageT = HeapStorage, typename Init = Node>
 struct SegTree {
     using Storage = StorageT<Node, Init>;
     int lo, hi;
     Storage s;
-    [[no_unique_address]] Op op;
+    [[no_unique_address]] Combine combine;
     [[no_unique_address]] Push push;
     int rt;
 
     // Every position starts as init.
-    SegTree(StorageTag<StorageT>, int _lo, int _hi, const Init &init, Op _op = Op(), Push _push = Push()):
-            lo(_lo), hi(_hi), s(lo, hi, init), op(_op), push(_push), rt(s.new_root(lo, hi)) {
+    SegTree(StorageTag<StorageT>, int _lo, int _hi, const Init &init, Combine _combine = Combine(), Push _push = Push()):
+            lo(_lo), hi(_hi), s(lo, hi, init), combine(_combine), push(_push), rt(s.new_root(lo, hi)) {
         if constexpr (Storage::eager) {
             if (lo < hi) rt = build(rt, lo, hi, [&](int i) { return make_init<Node>(init, i, i + 1); });
         }
     }
     // Positions [0, data.size()).
     template<std::convertible_to<Node> U>
-    SegTree(StorageTag<StorageT>, const std::vector<U> &data, Op _op = Op(), Push _push = Push()):
-            lo(0), hi(int(data.size())), s(lo, hi, Init()), op(_op), push(_push), rt(s.new_root(lo, hi)) {
+    SegTree(StorageTag<StorageT>, const std::vector<U> &data, Combine _combine = Combine(), Push _push = Push()):
+            lo(0), hi(int(data.size())), s(lo, hi, Init()), combine(_combine), push(_push), rt(s.new_root(lo, hi)) {
         if (lo < hi) rt = build(rt, lo, hi, [&](int i) { return Node(data[i]); });
     }
-    SegTree(int _lo, int _hi, const Init &init, Op _op = Op(), Push _push = Push()):
-            SegTree(StorageTag<StorageT>(), _lo, _hi, init, _op, _push) {}
+    SegTree(int _lo, int _hi, const Init &init, Combine _combine = Combine(), Push _push = Push()):
+            SegTree(StorageTag<StorageT>(), _lo, _hi, init, _combine, _push) {}
     template<std::convertible_to<Node> U>
-    SegTree(const std::vector<U> &data, Op _op = Op(), Push _push = Push()):
-            SegTree(StorageTag<StorageT>(), data, _op, _push) {}
+    SegTree(const std::vector<U> &data, Combine _combine = Combine(), Push _push = Push()):
+            SegTree(StorageTag<StorageT>(), data, _combine, _push) {}
 
 private:
     static int mid(int L, int R) { return L + (R - L) / 2; }
     void pull(int id, int L, int R) {
         int M = mid(L, R), a = s.child(id, 0, L, M), b = s.child(id, 1, M, R);
-        s[id] = op(s[a], s[b]);
+        s[id] = combine(s[a], s[b]);
     }
     std::array<int, 2> down(int id, int L, int R) {
         int M = mid(L, R), a = s.child(id, 0, L, M), b = s.child(id, 1, M, R);
@@ -239,47 +239,47 @@ private:
         if (ql < M) visit(a, L, M, ql, qr, f);
         if (M < qr) visit(b, M, R, ql, qr, f);
     }
-    int update(int id, int L, int R, int ql, int qr, auto &f) {
+    int update(int id, int L, int R, int ql, int qr, auto &add_tag) {
         id = s.touch(id, L, R);
         if (ql <= L && R <= qr) {
-            if constexpr (std::is_void_v<decltype(f(s[id]))>) return f(s[id]), id;
-            else if (f(s[id])) return id;
+            if constexpr (std::is_void_v<decltype(add_tag(s[id]))>) return add_tag(s[id]), id;
+            else if (add_tag(s[id])) return id;
             assert(R - L > 1);
         }
         auto [a, b] = down(id, L, R);
         int M = mid(L, R);
-        if (ql < M) s.set_child(id, 0, update(a, L, M, ql, qr, f));
-        if (M < qr) s.set_child(id, 1, update(b, M, R, ql, qr, f));
+        if (ql < M) s.set_child(id, 0, update(a, L, M, ql, qr, add_tag));
+        if (M < qr) s.set_child(id, 1, update(b, M, R, ql, qr, add_tag));
         pull(id, L, R);
         return id;
     }
     template<std::size_t K>
-    int find_first(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &f) {
+    int find_first(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &pred) {
         if (ql <= L && R <= qr) {
-            if (!call(f, ids)) return qr;
+            if (!call(pred, ids)) return qr;
             if (R - L == 1) return L;
         }
         auto [a, b] = down(ids, L, R);
         int M = mid(L, R);
         if (ql < M) {
-            int p = find_first(a, L, M, ql, qr, f);
+            int p = find_first(a, L, M, ql, qr, pred);
             if (p != qr) return p;
         }
-        return M < qr ? find_first(b, M, R, ql, qr, f) : qr;
+        return M < qr ? find_first(b, M, R, ql, qr, pred) : qr;
     }
     template<std::size_t K>
-    int find_last(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &f) {
+    int find_last(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &pred) {
         if (ql <= L && R <= qr) {
-            if (!call(f, ids)) return ql - 1;
+            if (!call(pred, ids)) return ql - 1;
             if (R - L == 1) return L;
         }
         auto [a, b] = down(ids, L, R);
         int M = mid(L, R);
         if (M < qr) {
-            int p = find_last(b, M, R, ql, qr, f);
+            int p = find_last(b, M, R, ql, qr, pred);
             if (p != ql - 1) return p;
         }
-        return ql < M ? find_last(a, L, M, ql, qr, f) : ql - 1;
+        return ql < M ? find_last(a, L, M, ql, qr, pred) : ql - 1;
     }
     int merge(int a, int b, int L, int R, auto &f) {
         if (!a || !b) return a ? a : b;
@@ -322,16 +322,16 @@ public:
     template<std::invocable<const Node &> F>
     void visit(int ql, int qr, F &&f) { visit(rt, ql, qr, f); }
 
-    // Calls f(x) on the nodes x covering [ql, qr) and returns the new root. If f returns bool,
-    // false means "push and recurse into the children instead" (segment tree beats); f must return true on leaves.
+    // Calls add_tag(x) on the nodes x covering [ql, qr) and returns the new root. If add_tag returns bool,
+    // false means "push and recurse into the children instead" (segment tree beats); add_tag must return true on leaves.
     template<NodeModifier<Node> F>
-    int modify(int root, int ql, int qr, F &&f) {
+    int modify(int root, int ql, int qr, F &&add_tag) {
         check_range(ql, qr);
         s.new_version();
-        return ql < qr ? update(root, lo, hi, ql, qr, f) : root;
+        return ql < qr ? update(root, lo, hi, ql, qr, add_tag) : root;
     }
     template<NodeModifier<Node> F>
-    void modify(int ql, int qr, F &&f) { rt = modify(rt, ql, qr, f); }
+    void modify(int ql, int qr, F &&add_tag) { rt = modify(rt, ql, qr, add_tag); }
 
     // With a LazyTag push: applies tag t on [ql, qr).
     template<typename P = Push> requires requires { typename P::tag_type; }
@@ -341,20 +341,20 @@ public:
     template<typename P = Push> requires requires { typename P::tag_type; }
     void apply(int ql, int qr, const typename P::tag_type &t) { rt = apply(rt, ql, qr, t); }
 
-    // Folds [ql, qr) from left to right with g (default op) and returns the result type of g,
-    // e.g. V for a LazyNode<V, T> with op on V. Requires ql < qr.
+    // Folds [ql, qr) from left to right with fold (default combine) and returns the result type of fold,
+    // e.g. V for a LazyNode<V, T> with combine on V. Requires ql < qr.
     template<NodeFolder<Node> G>
-    FoldResult<G, Node> query(int root, int ql, int qr, G &&g) {
+    FoldResult<G, Node> query(int root, int ql, int qr, G &&fold) {
         assert(ql < qr);
         using R = FoldResult<G, Node>;
         std::optional<R> res;
         // Bind a reference so that Node's conversion operator is used, not a greedy constructor of R.
-        visit(root, ql, qr, [&](const Node &x) { res = res ? R(g(*res, x)) : R(static_cast<const R &>(x)); });
+        visit(root, ql, qr, [&](const Node &x) { res = res ? R(fold(*res, x)) : R(static_cast<const R &>(x)); });
         return *res;
     }
-    auto query(int root, int ql, int qr) { return query(root, ql, qr, op); }
+    auto query(int root, int ql, int qr) { return query(root, ql, qr, combine); }
     template<NodeFolder<Node> G>
-    FoldResult<G, Node> query(int ql, int qr, G &&g) { return query(rt, ql, qr, g); }
+    FoldResult<G, Node> query(int ql, int qr, G &&fold) { return query(rt, ql, qr, fold); }
     auto query(int ql, int qr) { return query(rt, ql, qr); }
 
     auto get(int root, int x) { return query(root, x, x + 1); }
@@ -364,36 +364,36 @@ public:
     Node root_node(int root) { return s[root]; }
     Node root_node() { return s[rt]; }
 
-    // Visits the nodes covering [ql, qr) from left to right. When f(x) is called on a node x:
+    // Visits the nodes covering [ql, qr) from left to right. When pred(x) is called on a node x:
     // - false: x is skipped;
     // - true on a leaf: returns its position;
     // - true otherwise: visits the two children of x, left first.
-    // Returns qr if every node is skipped. f may keep state; e.g. with f(x) = "pred(acc + x),
-    // and acc += x if not", it returns the smallest p in [ql, qr) with pred(a[ql] + ... + a[p]).
-    // With K roots, f(x_1, ..., x_K) is called on the nodes at the same position in each tree.
+    // Returns qr if every node is skipped. pred may keep state; e.g. with pred(x) = "check(acc + x),
+    // and acc += x if not", it returns the smallest p in [ql, qr) with check(a[ql] + ... + a[p]).
+    // With K roots, pred(x_1, ..., x_K) is called on the nodes at the same position in each tree.
     template<std::size_t K, NodesPredicate<Node, K> F>
-    int find_first(const std::array<int, K> &roots, int ql, int qr, F &&f) {
+    int find_first(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
         check_range(ql, qr);
-        return ql < qr ? find_first(roots, lo, hi, ql, qr, f) : qr;
+        return ql < qr ? find_first(roots, lo, hi, ql, qr, pred) : qr;
     }
     template<std::predicate<const Node &> F>
-    int find_first(int root, int ql, int qr, F &&f) { return find_first(std::array{root}, ql, qr, f); }
+    int find_first(int root, int ql, int qr, F &&pred) { return find_first(std::array{root}, ql, qr, pred); }
     template<std::predicate<const Node &> F>
-    int find_first(int ql, int qr, F &&f) { return find_first(rt, ql, qr, f); }
+    int find_first(int ql, int qr, F &&pred) { return find_first(rt, ql, qr, pred); }
 
     // Mirror of find_first: visits the nodes covering [ql, qr) from right to left, and the children
     // of an accepted node right first. Returns the position of the leaf found, or ql - 1 if every node
-    // is skipped. E.g. with f(x) = "pred(x + acc), and acc = x + acc if not", it returns the largest
-    // p in [ql, qr) with pred(a[p] + ... + a[qr - 1]).
+    // is skipped. E.g. with pred(x) = "check(x + acc), and acc = x + acc if not", it returns the largest
+    // p in [ql, qr) with check(a[p] + ... + a[qr - 1]).
     template<std::size_t K, NodesPredicate<Node, K> F>
-    int find_last(const std::array<int, K> &roots, int ql, int qr, F &&f) {
+    int find_last(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
         check_range(ql, qr);
-        return ql < qr ? find_last(roots, lo, hi, ql, qr, f) : ql - 1;
+        return ql < qr ? find_last(roots, lo, hi, ql, qr, pred) : ql - 1;
     }
     template<std::predicate<const Node &> F>
-    int find_last(int root, int ql, int qr, F &&f) { return find_last(std::array{root}, ql, qr, f); }
+    int find_last(int root, int ql, int qr, F &&pred) { return find_last(std::array{root}, ql, qr, pred); }
     template<std::predicate<const Node &> F>
-    int find_last(int ql, int qr, F &&f) { return find_last(rt, ql, qr, f); }
+    int find_last(int ql, int qr, F &&pred) { return find_last(rt, ql, qr, pred); }
 
     // Merges trees a and b (e.g. segment tree merging); leaves present in both become f(leaf_a, leaf_b).
     // Without persistence, a and b must not be used afterwards.
@@ -411,11 +411,11 @@ public:
 };
 
 // Node is computed from the type of the initial values and Push, so these cannot be deduced from the constructors.
-template<template<typename, typename> typename S, typename Init, typename Op, typename Push = NoPush>
-SegTree(StorageTag<S>, int, int, Init, Op, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Op, Push, S, Init>;
-template<typename Init, typename Op, typename Push = NoPush>
-SegTree(int, int, Init, Op, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Op, Push, HeapStorage, Init>;
-template<template<typename, typename> typename S, typename V, typename Op, typename Push = NoPush>
-SegTree(StorageTag<S>, std::vector<V>, Op, Push = Push()) -> SegTree<NodeOf<V, Push>, Op, Push, S>;
-template<typename V, typename Op, typename Push = NoPush>
-SegTree(std::vector<V>, Op, Push = Push()) -> SegTree<NodeOf<V, Push>, Op, Push>;
+template<template<typename, typename> typename S, typename Init, typename Combine, typename Push = NoPush>
+SegTree(StorageTag<S>, int, int, Init, Combine, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Combine, Push, S, Init>;
+template<typename Init, typename Combine, typename Push = NoPush>
+SegTree(int, int, Init, Combine, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Combine, Push, HeapStorage, Init>;
+template<template<typename, typename> typename S, typename V, typename Combine, typename Push = NoPush>
+SegTree(StorageTag<S>, std::vector<V>, Combine, Push = Push()) -> SegTree<NodeOf<V, Push>, Combine, Push, S>;
+template<typename V, typename Combine, typename Push = NoPush>
+SegTree(std::vector<V>, Combine, Push = Push()) -> SegTree<NodeOf<V, Push>, Combine, Push>;
