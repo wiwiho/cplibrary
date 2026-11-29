@@ -14,7 +14,7 @@ int main() {
     std::cin >> n >> q;
     // value (sum, length), tag (b, c) for x -> bx + c
     using P = std::pair<long long, long long>;
-    SegTree st(DynamicTag{}, 0, n, [](int L, int R) { return P(0, R - L); },
+    SegTree st(dynamic_storage, 0, n, [](int L, int R) { return P(0, R - L); },
             [](P x, P y) { return P((x.first + y.first) % MOD, x.second + y.second); },
             lazy_tag<P>([](P v, P t) { return P((t.first * v.first + t.second * v.second) % MOD, v.second); },
                     [](P f, P g) { return P(g.first * f.first % MOD, (g.first * f.second + g.second) % MOD); }));

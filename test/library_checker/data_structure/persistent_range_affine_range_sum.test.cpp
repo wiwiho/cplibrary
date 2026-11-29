@@ -24,7 +24,7 @@ int main() {
         x.sum = (b * x.sum + c * x.len) % MOD;
         x.tag = {b * x.tag.first % MOD, (b * x.tag.second + c) % MOD};
     };
-    SegTree st(PersistentTag{}, a, [](const Node &x, const Node &y) { return Node{(x.sum + y.sum) % MOD, x.len + y.len}; },
+    SegTree st(persistent_storage, a, [](const Node &x, const Node &y) { return Node{(x.sum + y.sum) % MOD, x.len + y.len}; },
             LazyPush{apply});
     // version[k + 1] is A_k
     std::vector<int> version{st.rt};

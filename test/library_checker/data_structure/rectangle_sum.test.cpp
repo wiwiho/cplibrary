@@ -20,7 +20,7 @@ int main() {
     auto id = [&](int y) { return int(std::ranges::lower_bound(ys, y) - ys.begin()); };
 
     // version[i]: the first i points by x
-    SegTree st(PersistentTag{}, 0, std::max(int(ys.size()), 1), 0LL, std::plus<>());
+    SegTree st(persistent_storage, 0, std::max(int(ys.size()), 1), 0LL, std::plus<>());
     std::vector<int> version{st.rt};
     for (auto &[x, y, w] : p) {
         st.modify(id(y), id(y) + 1, [&](long long &v) { v += w; });

@@ -131,9 +131,9 @@ template<typename Node, typename Init>
 using PersistentStorage = DynamicStorage<Node, Init, true>;
 
 template<template<typename, typename> typename Storage>
-struct StorageTag {};
-using DynamicTag = StorageTag<DynamicStorage>;
-using PersistentTag = StorageTag<PersistentStorage>;
+struct UseStorage {};
+inline constexpr UseStorage<DynamicStorage> dynamic_storage{};
+inline constexpr UseStorage<PersistentStorage> persistent_storage{};
 
 template<std::size_t, typename T>
 using Repeat = T;
@@ -173,7 +173,7 @@ struct SegTree {
     int rt;
 
     // Every position starts as init.
-    SegTree(StorageTag<StorageT>, int _lo, int _hi, const Init &init, Combine _combine = Combine(), Push _push = Push()):
+    SegTree(UseStorage<StorageT>, int _lo, int _hi, const Init &init, Combine _combine = Combine(), Push _push = Push()):
             lo(_lo), hi(_hi), s(lo, hi, init), combine(_combine), push(_push), rt(s.new_root(lo, hi)) {
         if constexpr (Storage::eager) {
             if (lo < hi) rt = build(rt, lo, hi, [&](int i) { return make_init<Node>(init, i, i + 1); });
@@ -181,15 +181,15 @@ struct SegTree {
     }
     // Positions [0, data.size()).
     template<std::convertible_to<Node> U>
-    SegTree(StorageTag<StorageT>, const std::vector<U> &data, Combine _combine = Combine(), Push _push = Push()):
+    SegTree(UseStorage<StorageT>, const std::vector<U> &data, Combine _combine = Combine(), Push _push = Push()):
             lo(0), hi(int(data.size())), s(lo, hi, Init()), combine(_combine), push(_push), rt(s.new_root(lo, hi)) {
         if (lo < hi) rt = build(rt, lo, hi, [&](int i) { return Node(data[i]); });
     }
     SegTree(int _lo, int _hi, const Init &init, Combine _combine = Combine(), Push _push = Push()):
-            SegTree(StorageTag<StorageT>(), _lo, _hi, init, _combine, _push) {}
+            SegTree(UseStorage<StorageT>(), _lo, _hi, init, _combine, _push) {}
     template<std::convertible_to<Node> U>
     SegTree(const std::vector<U> &data, Combine _combine = Combine(), Push _push = Push()):
-            SegTree(StorageTag<StorageT>(), data, _combine, _push) {}
+            SegTree(UseStorage<StorageT>(), data, _combine, _push) {}
 
 private:
     static int mid(int L, int R) { return L + (R - L) / 2; }
@@ -412,10 +412,10 @@ public:
 
 // Node is computed from the type of the initial values and Push, so these cannot be deduced from the constructors.
 template<template<typename, typename> typename S, typename Init, typename Combine, typename Push = NoPush>
-SegTree(StorageTag<S>, int, int, Init, Combine, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Combine, Push, S, Init>;
+SegTree(UseStorage<S>, int, int, Init, Combine, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Combine, Push, S, Init>;
 template<typename Init, typename Combine, typename Push = NoPush>
 SegTree(int, int, Init, Combine, Push = Push()) -> SegTree<NodeOf<InitNode<Init>, Push>, Combine, Push, HeapStorage, Init>;
 template<template<typename, typename> typename S, typename V, typename Combine, typename Push = NoPush>
-SegTree(StorageTag<S>, std::vector<V>, Combine, Push = Push()) -> SegTree<NodeOf<V, Push>, Combine, Push, S>;
+SegTree(UseStorage<S>, std::vector<V>, Combine, Push = Push()) -> SegTree<NodeOf<V, Push>, Combine, Push, S>;
 template<typename V, typename Combine, typename Push = NoPush>
 SegTree(std::vector<V>, Combine, Push = Push()) -> SegTree<NodeOf<V, Push>, Combine, Push>;

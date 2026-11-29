@@ -14,7 +14,7 @@ int main() {
     std::cin >> n >> q;
     // (a, b) means x -> ax + b
     using F = std::pair<long long, long long>;
-    SegTree st(DynamicTag{}, 0, n, F(1, 0), [](const F &g, const F &h) {
+    SegTree st(dynamic_storage, 0, n, F(1, 0), [](const F &g, const F &h) {
         return F(h.first * g.first % MOD, (h.first * g.second + h.second) % MOD);
     });
     while (q--) {

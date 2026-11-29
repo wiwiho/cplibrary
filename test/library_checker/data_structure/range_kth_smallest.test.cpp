@@ -17,7 +17,7 @@ int main() {
     vals.erase(std::unique(vals.begin(), vals.end()), vals.end());
 
     // version[i]: counts of values among a[0..i)
-    SegTree st(PersistentTag{}, 0, int(vals.size()), 0, std::plus<>());
+    SegTree st(persistent_storage, 0, int(vals.size()), 0, std::plus<>());
     std::vector<int> version{st.rt};
     for (int x : a) {
         int p = int(std::ranges::lower_bound(vals, x) - vals.begin());
