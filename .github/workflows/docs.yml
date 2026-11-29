@@ -1,0 +1,71 @@
+name: docs
+
+# Builds the docs site with the latest https://github.com/wiwiho/cplib-web and deploys it to GitHub Pages.
+# Runs after verify finishes on main (so the pushed timestamps are included); run it manually after
+# changing cplib-web.
+on:
+  workflow_run:
+    workflows: [verify]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+    # the latest main, including the timestamps commit pushed by verify;
+    # full history, since the verification status compares timestamps with the last commit of each file
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        path: codebook
+        fetch-depth: 0
+
+    - uses: actions/checkout@v4
+      with:
+        repository: wiwiho/cplib-web
+        path: web
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: web/package-lock.json
+
+    - id: pages
+      uses: actions/configure-pages@v5
+
+    - name: Build
+      working-directory: web
+      run: |
+        npm ci
+        npm run build
+      env:
+        CODEBOOK_DIR: ${{ github.workspace }}/codebook
+        SITE_URL: ${{ steps.pages.outputs.origin }}
+        BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+    - uses: actions/upload-pages-artifact@v3
+      with:
+        path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@v4
