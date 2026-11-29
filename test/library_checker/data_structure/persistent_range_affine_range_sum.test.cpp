@@ -3,12 +3,23 @@
 #include <cassert>
 #include <bits/stdc++.h>
 #include "DataStructure/SegmentTree.hpp"
+#include "Math/ModInt.hpp"
 
-const long long MOD = 998244353;
+using modint = ModInt<int, 998244353>;
 
-struct Node {
-    long long sum = 0, len = 0;
-    std::pair<long long, long long> tag = {1, 0};
+struct Val {
+    modint sum = 0;
+    int len = 1;
+};
+
+struct Func {
+    modint a = 1, b = 0;
+    Val operator()(Val x) const {
+        return Val{a * x.sum + b * x.len, x.len};
+    }
+    Func operator()(const Func &other) const {
+        return Func{a * other.a, a * other.b + b};
+    }
 };
 
 int main() {
@@ -17,35 +28,39 @@ int main() {
 
     int n, q;
     std::cin >> n >> q;
-    std::vector<Node> a(n);
-    for (auto &x : a) std::cin >> x.sum, x.len = 1;
-    auto apply = [](Node &x, std::pair<long long, long long> t) {
-        auto [b, c] = t;
-        x.sum = (b * x.sum + c * x.len) % MOD;
-        x.tag = {b * x.tag.first % MOD, (b * x.tag.second + c) % MOD};
-    };
-    SegTree st(persistent_storage, a, [](const Node &x, const Node &y) { return Node{(x.sum + y.sum) % MOD, x.len + y.len}; },
-            LazyPush{apply});
-    // version[k + 1] is A_k
-    std::vector<int> version{st.rt};
+
+    std::vector<Val> a(n);
+    for (int i = 0; i < n; i++)
+        std::cin >> a[i].sum;
+
+    SegTree seg(persistent_storage, a,
+            [](Val x, Val y) { return Val{x.sum + y.sum, x.len + y.len}; },
+            lazy_tag<Func>([&](Val x, Func f){ return f(x); },
+                           [&](Func o, Func f){ return f(o); } )
+        );
+
+    std::vector<int> rt = {seg.rt};
+    int cur = seg.rt;
     while (q--) {
-        int t, k;
-        std::cin >> t >> k;
-        int v = version[k + 1];
-        if (t == 0) {
-            int l, r;
-            long long b, c;
-            std::cin >> l >> r >> b >> c;
-            v = st.modify(v, l, r, [&](Node &x) { apply(x, {b, c}); });
-        } else if (t == 1) {
-            int s, l, r;
-            std::cin >> s >> l >> r;
-            v = st.copy_range(v, version[s + 1], l, r);
-        } else {
-            int l, r;
-            std::cin >> l >> r;
-            std::cout << st.query(v, l, r).sum << "\n";
+        int op;
+        std::cin >> op;
+        if (op == 0) {
+            int k, l, r;
+            modint b, c;
+            std::cin >> k >> l >> r >> b >> c;
+            cur = seg.apply(rt[k + 1], l, r, Func{b, c});
         }
-        version.push_back(v);
+        else if (op == 1) {
+            int k, s, l, r;
+            std::cin >> k >> s >> l >> r;
+            cur = seg.copy_range(rt[k + 1], rt[s + 1], l, r);
+        }
+        else {
+            int k, l, r;
+            std::cin >> k >> l >> r;
+            std::cout << seg.query(rt[k + 1], l, r).sum << "\n";
+        }
+        rt.emplace_back(cur);
     }
+
 }

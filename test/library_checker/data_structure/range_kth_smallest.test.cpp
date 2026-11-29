@@ -11,27 +11,32 @@ int main() {
     int n, q;
     std::cin >> n >> q;
     std::vector<int> a(n);
-    for (int &x : a) std::cin >> x;
-    std::vector<int> vals = a;
-    std::ranges::sort(vals);
-    vals.erase(std::unique(vals.begin(), vals.end()), vals.end());
+    for (int i = 0; i < n; i++) std::cin >> a[i];
 
-    // version[i]: counts of values among a[0..i)
-    SegTree st(persistent_storage, 0, int(vals.size()), 0, std::plus<>());
-    std::vector<int> version{st.rt};
-    for (int x : a) {
-        int p = int(std::ranges::lower_bound(vals, x) - vals.begin());
-        st.modify(p, p + 1, [](int &c) { c++; });
-        version.push_back(st.rt);
-    }
+    std::vector<int> discr = a;
+    discr.emplace_back(-1);
+    std::ranges::sort(discr);
+    discr.resize(std::unique(discr.begin(), discr.end()) - discr.begin());
+
+    for (int i = 0; i < n; i++)
+        a[i] = std::ranges::lower_bound(discr, a[i]) - discr.begin();
+    SegTree seg(persistent_storage, 0, std::ssize(discr), 0, std::plus<>());
+    std::vector<int> rt(n + 1);
+    rt[0] = seg.rt;
+    std::vector<int> cnt(std::ssize(discr));
+    for (int i = 0; i < n; i++)
+        cnt[a[i]]++, rt[i + 1] = seg.set(rt[i], a[i], cnt[a[i]]);
+
     while (q--) {
         int l, r, k;
-        std::cin >> l >> r >> k;
-        int p = st.find_first(std::array{version[r], version[l]}, 0, int(vals.size()), [&](int cr, int cl) {
-            if (cr - cl > k) return true;
-            k -= cr - cl;
+        std::cin >> l >> r >> k; // (k+1)-th smallest
+        int total = 0;
+        // first pos with [0, p] sum > k
+        int p = seg.find_first(std::array{rt[l], rt[r]}, 0, std::size(discr), [&](int cl, int cr) {
+            if (total + (cr - cl) > k) return true;
+            total += cr - cl;
             return false;
         });
-        std::cout << vals[p] << "\n";
+        std::cout << discr[p]  << "\n";
     }
 }

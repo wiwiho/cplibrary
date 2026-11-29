@@ -3,8 +3,19 @@
 #include <cassert>
 #include <bits/stdc++.h>
 #include "DataStructure/SegmentTree.hpp"
+#include "Math/ModInt.hpp"
 
-const long long MOD = 998244353;
+using modint = ModInt<int, 998244353>;
+
+struct Func {
+    modint a, b;
+    modint operator()(modint x) const {
+        return a * x + b;
+    }
+    Func operator()(const Func &other) const {
+        return Func{a * other.a, a * other.b + b};
+    }
+};
 
 int main() {
     std::ios_base::sync_with_stdio(false);
@@ -12,25 +23,23 @@ int main() {
 
     int n, q;
     std::cin >> n >> q;
-    // (a, b) means x -> ax + b
-    using F = std::pair<long long, long long>;
-    SegTree st(dynamic_storage, 0, n, F(1, 0), [](const F &g, const F &h) {
-        return F(h.first * g.first % MOD, (h.first * g.second + h.second) % MOD);
-    });
+
+    SegTree seg(dynamic_storage, 0, n, Func{1, 0}, [&](const Func &l, const Func &r){ return r(l); });
+
     while (q--) {
-        int t;
-        std::cin >> t;
-        if (t == 0) {
+        int op;
+        std::cin >> op;
+        if (op == 0) {
             int p;
-            long long c, d;
+            modint c, d;
             std::cin >> p >> c >> d;
-            st.set(p, F(c, d));
-        } else {
-            int l, r;
-            long long x;
+            seg.set(p, Func{c, d});
+        }
+        else {
+            int l, r; modint x;
             std::cin >> l >> r >> x;
-            auto [a, b] = st.query(l, r);
-            std::cout << (a * x + b) % MOD << "\n";
+            std::cout << seg.query(l, r)(x) << "\n";
         }
     }
+
 }

@@ -3,8 +3,24 @@
 #include <cassert>
 #include <bits/stdc++.h>
 #include "DataStructure/SegmentTree.hpp"
+#include "Math/ModInt.hpp"
 
-const long long MOD = 998244353;
+using modint = ModInt<int, 998244353>;
+
+struct Val {
+    modint sum = 0;
+    int len = 1;
+};
+
+struct Func {
+    modint a = 1, b = 0;
+    Val operator()(Val x) const {
+        return Val{a * x.sum + b * x.len, x.len};
+    }
+    Func operator()(const Func &other) const {
+        return Func{a * other.a, a * other.b + b};
+    }
+};
 
 int main() {
     std::ios_base::sync_with_stdio(false);
@@ -12,21 +28,27 @@ int main() {
 
     int n, q;
     std::cin >> n >> q;
-    // value (sum, length), tag (b, c) for x -> bx + c
-    using P = std::pair<long long, long long>;
-    SegTree st(dynamic_storage, 0, n, [](int L, int R) { return P(0, R - L); },
-            [](P x, P y) { return P((x.first + y.first) % MOD, x.second + y.second); },
-            lazy_tag<P>([](P v, P t) { return P((t.first * v.first + t.second * v.second) % MOD, v.second); },
-                    [](P f, P g) { return P(g.first * f.first % MOD, (g.first * f.second + g.second) % MOD); }));
+
+    SegTree seg(dynamic_storage, 0, n, [&](int L, int R) { return Val{0, R - L}; },
+            [](Val x, Val y) { return Val{x.sum + y.sum, x.len + y.len}; },
+            lazy_tag<Func>([&](Val x, Func f){ return f(x); },
+                           [&](Func o, Func f){ return f(o); } )
+        );
+
     while (q--) {
-        int t, l, r;
-        std::cin >> t >> l >> r;
-        if (t == 0) {
-            long long b, c;
-            std::cin >> b >> c;
-            st.apply(l, r, P(b, c));
-        } else {
-            std::cout << st.query(l, r).first << "\n";
+        int op;
+        std::cin >> op;
+        if (op == 0) {
+            int l, r;
+            modint b, c;
+            std::cin >> l >> r >> b >> c;
+            seg.apply(l, r, Func{b, c});
+        }
+        else {
+            int l, r;
+            std::cin >> l >> r;
+            std::cout << seg.query(l, r).sum << "\n";
         }
     }
+
 }
