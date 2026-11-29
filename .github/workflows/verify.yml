@@ -47,9 +47,10 @@ jobs:
         pip3 install -U online-judge-verify-helper
         pip3 install "setuptools<81"
 
+    # `run` only verifies and pushes the timestamps; the docs site is built by docs.yml
     - name: Run tests
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GH_PAT: ${{ secrets.GH_PAT }}
       # oj-verify stops starting new tests after --timeout seconds (default 600)
-      run: oj-verify all -j 2 --timeout 1800
+      run: oj-verify run -j 2 --timeout 1800
