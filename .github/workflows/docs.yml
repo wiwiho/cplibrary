@@ -32,10 +32,13 @@ jobs:
         path: codebook
         fetch-depth: 0
 
+    # cplib-web may be private: then the secret CPLIB_WEB_DEPLOY_KEY holds the private half of a read-only
+    # deploy key of cplib-web. Without the secret, the public repo is checked out over HTTPS.
     - uses: actions/checkout@v4
       with:
         repository: wiwiho/cplib-web
         path: web
+        ssh-key: ${{ secrets.CPLIB_WEB_DEPLOY_KEY }}
 
     - uses: actions/setup-node@v4
       with:
