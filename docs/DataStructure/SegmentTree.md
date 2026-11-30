@@ -218,6 +218,9 @@ Segment tree merging: a leaf that exists in both trees becomes `f(leaf_a, leaf_b
 > [!WARNING]
 > Without persistence, `a` and `b` must not be used afterwards.
 
+> [!WARNING]
+> The total cost is linear only if the trees are built by point modifications. A range modification puts a tag on a node that covers the whole range, and `merge` pushes it down to the leaves wherever both trees have nodes. The result is still correct, but one `merge` can take $\Theta(n)$ time and create $\Theta(n)$ nodes, e.g. when both trees were modified on the whole range.
+
 :::
 
 :::function[$O(\log n)$]{name="copy_range"}
