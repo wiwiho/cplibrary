@@ -21,6 +21,7 @@ This is a library for competitive programming. Files are expected to be included
 - Prefer templates rather than inheritance.
 - Clear template type requirements are good (use `requires` or concepts), but avoid unnecessary and over-complicated template metaprogramming. Use it only if it enhances readability.
 - Prefer range algorithms such as `std::ranges::sort` rather than `std::sort`.
+- Prefer `emplace_back` / `emplace` rather than `push_back` / `push`.
 - Keep the code short and readable; it may be copied into a contest submission.
 
 ## Style
@@ -51,22 +52,24 @@ This is a library for competitive programming. Files are expected to be included
 ## Documentation
 
 - Every library header has a page at `docs/<directory>/<File>.md` (e.g. `docs/Graph/RootedTree.md` for `Graph/RootedTree.hpp`). Write or update it together with the header.
-- The page starts with front matter, which `oj-verify docs` uses to attach it to the header:
+- The page starts with front matter, which attaches it to the header:
   ```
   ---
   title: Rooted Tree
   documentation_of: ../../Graph/RootedTree.hpp
   ---
   ```
+  Leave out `status:`; it defaults to `draft`, and only the user marks a page `stable`.
+- Pages are rendered by [cplib-web](https://github.com/wiwiho/cplib-web), which adds directives to Markdown; its README describes the syntax. `docs/DataStructure/SegmentTree.md` is the reference page, and `docs/DataStructure/Discretizer.md` a short one.
 - Contents, in English and in this order:
   1. One or two sentences on what the header provides.
-  2. The main signatures in a `cpp` block, followed by bullets for complexity, preconditions and pitfalls (e.g. which references must outlive the object, what happens on negative cycles).
-  3. `## Members`: a table of the members and what they do, for structs with more than a couple of members.
-  4. `## Examples` with `### Example: <situation>` sections for common use cases (e.g. 1-indexed input, path queries with a BIT, restoring the answer). Each example is a `cpp` block of statements that can be pasted into `main`, with no `#include` or `main` around it.
+  2. An API block for each public struct, class, function, concept or type, e.g. `::::struct{name="Dinic<Cap>"}` with a nested `:::function[$O(V^2 E)$]{name="max_flow"}` for each member function (or group of related ones, e.g. `name="get, set"`). The label holds the complexity. Each block has the signatures in a `cpp` block, a short description, and pitfalls (e.g. which references must outlive the object, what happens on negative cycles).
+  3. Members, template parameters and function parameters as a list of items that start with code, e.g. ``- `Comp comp`: the comparator.``, which is rendered as a table. Use `` `typename T` `` for a template parameter.
+  4. `> [!NOTE]`, `> [!TIP]` or `> [!WARNING]` callouts for things that must not be missed. Leave a blank line between a callout and a closing `:::`.
+  5. `## Examples` with `### Example: <situation>` sections for common use cases (e.g. 1-indexed input, path queries with a BIT, restoring the answer). Each example is a `cpp` block of statements that can be pasted into `main`, with no `#include` or `main` around it.
+- Each API block links to its definition, guessed from `name`. Build cplib-web against this repository (`CODEBOOK_DIR=... npm run build` there) and check the links; when one is wrong, fix it with `pattern="..."` or `line="..."`.
 - Every example must compile against the current headers; check them after changing an interface.
-- Never write `{` immediately followed by `{` or `%` in a page, including code, nor in this file (it is also published): Jekyll treats them as Liquid tags and the build fails. Put a space between them, e.g. `{ {0, 1}, {2, 3} }`.
-- In math, write `\lvert x \rvert` instead of `|x|` (e.g. `$O(\lvert s \rvert)$`): kramdown treats `|` as a table separator and breaks the line.
-- Link to another page by its generated name: `[ShortestPaths](ShortestPaths.hpp.html)` in the same directory, `[Dinic](../Flow/Dinic.hpp.html)` otherwise.
+- Link to another file by its header path: `[ShortestPaths](ShortestPaths.hpp)` relative to the current header, or `[Dinic](Flow/Dinic.hpp)` from the root.
 - Do not put benchmark numbers in pages.
 
 ## Git
