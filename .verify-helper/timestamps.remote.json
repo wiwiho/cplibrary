@@ -35,6 +35,7 @@
 "test/library_checker/data_structure/range_set_range_composite.test.cpp": "2026-11-29 21:16:28 +0800",
 "test/library_checker/data_structure/rectangle_sum.test.cpp": "2026-11-29 21:16:28 +0800",
 "test/library_checker/data_structure/set_xor_min.test.cpp": "2026-11-28 01:50:57 +0800",
+"test/library_checker/data_structure/static_range_frequency.test.cpp": "2026-12-01 00:31:28 +0800",
 "test/library_checker/data_structure/staticrmq.test.cpp": "2026-11-28 01:20:04 +0800",
 "test/library_checker/geo/sort_points_by_argument.test.cpp": "2026-11-25 22:29:35 +0800",
 "test/library_checker/geo/static_convex_hull.test.cpp": "2026-11-25 22:29:35 +0800",
