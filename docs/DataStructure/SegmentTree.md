@@ -1,6 +1,7 @@
 ---
 title: Segment Tree
 documentation_of: ../../DataStructure/SegmentTree.hpp
+status: stable
 ---
 
 A recursive segment tree. `SegTree` implements the basic framework of a segment tree.
