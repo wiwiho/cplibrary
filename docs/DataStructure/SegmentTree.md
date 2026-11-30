@@ -90,7 +90,7 @@ struct SegTree;
 Every operation has arguments in this order: the root node index, the queried or modified point or range, and then additional information such as the operation functions. The root node index is for implementations that may have many roots, like the persistent segment tree. The overloads without a root use `rt`, and the modifying ones assign the new root to `rt`, so in most cases there is no need to specify the root. To keep a version of a persistent tree, save `st.rt` after modifying it. The signatures of functions with specified roots are omitted if they have no special meaning.
 
 :::note
-The current implementation of the persistent segment tree has large constant factors in time and space. It has no optimized implementation yet.
+The dynamic and persistent storages have large constant factors in time and space, also because reads may create nodes (see [Storages](#storages)). They have no optimized implementation yet.
 :::
 
 :::function{name="SegTree"}
@@ -105,7 +105,7 @@ SegTree(persistent_storage, ...); // same arguments, persistent
 - `data`: the initial values of the leaves, each converted to `Node`. When the type is deduced, `Node` is `U`, or `LazyNode<U, T>` with `lazy_tag`.
 - `init`: either a `Node`, or `init(L, R) -> Node`, the initial value of the node covering $[L, R)$.
 
-* A constant `init` must satisfy `combine(init, init) == init`, because internal nodes are not built from it.
+* With the dynamic and persistent storages, a constant `init` must satisfy `combine(init, init) == init` (e.g. `0` for sum, not `1`), because a missing subtree of any size reads as `init`. Otherwise use `init(L, R)`, e.g. `R - L` for a sum where every position starts at `1`. `HeapStorage` builds every leaf from `init` and pulls, so it has no such requirement.
 * With the dynamic storage, a constant `init` stores nothing for untouched subtrees, while `init(L, R)` creates children the first time they are read.
   :::
 
@@ -119,7 +119,9 @@ int modify(int root, int ql, int qr, NodeModifier<Node> auto &&add_tag);  // ret
 Calls `add_tag(x)` on each node `x` covering $[ql, qr)$, then pulls the ancestors. `add_tag` must update both the value and the tag of the node. Without beats it calls `add_tag` on the same nodes as `visit`, but each node is passed as a mutable reference.
 
 - `add_tag`: returns `void`, or `bool` for segment tree beats: `true` means the node is done, and `false` means "push and call `add_tag` on the two children instead". `add_tag` must return `true` on leaves.
-  :::
+
+Whether it creates a new root, and what happens to `rt`, depend on the storage; see [Storages](#storages).
+:::
 
 :::function[$O(\log n)$]{name="apply"}
 
@@ -285,16 +287,21 @@ inline constexpr UseStorage<DynamicStorage> dynamic_storage{};
 inline constexpr UseStorage<PersistentStorage> persistent_storage{};
 ```
 
-Passed as the first argument of a constructor to choose the storage, e.g. `SegTree st(dynamic_storage, 0, 1000000000, 0LL, std::plus<>());`. Without one, the tree uses `HeapStorage`: children of node `id` are `2id` and `2id + 1`, and every node is built at construction.
+Passed as the first argument of a constructor to choose the storage, e.g. `SegTree st(dynamic_storage, 0, 1000000000, 0LL, std::plus<>());`.
 
-- `DynamicStorage`: index `0` is the null node. With a constant `init`, null reads as `init`, so missing subtrees cost no memory.
-- `PersistentStorage`: the same, but a modification copies every node it touches that was created before it.
-- With a persistent tree and a non-trivial `push`, queries also copy the $O(\log n)$ nodes they push into.
+The storage decides what `modify(root, ...)` returns, and so what happens to `rt` when the overload without a root assigns it. The same holds for `apply` and `set`.
+
+- `HeapStorage` (the default): children of node `id` are `2id` and `2id + 1`, and every node is built at construction. There is only one tree, with root `1`. `modify` changes it in place and returns `1`, so `rt` never changes.
+- `DynamicStorage`: index `0` is the null node, and nodes are created when they are first needed. With a constant `init`, null reads as `init`, so missing subtrees cost no memory. `modify(root, ...)` changes the tree in place and returns `root`, except when `root` is `0`: then it creates a new tree and returns its root. The constructor creates a real root, so `rt` never changes.
+- `PersistentStorage`: the same, but `modify(root, ...)` never changes the tree `root`. It copies every node it touches that was created before it, and returns the root of the new version. So the overload without a root always gives `rt` a new value; save the old `rt` to keep the old version.
+- Reads can also create nodes. With `init(L, R)` or a non-trivial `push`, a read creates the missing nodes it visits and their siblings, $O(\log n)$ of them, and keeps them for later reads. With a persistent tree and a non-trivial `push`, it also copies the $O(\log n)$ nodes it pushes into.
+
+`DynamicStorage` treats `0` this way so that `modify(0, ...)` opens a new tree; `0` is the empty tree. One `SegTree` can then hold many trees that share the storage, e.g. one tree per vertex for [segment tree merging](#example-segment-tree-merging). A tree is only its root index: keep the roots yourself, start each tree with `modify(0, ...)`, pass the roots to the overloads with a root, and save the roots they return. `rt` is just one more root, which the overloads without a root use.
 
 > [!WARNING]
 > `0` can only be passed to functions that modify: `modify`, `apply`, `set`, `merge`, and the `dst` of `copy_range`. Reading it with `query`, `get`, `visit`, `find_first`, `find_last`, `root_node`, or as the `src` of `copy_range` fails an `assert`: the null node has no value of its own with `init(L, R)`, and a read would give it children. To read an empty tree, create it first, e.g. with `modify(0, lo, lo + 1, [](auto &) {})`.
 
-  :::
+:::
 
 ## Examples
 
