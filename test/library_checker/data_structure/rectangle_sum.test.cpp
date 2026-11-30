@@ -3,6 +3,12 @@
 #include <cassert>
 #include <bits/stdc++.h>
 #include "DataStructure/SegmentTree.hpp"
+#include "DataStructure/Discretizer.hpp"
+
+struct item {
+    int x, y, w;
+    auto operator<=>(const item &other) const = default;
+};
 
 int main() {
     std::ios_base::sync_with_stdio(false);
@@ -10,33 +16,39 @@ int main() {
 
     int n, q;
     std::cin >> n >> q;
-    std::vector<std::array<int, 3>> p(n);
-    for (auto &[x, y, w] : p) std::cin >> x >> y >> w;
-    std::ranges::sort(p);
-    std::vector<int> ys;
-    for (auto &[x, y, w] : p) ys.push_back(y);
-    std::ranges::sort(ys);
-    ys.erase(std::unique(ys.begin(), ys.end()), ys.end());
-    auto id = [&](int y) { return int(std::ranges::lower_bound(ys, y) - ys.begin()); };
 
-    // version[i]: the first i points by x
-    SegTree st(persistent_storage, 0, std::max(int(ys.size()), 1), 0LL, std::plus<>());
-    std::vector<int> version{st.rt};
+    std::vector<item> p(n);
+    Discretizer<int> discr_x, discr_y;
     for (auto &[x, y, w] : p) {
-        st.modify(id(y), id(y) + 1, [&](long long &v) { v += w; });
-        version.push_back(st.rt);
+        std::cin >> x >> y >> w;
+        discr_x.add(x);
+        discr_y.add(y);
     }
-    auto prefix = [&](int x) {
-        return int(std::ranges::lower_bound(p, std::array{x, INT_MIN, INT_MIN}) - p.begin());
-    };
+    discr_x.build();
+    discr_y.build();
+
+    std::ranges::sort(p);
+
+    SegTree seg(persistent_storage, 0, discr_y.size(), 0LL, std::plus<>());
+    std::vector<int> rt(discr_x.size() + 1);
+    rt[0] = seg.rt;
+    for (auto &[x, y, w] : p) {
+        x = discr_x.id(x);
+        y = discr_y.id(y);
+        seg.modify(y, y + 1, [&](long long &v) { v += w; });
+        rt[x + 1] = seg.rt;
+    }
     while (q--) {
         int l, d, r, u;
         std::cin >> l >> d >> r >> u;
-        int dl = id(d), ur = id(u);
-        if (dl == ur) {
+        l = discr_x.lower(l);
+        r = discr_x.lower(r);
+        u = discr_y.lower(u);
+        d = discr_y.lower(d);
+        if (l == r || u == d) {
             std::cout << 0 << "\n";
             continue;
         }
-        std::cout << st.query(version[prefix(r)], dl, ur) - st.query(version[prefix(l)], dl, ur) << "\n";
+        std::cout << seg.query(rt[r], d, u) - seg.query(rt[l], d, u) << "\n";
     }
 }
