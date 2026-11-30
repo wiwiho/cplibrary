@@ -101,7 +101,7 @@ struct DynamicStorage {
         ch.push_back(c);
         return int(t.size()) - 1;
     }
-    int new_root(int L, int R) { return ranged ? new_node(make_init<Node>(init, L, R), {}) : 0; }
+    int new_root(int L, int R) { return new_node(make_init<Node>(init, L, R), {}); }
     int child(int id, int k, int L, int R) {
         if (ranged && !ch[id][k]) {
             int c = new_node(make_init<Node>(init, L, R), {});
@@ -289,11 +289,17 @@ private:
         return dst;
     }
     void check_range(int ql, int qr) const { assert(lo <= ql && ql <= qr && qr <= hi); }
+    // Reads must not start at the null node: with init(L, R) it has no value, and a push would give it children.
+    template<std::size_t K>
+    void check_roots(const std::array<int, K> &roots) const {
+        assert(!std::ranges::contains(roots, 0));
+    }
 
 public:
     template<std::size_t K, NodesInvocable<Node, K> F>
     void visit(const std::array<int, K> &roots, int ql, int qr, F &&f) {
         check_range(ql, qr);
+        check_roots(roots);
         if (ql < qr) visit(roots, lo, hi, ql, qr, f);
     }
     template<std::invocable<const Node &> F>
@@ -335,12 +341,16 @@ public:
     auto get(int x) { return get(rt, x); }
     int set(int root, int x, const Node &v) { return modify(root, x, x + 1, [&](Node &y) { y = v; }); }
     void set(int x, const Node &v) { rt = set(rt, x, v); }
-    Node root_node(int root) { return s[root]; }
+    Node root_node(int root) {
+        check_roots(std::array{root});
+        return s[root];
+    }
     Node root_node() { return s[rt]; }
 
     template<std::size_t K, NodesPredicate<Node, K> F>
     int find_first(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
         check_range(ql, qr);
+        check_roots(roots);
         return ql < qr ? find_first(roots, lo, hi, ql, qr, pred) : qr;
     }
     template<std::predicate<const Node &> F>
@@ -351,6 +361,7 @@ public:
     template<std::size_t K, NodesPredicate<Node, K> F>
     int find_last(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
         check_range(ql, qr);
+        check_roots(roots);
         return ql < qr ? find_last(roots, lo, hi, ql, qr, pred) : ql - 1;
     }
     template<std::predicate<const Node &> F>
@@ -365,6 +376,7 @@ public:
     }
     int copy_range(int dst, int src, int ql, int qr) requires (Storage::persistent) {
         check_range(ql, qr);
+        check_roots(std::array{src});
         s.new_version();
         return ql < qr ? copy_range(dst, src, lo, hi, ql, qr) : dst;
     }

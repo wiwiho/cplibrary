@@ -290,6 +290,10 @@ Passed as the first argument of a constructor to choose the storage, e.g. `SegTr
 - `DynamicStorage`: index `0` is the null node. With a constant `init`, null reads as `init`, so missing subtrees cost no memory.
 - `PersistentStorage`: the same, but a modification copies every node it touches that was created before it.
 - With a persistent tree and a non-trivial `push`, queries also copy the $O(\log n)$ nodes they push into.
+
+> [!WARNING]
+> `0` can only be passed to functions that modify: `modify`, `apply`, `set`, `merge`, and the `dst` of `copy_range`. Reading it with `query`, `get`, `visit`, `find_first`, `find_last`, `root_node`, or as the `src` of `copy_range` fails an `assert`: the null node has no value of its own with `init(L, R)`, and a read would give it children. To read an empty tree, create it first, e.g. with `modify(0, lo, lo + 1, [](auto &) {})`.
+
   :::
 
 ## Examples
