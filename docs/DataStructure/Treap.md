@@ -96,8 +96,8 @@ The concatenation of the trees, from left to right. `a` and `b` must not be used
 :::function[$O(\log n)$]{name="split, split3"}
 
 ```cpp
-std::pair<int, int> split(int x, int k);              // [0, k), [k, n)
-std::array<int, 3> split3(int x, int l, int r);       // [0, l), [l, r), [r, n)
+std::pair<int, int> split(int rt, int k);              // [0, k), [k, n)
+std::array<int, 3> split3(int rt, int l, int r);       // [0, l), [l, r), [r, n)
 ```
 
 Splits by position, 0-indexed. Requires $0 \le k \le n$ and $0 \le l \le r \le n$. Parts may be `0`.
@@ -106,7 +106,7 @@ Splits by position, 0-indexed. Requires $0 \le k \le n$ and $0 \le l \le r \le n
 :::function[$O(\log n)$]{name="split_by"}
 
 ```cpp
-std::pair<int, int> split_by(int x, std::predicate<const V &> auto &&pred);
+std::pair<int, int> split_by(int rt, std::predicate<const V &> auto &&pred);
 ```
 
 Splits off the longest prefix whose elements all satisfy `pred`. `pred` must be monotone: true on a prefix and false after it, e.g. `y < key` in a sorted tree.
@@ -115,7 +115,7 @@ Splits off the longest prefix whose elements all satisfy `pred`. `pred` must be 
 :::function[$O(\log n)$]{name="count"}
 
 ```cpp
-int count(int x, std::predicate<const V &> auto &&pred);
+int count(int rt, std::predicate<const V &> auto &&pred);
 ```
 
 The length of the prefix that `split_by` would split off, without splitting. With `y < key` in a sorted tree this is the number of elements less than `key`.
@@ -124,16 +124,16 @@ The length of the prefix that `split_by` would split off, without splitting. Wit
 :::function[$O(\log n)$]{name="kth"}
 
 ```cpp
-int kth(int x, int k);
+int kth(int rt, int k);
 ```
 
-The node of the $k$-th element, 0-indexed. Pushes down along the path, so `t[kth(x, k)].val` is up to date.
+The node of the $k$-th element, 0-indexed. Pushes down along the path, so `t[kth(rt, k)].val` is up to date.
 :::
 
 :::function[$O(\log n)$]{name="modify"}
 
 ```cpp
-void modify(int x, int k, std::invocable<V &> auto &&f);
+void modify(int rt, int k, std::invocable<V &> auto &&f);
 ```
 
 Calls `f(v)` on the $k$-th element `v`, 0-indexed, and updates the aggregates. The root stays the same.
@@ -142,7 +142,7 @@ Calls `f(v)` on the $k$-th element `v`, 0-indexed, and updates the aggregates. T
 :::function[$O(\log n)$]{name="binary_search_from_left"}
 
 ```cpp
-int binary_search_from_left(int x, std::predicate<const Value &> auto &&pred);
+int binary_search_from_left(int rt, std::predicate<const Value &> auto &&pred);
 ```
 
 The same as [`SegTree::binary_search_from_left`](SegmentTree.hpp) on the whole tree: returns the largest $k \in [0, n]$ such that `check(a[0] + ... + a[k - 1])` holds, with `pred(x)` returning `check(acc + x)` and setting `acc = acc + x` when it returns `true`. `pred` is called on the aggregates of disjoint parts from left to right, and on single elements, converted by `S(v)` so that `pred` sees only one type. To search from a position other than `0`, `split` first.
@@ -151,7 +151,7 @@ The same as [`SegTree::binary_search_from_left`](SegmentTree.hpp) on the whole t
 :::function[$O(\log n)$]{name="binary_search_from_right"}
 
 ```cpp
-int binary_search_from_right(int x, std::predicate<const Value &> auto &&pred);
+int binary_search_from_right(int rt, std::predicate<const Value &> auto &&pred);
 ```
 
 > [!WARNING]
@@ -163,8 +163,8 @@ The mirror image of `binary_search_from_left`: returns the smallest $k \in [-1, 
 :::function[$O(1)$]{name="size, query"}
 
 ```cpp
-int size(int x) const;
-Value query(int x) const;
+int size(int rt) const;
+Value query(int rt) const;
 ```
 
 The number of elements, and `combine` over all elements. `query` requires a nonempty tree.
@@ -173,19 +173,19 @@ The number of elements, and `combine` over all elements. `query` requires a none
 :::function[$O(1)$]{name="reverse"}
 
 ```cpp
-void reverse(int x);
+void reverse(int rt);
 ```
 
-Reverses the whole tree `x`, lazily. To reverse a range, `split3` it out first.
+Reverses the whole tree `rt`, lazily. To reverse a range, `split3` it out first.
 :::
 
 :::function[$O(1)$]{name="apply"}
 
 ```cpp
-void apply(int x, const T &tag);
+void apply(int rt, const T &tag);
 ```
 
-With [`lazy_tag`](NodeOperation.hpp): applies `tag` to every element of the tree `x`, lazily. To apply to a range, `split3` it out first.
+With [`lazy_tag`](NodeOperation.hpp): applies `tag` to every element of the tree `rt`, lazily. To apply to a range, `split3` it out first.
 :::
 
 ::::
@@ -194,7 +194,7 @@ With [`lazy_tag`](NodeOperation.hpp): applies `tag` to every element of the tree
 
 With `lazy_tag<T>(apply, compose)` everything works as in `SegTree`, and the functions can be shared: a tag goes to `sub` by `give_tag` and to `val` by `apply`. As in `SegTree`, `apply` does not get the length of a subtree, so store it in `V` if needed.
 
-For anything else, keep the pending tag in `S`, and write a custom push. It is called as `push(p, l, r)` on whole `Node`s, so it can change `val` and `sub` and read `sz`. It must move the pending tag of `p.sub` to `l` and `r`, then clear it. To tag a whole tree `x`, change `tr.t[x]` in the same way. A function that tags one node, used by both, avoids writing it twice:
+For anything else, keep the pending tag in `S`, and write a custom push. It is called as `push(p, l, r)` on whole `Node`s, so it can change `val` and `sub` and read `sz`. It must move the pending tag of `p.sub` to `l` and `r`, then clear it. To tag a whole tree `rt`, change `tr.t[rt]` in the same way. A function that tags one node, used by both, avoids writing it twice:
 
 ```cpp
 auto give_tag = [](auto &c, long long t) {  // range add over range sum

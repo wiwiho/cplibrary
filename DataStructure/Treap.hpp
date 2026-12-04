@@ -83,21 +83,21 @@ public:
         int n = int(std::ranges::size(data));
         return n ? rec(0, n) : 0;
     }
-    int size(int x) const { return t[x].sz; }
-    Value query(int x) const {
-        assert(x);
-        return t[x].sub;
+    int size(int rt) const { return t[rt].sz; }
+    Value query(int rt) const {
+        assert(rt);
+        return t[rt].sub;
     }
 
-    void reverse(int x) {
-        Node &n = t[x];
+    void reverse(int rt) {
+        Node &n = t[rt];
         std::swap(n.ch[0], n.ch[1]);
         n.rev = !n.rev;
         rev_fn(value(n.sub));
     }
     template<typename P = Push> requires requires { typename P::tag_type; }
-    void apply(int x, const typename P::tag_type &tag) {
-        Node &n = t[x];
+    void apply(int rt, const typename P::tag_type &tag) {
+        Node &n = t[rt];
         push.give_tag(n.sub, tag);
         n.val = push.apply(std::as_const(n.val), tag);
     }
@@ -118,45 +118,45 @@ public:
     }
 
     // The first k elements, and the rest.
-    std::pair<int, int> split(int x, int k) {
-        if (!x) return {0, 0};
-        down(x);
-        auto &[l, r] = t[x].ch;
+    std::pair<int, int> split(int rt, int k) {
+        if (!rt) return {0, 0};
+        down(rt);
+        auto &[l, r] = t[rt].ch;
         if (k <= t[l].sz) {
             auto [a, b] = split(l, k);
             l = b;
-            return pull(x), std::pair{a, x};
+            return pull(rt), std::pair{a, rt};
         }
         auto [a, b] = split(r, k - t[l].sz - 1);
         r = a;
-        return pull(x), std::pair{x, b};
+        return pull(rt), std::pair{rt, b};
     }
     // [0, l), [l, r) and [r, n).
-    std::array<int, 3> split3(int x, int l, int r) {
+    std::array<int, 3> split3(int rt, int l, int r) {
         assert(l <= r);
-        auto [a, bc] = split(x, l);
+        auto [a, bc] = split(rt, l);
         auto [b, c] = split(bc, r - l);
         return {a, b, c};
     }
     // The longest prefix whose elements all satisfy pred, and the rest.
-    std::pair<int, int> split_by(int x, std::predicate<const V &> auto &&pred) {
-        if (!x) return {0, 0};
-        down(x);
-        auto &[l, r] = t[x].ch;
-        if (pred(std::as_const(t[x].val))) {
+    std::pair<int, int> split_by(int rt, std::predicate<const V &> auto &&pred) {
+        if (!rt) return {0, 0};
+        down(rt);
+        auto &[l, r] = t[rt].ch;
+        if (pred(std::as_const(t[rt].val))) {
             auto [a, b] = split_by(r, pred);
             r = a;
-            return pull(x), std::pair{x, b};
+            return pull(rt), std::pair{rt, b};
         }
         auto [a, b] = split_by(l, pred);
         l = b;
-        return pull(x), std::pair{a, x};
+        return pull(rt), std::pair{a, rt};
     }
 
     // The length of the longest prefix whose elements all satisfy pred.
-    int count(int x, std::predicate<const V &> auto &&pred) {
+    int count(int rt, std::predicate<const V &> auto &&pred) {
         int res = 0;
-        while (x) {
+        for (int x = rt; x;) {
             down(x);
             auto [l, r] = t[x].ch;
             if (pred(std::as_const(t[x].val))) res += t[l].sz + 1, x = r;
@@ -165,9 +165,9 @@ public:
         return res;
     }
     // The node of the k-th element (0-indexed). Its val is up to date.
-    int kth(int x, int k) {
-        assert(0 <= k && k < t[x].sz);
-        while (true) {
+    int kth(int rt, int k) {
+        assert(0 <= k && k < t[rt].sz);
+        for (int x = rt;;) {
             down(x);
             auto [l, r] = t[x].ch;
             if (k == t[l].sz) return x;
@@ -175,19 +175,19 @@ public:
             else k -= t[l].sz + 1, x = r;
         }
     }
-    void modify(int x, int k, std::invocable<V &> auto &&f) {
-        assert(0 <= k && k < t[x].sz);
-        down(x);
-        auto [l, r] = t[x].ch;
+    void modify(int rt, int k, std::invocable<V &> auto &&f) {
+        assert(0 <= k && k < t[rt].sz);
+        down(rt);
+        auto [l, r] = t[rt].ch;
         if (k < t[l].sz) modify(l, k, f);
         else if (k > t[l].sz) modify(r, k - t[l].sz - 1, f);
-        else f(t[x].val);
-        pull(x);
+        else f(t[rt].val);
+        pull(rt);
     }
     // The largest k such that pred holds on the first k elements.
-    int binary_search_from_left(int x, std::predicate<const Value &> auto &&pred) {
+    int binary_search_from_left(int rt, std::predicate<const Value &> auto &&pred) {
         int res = 0;
-        while (x) {
+        for (int x = rt; x;) {
             down(x);
             auto [l, r] = t[x].ch;
             if (l && !pred(std::as_const(value(t[l].sub)))) {
@@ -201,9 +201,9 @@ public:
         return res;
     }
     // The smallest k such that pred holds on the elements after k, i.e. on (k, n - 1].
-    int binary_search_from_right(int x, std::predicate<const Value &> auto &&pred) {
-        int res = t[x].sz - 1;
-        while (x) {
+    int binary_search_from_right(int rt, std::predicate<const Value &> auto &&pred) {
+        int res = t[rt].sz - 1;
+        for (int x = rt; x;) {
             down(x);
             auto [l, r] = t[x].ch;
             if (r && !pred(std::as_const(value(t[r].sub)))) {
