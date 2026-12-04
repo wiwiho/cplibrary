@@ -197,7 +197,7 @@ auto give_tag = [](auto &c, long long t) {  // range add over range sum
 
 * A missing child is passed as the dummy `t[0]`. Writing to it is harmless, but do not read it.
 * `push` is called on every node that is passed through, so return early when there is no tag.
-* `S(v)` and `combine` must give an empty tag, e.g. by a default member initializer in `S`.
+* `S(v)` and `combine` must give an empty tag, e.g. by a default member initializer in `S`. A `combine` that returns a child as it is, e.g. `return x.mn < y.mn ? x : y;`, copies its pending tag into the parent; see [NodeMerger](NodeOperation.hpp). With `lazy_tag` this is handled, so `std::ranges::min` is fine.
 * `SegTree`'s `LazyPush` does not work here, because it cannot reach `val`.
 
 ## Examples

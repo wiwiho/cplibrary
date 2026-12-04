@@ -38,6 +38,19 @@ LazyTag<T, Apply, Compose> lazy_tag(Apply apply, Compose compose) { return {appl
 template<typename T, typename Apply>
 LazyTag<T, Apply, Apply> lazy_tag(Apply apply) { return {apply, apply}; }
 
+template<typename Node>
+inline constexpr bool is_lazy_node = false;
+template<typename V, typename T>
+inline constexpr bool is_lazy_node<LazyNode<V, T>> = true;
+
+// Converts the result of combine to Node. A LazyNode keeps only its value, so that a combine
+// returning a child as it is (e.g. std::ranges::min) does not copy the child's pending tag.
+template<typename Node>
+Node to_node(const auto &x) {
+    if constexpr (is_lazy_node<Node>) return static_cast<const decltype(Node::val) &>(x);
+    else return x;
+}
+
 template<typename V, typename Push>
 struct NodeOfT { using type = V; };
 template<typename V, typename Push> requires requires { typename Push::template node_type<V>; }

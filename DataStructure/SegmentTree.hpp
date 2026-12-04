@@ -133,7 +133,7 @@ private:
     static int mid(int L, int R) { return L + (R - L) / 2; }
     void pull(int id, int L, int R) {
         int M = mid(L, R), a = s.child(id, 0, L, M), b = s.child(id, 1, M, R);
-        s[id] = combine(s[a], s[b]);
+        s[id] = to_node<Node>(combine(s[a], s[b]));
     }
     std::array<int, 2> down(int id, int L, int R) {
         int M = mid(L, R), a = s.child(id, 0, L, M), b = s.child(id, 1, M, R);
@@ -222,7 +222,7 @@ private:
     int merge(int a, int b, int L, int R, auto &f) {
         if (!a || !b) return a ? a : b;
         a = s.touch(a, L, R);
-        if (R - L == 1) return s[a] = f(std::as_const(s[a]), std::as_const(s[b])), a;
+        if (R - L == 1) return s[a] = to_node<Node>(f(std::as_const(s[a]), std::as_const(s[b]))), a;
         auto [a0, a1] = down(a, L, R);
         auto [b0, b1] = down(b, L, R);
         int M = mid(L, R);

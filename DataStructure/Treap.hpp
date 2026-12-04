@@ -48,8 +48,8 @@ private:
         auto [l, r] = n.ch;
         n.sz = t[l].sz + 1 + t[r].sz;
         n.sub = S(n.val);
-        if (l) n.sub = S(combine(t[l].sub, n.sub));
-        if (r) n.sub = S(combine(n.sub, t[r].sub));
+        if (l) n.sub = to_node<S>(combine(t[l].sub, n.sub));
+        if (r) n.sub = to_node<S>(combine(n.sub, t[r].sub));
     }
     void down(int x) {
         Node &n = t[x];

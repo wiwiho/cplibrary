@@ -32,7 +32,7 @@ The type of the callback of `modify`. Returning `bool` lets it decide, node by n
 :::
 
 :::concept{name="NodeFolder"}
-The type of `fold` in `query(ql, qr, fold)`. It may return a type `R` other than `Node`, so that a query does not need to build whole nodes; `combine` itself is a `NodeFolder`, and with `lazy_tag` it returns `V`.
+The type of `fold` in `query(ql, qr, fold)`. It may return a type `R` other than `Node`, so that a query does not need to build whole nodes; `combine` itself is a `NodeFolder`, and with `lazy_tag` and a `combine` written on `V` it returns `V`.
 
 ::source
 
@@ -134,7 +134,7 @@ auto query(int ql, int qr);                                 // combine over [ql,
 auto query(int ql, int qr, NodeFolder<Node> auto &&fold);   // fold over [ql, qr)
 ```
 
-Folds the nodes covering $[ql, qr)$ from left to right. The result type is the result type of `combine` (or `fold`) on two nodes, and the first node is converted to it; with `lazy_tag` this is `V`.
+Folds the nodes covering $[ql, qr)$ from left to right. The result type is the result type of `combine` (or `fold`) on two nodes, and the first node is converted to it; with `lazy_tag` and a `combine` written on `V` this is `V`, and it is a `LazyNode` if `combine` returns one, e.g. `std::ranges::min`.
 
 Equivalent to `visit` on $[ql, qr)$ with a callback that keeps a running result: the first node becomes the result, and each later node `x` replaces it by `fold(result, x)`.
 
@@ -231,7 +231,11 @@ Returns a tree that equals `src` on $[ql, qr)$ and `dst` elsewhere, in $O(\log n
 
 ## Lazy propagation
 
-`combine` must return a node with an empty tag. The tree always pushes a node before pulling it, so the tag of the parent is already cleared.
+`combine` must return a node with an empty tag. The tree always pushes a node before pulling it, so the tag of the parent is already cleared, and the result of `combine` replaces the whole parent.
+
+> [!WARNING]
+> With a custom node that holds a tag, a `combine` that returns a child as it is, e.g. `return l.mn < r.mn ? l : r;`, copies the pending tag of that child into the parent, and the tag is applied twice. Build a new node instead, as in the examples below. With `lazy_tag` the tree keeps only the value, so `std::ranges::min` is fine; see [NodeMerger](NodeOperation.hpp).
+
 
 [`lazy_tag<T>(apply, compose)`](NodeOperation.hpp) builds the push for the common case of one value of type `V` and one tag of type `T`, and the tree then stores `LazyNode<V, T>` instead of `V`. `combine`, `query`, `get`, `set` and the callbacks of `find_first` and `find_last` are written on `V`, since `LazyNode<V, T>` converts from and to `V`. `modify` still works on `LazyNode` directly.
 
