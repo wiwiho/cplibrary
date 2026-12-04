@@ -32,4 +32,5 @@ struct ModInt {
         return i;
     }
     friend bool operator==(const ModInt &lhs, const ModInt &rhs) { return lhs.val == rhs.val; }
+    friend auto operator<=>(const ModInt &lhs, const ModInt &rhs) { return lhs.val <=> rhs.val; }
 };
