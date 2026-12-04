@@ -31,11 +31,11 @@ int main() {
         int l, r, k;
         std::cin >> l >> r >> k; // (k+1)-th smallest
         int total = 0;
-        // first pos with [0, p] sum > k
-        int p = seg.find_first(std::array{rt[l], rt[r]}, 0, std::size(discr), [&](int cl, int cr) {
-            if (total + (cr - cl) > k) return true;
+        // the largest p with sum of [0, p) <= k
+        int p = seg.binary_search_from_left(std::array{rt[l], rt[r]}, 0, std::size(discr), [&](int cl, int cr) {
+            if (total + (cr - cl) > k) return false;
             total += cr - cl;
-            return false;
+            return true;
         });
         std::cout << discr[p]  << "\n";
     }

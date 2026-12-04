@@ -139,13 +139,25 @@ void modify(int x, int k, std::invocable<V &> auto &&f);
 Calls `f(v)` on the $k$-th element `v`, 0-indexed, and updates the aggregates. The root stays the same.
 :::
 
-:::function[$O(\log n)$]{name="find_first"}
+:::function[$O(\log n)$]{name="binary_search_from_left"}
 
 ```cpp
-int find_first(int x, std::predicate<const Value &> auto &&pred);
+int binary_search_from_left(int x, std::predicate<const Value &> auto &&pred);
 ```
 
-The same protocol as [`SegTree::find_first`](SegmentTree.hpp): `pred` is called on the aggregates of disjoint parts from left to right, and on single elements, converted by `S(v)` so that `pred` sees only one type. `false` skips the part, and `true` on a single element returns its position. Returns the size of the tree if every part is skipped. With `pred(s) = check(acc + s)` that sets `acc = acc + s` when it returns `false`, the result is the smallest $p$ with `check(a[0] + ... + a[p])`.
+The same as [`SegTree::binary_search_from_left`](SegmentTree.hpp) on the whole tree: returns the largest $k \in [0, n]$ such that `check(a[0] + ... + a[k - 1])` holds, with `pred(x)` returning `check(acc + x)` and setting `acc = acc + x` when it returns `true`. `pred` is called on the aggregates of disjoint parts from left to right, and on single elements, converted by `S(v)` so that `pred` sees only one type. To search from a position other than `0`, `split` first.
+:::
+
+:::function[$O(\log n)$]{name="binary_search_from_right"}
+
+```cpp
+int binary_search_from_right(int x, std::predicate<const Value &> auto &&pred);
+```
+
+> [!WARNING]
+> As in [`SegTree::binary_search_from_right`](SegmentTree.hpp), the range is open on the left: the whole tree is $(-1, n - 1]$, and the result is in $[-1, n - 1]$.
+
+The mirror image of `binary_search_from_left`: returns the smallest $k \in [-1, n - 1]$ such that `check(a[k + 1] + ... + a[n - 1])` holds, i.e. `a[k]` is the last element that makes it false. It is `-1` if every suffix is true, and `n - 1` if `a[n - 1]` alone is false. `pred` is called from right to left, so it returns `check(x + acc)` and sets `acc = x + acc` when it returns `true`.
 :::
 
 :::function[$O(1)$]{name="size, query"}
@@ -313,15 +325,21 @@ rt = tr.merge(a, b, c);
 std::string s = tr.query(rt).fwd;       // "adcbe"
 ```
 
-### Example: first position where the prefix sum reaches a value
+### Example: longest prefix and suffix with a sum below a value
 
 ```cpp
 auto tr = make_treap<long long>(std::plus<>());
 int rt = tr.build(std::vector<long long>{3, 1, 4, 1, 5});
 long long acc = 0;
-int p = tr.find_first(rt, [&](long long s) {
-    if (acc + s >= 8) return true;
+int p = tr.binary_search_from_left(rt, [&](long long s) {
+    if (acc + s >= 8) return false;
     acc += s;
-    return false;
-});                                     // 2: 3 + 1 + 4 >= 8
+    return true;
+});                                     // 2: 3 + 1 = 4, and a[2] = 4 makes it 8
+acc = 0;
+int q = tr.binary_search_from_right(rt, [&](long long s) {
+    if (s + acc >= 8) return false;
+    acc = s + acc;
+    return true;
+});                                     // 2: 1 + 5 = 6, and a[2] = 4 makes it 10
 ```

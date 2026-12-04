@@ -191,33 +191,35 @@ private:
         pull(id, L, R);
         return id;
     }
+    // The first leaf in [ql, qr) on which pred fails, or qr.
     template<std::size_t K>
-    int find_first(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &pred) {
+    int search_from_left(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &pred) {
         if (ql <= L && R <= qr) {
-            if (!call(pred, ids)) return qr;
+            if (call(pred, ids)) return qr;
             if (R - L == 1) return L;
         }
         auto [a, b] = down(ids, L, R);
         int M = mid(L, R);
         if (ql < M) {
-            int p = find_first(a, L, M, ql, qr, pred);
+            int p = search_from_left(a, L, M, ql, qr, pred);
             if (p != qr) return p;
         }
-        return M < qr ? find_first(b, M, R, ql, qr, pred) : qr;
+        return M < qr ? search_from_left(b, M, R, ql, qr, pred) : qr;
     }
+    // The last leaf in [ql, qr) on which pred fails, or ql - 1.
     template<std::size_t K>
-    int find_last(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &pred) {
+    int search_from_right(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &pred) {
         if (ql <= L && R <= qr) {
-            if (!call(pred, ids)) return ql - 1;
+            if (call(pred, ids)) return ql - 1;
             if (R - L == 1) return L;
         }
         auto [a, b] = down(ids, L, R);
         int M = mid(L, R);
         if (M < qr) {
-            int p = find_last(b, M, R, ql, qr, pred);
+            int p = search_from_right(b, M, R, ql, qr, pred);
             if (p != ql - 1) return p;
         }
-        return ql < M ? find_last(a, L, M, ql, qr, pred) : ql - 1;
+        return ql < M ? search_from_right(a, L, M, ql, qr, pred) : ql - 1;
     }
     int merge(int a, int b, int L, int R, auto &f) {
         if (!a || !b) return a ? a : b;
@@ -301,27 +303,33 @@ public:
     }
     Node root_node() { return s[rt]; }
 
+    // The largest k in [ql, qr] such that pred holds on a[ql, k).
     template<std::size_t K, NodesPredicate<Node, K> F>
-    int find_first(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
+    int binary_search_from_left(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
         check_range(ql, qr);
         check_roots(roots);
-        return ql < qr ? find_first(roots, lo, hi, ql, qr, pred) : qr;
+        return ql < qr ? search_from_left(roots, lo, hi, ql, qr, pred) : qr;
     }
     template<std::predicate<const Node &> F>
-    int find_first(int root, int ql, int qr, F &&pred) { return find_first(std::array{root}, ql, qr, pred); }
+    int binary_search_from_left(int root, int ql, int qr, F &&pred) {
+        return binary_search_from_left(std::array{root}, ql, qr, pred);
+    }
     template<std::predicate<const Node &> F>
-    int find_first(int ql, int qr, F &&pred) { return find_first(rt, ql, qr, pred); }
+    int binary_search_from_left(int ql, int qr, F &&pred) { return binary_search_from_left(rt, ql, qr, pred); }
 
+    // The smallest k in [ql, qr] such that pred holds on a(k, qr]. Note the range is (ql, qr].
     template<std::size_t K, NodesPredicate<Node, K> F>
-    int find_last(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
-        check_range(ql, qr);
+    int binary_search_from_right(const std::array<int, K> &roots, int ql, int qr, F &&pred) {
+        check_range(ql + 1, qr + 1);
         check_roots(roots);
-        return ql < qr ? find_last(roots, lo, hi, ql, qr, pred) : ql - 1;
+        return ql < qr ? search_from_right(roots, lo, hi, ql + 1, qr + 1, pred) : qr;
     }
     template<std::predicate<const Node &> F>
-    int find_last(int root, int ql, int qr, F &&pred) { return find_last(std::array{root}, ql, qr, pred); }
+    int binary_search_from_right(int root, int ql, int qr, F &&pred) {
+        return binary_search_from_right(std::array{root}, ql, qr, pred);
+    }
     template<std::predicate<const Node &> F>
-    int find_last(int ql, int qr, F &&pred) { return find_last(rt, ql, qr, pred); }
+    int binary_search_from_right(int ql, int qr, F &&pred) { return binary_search_from_right(rt, ql, qr, pred); }
 
     template<NodeMerger<Node> F> requires (Storage::has_null)
     int merge(int a, int b, F &&f) {

@@ -184,18 +184,35 @@ public:
         else f(t[x].val);
         pull(x);
     }
-    int find_first(int x, std::predicate<const Value &> auto &&pred) {
+    // The largest k such that pred holds on the first k elements.
+    int binary_search_from_left(int x, std::predicate<const Value &> auto &&pred) {
         int res = 0;
         while (x) {
             down(x);
             auto [l, r] = t[x].ch;
-            if (l && pred(std::as_const(value(t[l].sub)))) {
+            if (l && !pred(std::as_const(value(t[l].sub)))) {
                 x = l;
                 continue;
             }
             res += t[l].sz;
-            if (pred(lift(t[x].val))) return res;
+            if (!pred(lift(t[x].val))) return res;
             res++, x = r;
+        }
+        return res;
+    }
+    // The smallest k such that pred holds on the elements after k, i.e. on (k, n - 1].
+    int binary_search_from_right(int x, std::predicate<const Value &> auto &&pred) {
+        int res = t[x].sz - 1;
+        while (x) {
+            down(x);
+            auto [l, r] = t[x].ch;
+            if (r && !pred(std::as_const(value(t[r].sub)))) {
+                x = r;
+                continue;
+            }
+            res -= t[r].sz;
+            if (!pred(lift(t[x].val))) return res;
+            res--, x = l;
         }
         return res;
     }

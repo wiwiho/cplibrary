@@ -16,7 +16,7 @@ A recursive segment tree. `SegTree` implements the basic framework of a segment 
 | `push(p, l, r)` | constructor | Moves the pending tag of `p` to its children `l` and `r`. `NoPush` if there are no tags, or see [Lazy propagation](#lazy-propagation). |
 | `add_tag(x)` | `modify` | Changes a node that covers the range: both its value and its tag. |
 | `fold(a, b)` | `query` | Combines the covering nodes into the answer; `combine` by default. |
-| `pred(x)` | `find_first`, `find_last` | Tells whether the answer is inside the node `x`. |
+| `pred(x)` | `binary_search_from_left`, `binary_search_from_right` | Tells whether the node `x` can be taken, i.e. the condition still holds with it. |
 | `f(x)` | `visit` | Reads each covering node. |
 
 The concepts below describe these functions. A callback that takes nodes can also take a type that `Node` converts to, e.g. `V` for `LazyNode<V, T>`.
@@ -52,7 +52,7 @@ The type of the callback of `visit` when walking $K$ trees at once. With one tre
 :::
 
 :::concept{name="NodesPredicate"}
-The type of the callback of `find_first` and `find_last` when walking $K$ trees at once, e.g. two versions of a persistent tree. With one tree it is `std::predicate<F, const Node &>`.
+The type of the callback of `binary_search_from_left` and `binary_search_from_right` when walking $K$ trees at once, e.g. two versions of a persistent tree. With one tree it is `std::predicate<F, const Node &>`.
 
 ::source
 
@@ -173,33 +173,41 @@ Node root_node();
 The node of the whole range. It is the only node that `visit(lo, hi, f)` passes to `f`, but it is returned as a `Node`, also with `lazy_tag`.
 :::
 
-:::function[$O(\log n)$]{name="find_first"}
+:::function[$O(\log n)$]{name="binary_search_from_left"}
 
 ```cpp
-int find_first(int ql, int qr, std::predicate<const Node &> auto &&pred);
-template<std::size_t K> int find_first(const std::array<int, K> &roots, int ql, int qr, auto &&pred);
+int binary_search_from_left(int ql, int qr, std::predicate<const Node &> auto &&pred);
+template<std::size_t K> int binary_search_from_left(const std::array<int, K> &roots, int ql, int qr, auto &&pred);
 ```
 
-Visits the nodes covering $[ql, qr)$ from left to right. When `pred(x)` is called on a node `x`:
+Returns the largest $k \in [ql, qr]$ such that `check(a[ql] + ... + a[k - 1])` holds. `check` must be monotone: with $ql$ fixed, it is true, ..., true, false, ..., false as the right end moves right, and the empty prefix ($k = ql$) counts as true. So `a[k]` is the first element that makes it false; the result is `qr` if every prefix is true, and `ql` if `a[ql]` alone is false.
 
-- `false`: `x` is skipped;
-- `true` on a leaf: returns the position of this leaf;
-- `true` otherwise: visits the two children of `x`, left first.
+`pred` is called on the nodes covering $[ql, qr)$ from left to right, and the nodes it returns `true` on are disjoint and in order, so `pred` keeps the sum of them itself: `pred(x)` returns `check(acc + x)`, and sets `acc = acc + x` when it returns `true`. The search goes as follows:
 
-It returns `qr` if every node is skipped. So with a `pred` that always returns `false`, it calls `pred` on exactly the nodes that `visit` passes to `f`, in the same order. `pred` may keep state, because the nodes it skips are disjoint and in order. For example, with `pred(x) = check(acc + x)` that sets `acc = acc + x` when it returns `false`, the result is the smallest $p \in [ql, qr)$ with `check(a[ql] + ... + a[p])`.
+- `true`: `x` is taken, and the search goes on to the right of it;
+- `false` on a leaf: returns the position of this leaf;
+- `false` otherwise: visits the two children of `x`, left first.
+
+A `pred` that depends only on `x`, such as `x >= v` with `combine = min`, needs no `acc`: the result is the first position in $[ql, qr)$ with a value less than `v`, or `qr`.
 
 - `roots`: with $K$ roots, `pred(x_1, ..., x_K)` receives the nodes at the same position in each tree, e.g. two versions of a persistent tree for range $k$-th smallest.
 
 :::
 
-:::function[$O(\log n)$]{name="find_last"}
+:::function[$O(\log n)$]{name="binary_search_from_right"}
 
 ```cpp
-int find_last(int ql, int qr, std::predicate<const Node &> auto &&pred);
-template<std::size_t K> int find_last(const std::array<int, K> &roots, int ql, int qr, auto &&pred);
+int binary_search_from_right(int ql, int qr, std::predicate<const Node &> auto &&pred);
+template<std::size_t K> int binary_search_from_right(const std::array<int, K> &roots, int ql, int qr, auto &&pred);
 ```
 
-The mirror image of `find_first`. It visits the nodes from right to left, and visits the right child of an accepted node first. It returns the position of the leaf found, or `ql - 1` if every node is skipped. With `pred(x) = check(x + acc)` that sets `acc = x + acc` when it returns `false`, the result is the largest $p \in [ql, qr)$ with `check(a[p] + ... + a[qr - 1])`.
+> [!WARNING]
+> The range is $(ql, qr]$, open on the left and closed on the right, unlike every other function. It requires $lo - 1 \le ql \le qr \le hi - 1$; the whole tree is $(lo - 1, hi - 1]$.
+
+The mirror image of `binary_search_from_left`. Returns the smallest $k \in [ql, qr]$ such that `check(a[k + 1] + ... + a[qr])` holds. `check` must be monotone: with $qr$ fixed, it is false, ..., false, true, ..., true as the left end moves right, and the empty suffix ($k = qr$) counts as true. So `a[k]` is the last element that makes it false; the result is `ql` if every suffix is true, and `qr` if `a[qr]` alone is false.
+
+`pred` is called on the nodes covering $(ql, qr]$ from right to left, and visits the right child first. The parts already taken are on the right of `x`, so `pred(x)` returns `check(x + acc)` and sets `acc = x + acc` when it returns `true`; the order matters if `combine` is not commutative.
+
 :::
 
 :::function{name="merge"}
@@ -237,7 +245,7 @@ Returns a tree that equals `src` on $[ql, qr)$ and `dst` elsewhere, in $O(\log n
 > With a custom node that holds a tag, a `combine` that returns a child as it is, e.g. `return l.mn < r.mn ? l : r;`, copies the pending tag of that child into the parent, and the tag is applied twice. Build a new node instead, as in the examples below. With `lazy_tag` the tree keeps only the value, so `std::ranges::min` is fine; see [NodeMerger](NodeOperation.hpp).
 
 
-[`lazy_tag<T>(apply, compose)`](NodeOperation.hpp) builds the push for the common case of one value of type `V` and one tag of type `T`, and the tree then stores `LazyNode<V, T>` instead of `V`. `combine`, `query`, `get`, `set` and the callbacks of `find_first` and `find_last` are written on `V`, since `LazyNode<V, T>` converts from and to `V`. `modify` still works on `LazyNode` directly.
+[`lazy_tag<T>(apply, compose)`](NodeOperation.hpp) builds the push for the common case of one value of type `V` and one tag of type `T`, and the tree then stores `LazyNode<V, T>` instead of `V`. `combine`, `query`, `get`, `set` and the callbacks of the binary searches are written on `V`, since `LazyNode<V, T>` converts from and to `V`. `modify` still works on `LazyNode` directly.
 
 :::struct{name="LazyPush"}
 
@@ -269,7 +277,7 @@ The storage decides what `modify(root, ...)` returns, and so what happens to `rt
 `DynamicStorage` treats `0` this way so that `modify(0, ...)` opens a new tree; `0` is the empty tree. One `SegTree` can then hold many trees that share the storage, e.g. one tree per vertex for [segment tree merging](#example-segment-tree-merging). A tree is only its root index: keep the roots yourself, start each tree with `modify(0, ...)`, pass the roots to the overloads with a root, and save the roots they return. `rt` is just one more root, which the overloads without a root use.
 
 > [!WARNING]
-> `0` can only be passed to functions that modify: `modify`, `apply`, `set`, `merge`, and the `dst` of `copy_range`. Reading it with `query`, `get`, `visit`, `find_first`, `find_last`, `root_node`, or as the `src` of `copy_range` fails an `assert`: the null node has no value of its own with `init(L, R)`, and a read would give it children. To read an empty tree, create it first, e.g. with `modify(0, lo, lo + 1, [](auto &) {})`.
+> `0` can only be passed to functions that modify: `modify`, `apply`, `set`, `merge`, and the `dst` of `copy_range`. Reading it with `query`, `get`, `visit`, `binary_search_from_left`, `binary_search_from_right`, `root_node`, or as the `src` of `copy_range` fails an `assert`: the null node has no value of its own with `init(L, R)`, and a read would give it children. To read an empty tree, create it first, e.g. with `modify(0, lo, lo + 1, [](auto &) {})`.
 
 :::
 
@@ -457,22 +465,22 @@ long long s = seg.query(0, 4).sum; // 3 + 1 + 3 + 2
 std::vector<long long> a{3, 1, 4, 1, 5, 9, 2, 6};
 SegTree seg_min(a, [&](long long l, long long r){ return std::min(l, r); });
 SegTree seg_sum(a, std::plus<>());
-// the first position in [2, 8) with a value < 2
-int p = seg_min.find_first(2, 8, [&](long long x){ return x < 2; });  // 3
-// the last position in [0, 5) with a value < 2
-int q = seg_min.find_last(0, 5, [&](long long x){ return x < 2; });   // 3
-// the smallest p >= 1 with a[1] + ... + a[p] >= 10
+// the first position in [2, 8) with a value < 2, or 8
+int p = seg_min.binary_search_from_left(2, 8, [&](long long x){ return x >= 2; });    // 3
+// the last position in [0, 5) with a value < 2, or -1; the range is (-1, 4]
+int q = seg_min.binary_search_from_right(-1, 4, [&](long long x){ return x >= 2; });  // 3
+// the largest k with a[1] + ... + a[k - 1] < 10
 long long acc = 0;
-int r = seg_sum.find_first(1, 8, [&](long long x){
-    if (acc + x >= 10) return true;
+int r = seg_sum.binary_search_from_left(1, 8, [&](long long x){
+    if (acc + x >= 10) return false;
     acc += x;
-    return false;
-}); // 4, which is 8 if not found
+    return true;
+}); // 4: 1 + 4 + 1 = 6, and a[4] = 5 makes it 11
 ```
 
 ### Example: binary search with a non-commutative operation
 
-`combine(acc, x)` when going right and `combine(x, acc)` when going left keep the order of the elements.
+`acc + x` from the left and `x + acc` from the right keep the order of the elements. Here `l + r` is `r(l)`: apply `l`, then `r`.
 
 ```cpp
 struct Func {
@@ -483,22 +491,22 @@ struct Func {
 };
 std::vector<Func> f{ {1, 1}, {2, 0}, {1, 3}, {2, 0} };
 SegTree seg(f, [&](const Func &l, const Func &r){ return r(l); });
-// the smallest p >= 0 such that applying f_0, ..., f_p to 0 gives at least 5
+// the largest k such that applying f_0, ..., f_{k-1} to 0 gives less than 5
 Func cur;
-int p = seg.find_first(0, 4, [&](const Func &x){
-    Func t = x(cur);
-    if (t.b >= 5) return true;
+int p = seg.binary_search_from_left(0, 4, [&](const Func &x){
+    Func t = x(cur);    // cur + x
+    if (t.b >= 5) return false;
     cur = t;
-    return false;
-}); // 2: 0 -> 1 -> 2 -> 5
-// the largest p <= 3 such that applying f_p, ..., f_3 to 0 gives at least 6
+    return true;
+}); // 2: 0 -> 1 -> 2, and f_2 makes 5
+// the smallest k such that applying f_{k+1}, ..., f_3 to 0 gives less than 6; the range is (-1, 3]
 Func cur2;
-int q = seg.find_last(0, 4, [&](const Func &x){
-    Func t = cur2(x);
-    if (t.b >= 6) return true;
+int q = seg.binary_search_from_right(-1, 3, [&](const Func &x){
+    Func t = cur2(x);   // x + cur2
+    if (t.b >= 6) return false;
     cur2 = t;
-    return false;
-}); // 2: 0 -> 3 -> 6
+    return true;
+}); // 2: f_3 gives 0, and f_2 makes 0 -> 3 -> 6
 ```
 
 ### Example: dynamic nodes on a large range
@@ -525,10 +533,10 @@ for (int x : a) {
 }
 // the k-th smallest (0-indexed) of a[l, r)
 auto kth = [&](int l, int r, int k){
-    return seg.find_first(std::array{version[r], version[l]}, 0, m, [&](int cr, int cl){
-        if (cr - cl > k) return true;
+    return seg.binary_search_from_left(std::array{version[r], version[l]}, 0, m, [&](int cr, int cl){
+        if (cr - cl > k) return false;
         k -= cr - cl;
-        return false;
+        return true;
     });
 };
 int x = kth(1, 5, 2); // 3
@@ -547,5 +555,5 @@ for (int v = 0; v < n; v++) root[v] = seg.modify(0, color[v], color[v] + 1, [&](
 // merge vertices 1, 2, 3 into 0
 for (int v = 1; v < n; v++) root[0] = seg.merge(root[0], root[v], std::plus<>());
 int cnt3 = seg.get(root[0], 3);                // 2
-int next_color = seg.find_first(root[0], 4, m, [&](int c){ return c > 0; }); // 5
+int next_color = seg.binary_search_from_left(root[0], 4, m, [&](int c){ return c == 0; }); // 5
 ```
