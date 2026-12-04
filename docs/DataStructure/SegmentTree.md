@@ -21,13 +21,7 @@ A recursive segment tree. `SegTree` implements the basic framework of a segment 
 
 The concepts below describe these functions. A callback that takes nodes can also take a type that `Node` converts to, e.g. `V` for `LazyNode<V, T>`.
 
-:::concept{name="NodeMerger"}
-The type of `combine`, and of the function that combines two leaves in `merge`.
-
-::source
-
-- `combine(a, b)`: with `const Node &` arguments, convertible to `Node`.
-:::
+`combine`, and the function that combines two leaves in `merge`, are a [NodeMerger](NodeOperation.hpp), which is shared with [Treap](Treap.hpp).
 
 :::concept{name="NodeModifier"}
 The type of the callback of `modify`. Returning `bool` lets it decide, node by node, whether to stop or to push and go down, which is all segment tree beats needs.
@@ -79,10 +73,10 @@ struct SegTree;
 - The indexing depends on the constructor, and it is stored as $[lo, hi)$ in member variables.
 - The template arguments are deduced from the constructors; writing out the full type is rarely needed (and usually almost impossible).
 
-`lazy_tag` is a helper to construct the types and functions for the common and simple usage of lazy tags. `LazyNode<V, T>` means the data type is `V` and the tag type is `T`. It will be described in detail in the next section.
+`lazy_tag` is a helper to construct the types and functions for the common and simple usage of lazy tags. `LazyNode<V, T>` means the data type is `V` and the tag type is `T`. It is described in [Node Operations](NodeOperation.hpp).
 
-* `Node`: the type stored in each node. With [`lazy_tag`](#function-lazy_tag) it is `LazyNode<V, T>`.
-* `Combine combine`: `combine(a, b)` merges the left child `a` and the right child `b`, see [NodeMerger](#concept-nodemerger).
+* `Node`: the type stored in each node. With [`lazy_tag`](NodeOperation.hpp) it is `LazyNode<V, T>`.
+* `Combine combine`: `combine(a, b)` merges the left child `a` and the right child `b`, see [NodeMerger](NodeOperation.hpp).
 * `Push push`: `push(p, l, r)` moves the tag of `p` to its children `l` and `r`; `NoPush` by default.
 * `lo`, `hi`: the positions are $[lo, hi)$.
 * `Storage s`: the storage; `s[id]` is the node with index `id`.
@@ -130,7 +124,7 @@ Whether it creates a new root, and what happens to `rt`, depend on the storage; 
 void apply(int ql, int qr, const T &t);
 ```
 
-With [`lazy_tag`](#function-lazy_tag): applies the tag `t` to $[ql, qr)$. Equivalent to `modify` on $[ql, qr)$ with an `add_tag` that changes the value of the node by `apply(val, t)` and puts `t` into its pending tag, combined with the old one by `compose`.
+With [`lazy_tag`](NodeOperation.hpp): applies the tag `t` to $[ql, qr)$. Equivalent to `modify` on $[ql, qr)$ with an `add_tag` that changes the value of the node by `apply(val, t)` and puts `t` into its pending tag, combined with the old one by `compose`.
 :::
 
 :::function[$O(\log n)$]{name="query"}
@@ -239,39 +233,7 @@ Returns a tree that equals `src` on $[ql, qr)$ and `dst` elsewhere, in $O(\log n
 
 `combine` must return a node with an empty tag. The tree always pushes a node before pulling it, so the tag of the parent is already cleared.
 
-:::function{name="lazy_tag"}
-
-```cpp
-template<typename T> LazyTag lazy_tag(Apply apply, Compose compose);
-template<typename T> LazyTag lazy_tag(Apply apply);   // compose = apply
-```
-
-Builds the push for the common case of one value of type `V` and one tag of type `T`. The tree then stores `LazyNode<V, T>` instead of `V`.
-
-```cpp
-V combine(const V &a, const V &b);
-V apply(const V &v, const T &t);         // the value after applying t
-T compose(const T &old, const T &t);     // the tag of applying old, then t
-```
-
-- `T`: the only template argument to write; `V` comes from the initial values.
-- `apply`, `compose`: only called with real tags. `lazy_tag<T>(f)` uses `f` for both, e.g. `std::plus<>()` for range add over range min, or `[](V, T t) { return t; }` for range assign over range min.
-
-* `combine`, `query`, `get`, `set` and the callbacks of `find_first` and `find_last` are written on `V`, since `LazyNode<V, T>` converts from and to `V`. `modify` still works on `LazyNode` directly.
-* Callbacks do not get the length of a node. If `apply` needs it, as in range add over range sum, store it in `V`.
-  :::
-
-:::struct{name="LazyNode<V, T>"}
-
-```cpp
-template<typename V, typename T> struct LazyNode;
-```
-
-A value with an optional pending tag, the node type with `lazy_tag`. It converts from and to `V`.
-
-- `val`: the value.
-- `tag`: a `std::optional<T>`, so no identity tag is needed.
-  :::
+[`lazy_tag<T>(apply, compose)`](NodeOperation.hpp) builds the push for the common case of one value of type `V` and one tag of type `T`, and the tree then stores `LazyNode<V, T>` instead of `V`. `combine`, `query`, `get`, `set` and the callbacks of `find_first` and `find_last` are written on `V`, since `LazyNode<V, T>` converts from and to `V`. `modify` still works on `LazyNode` directly.
 
 :::struct{name="LazyPush"}
 
