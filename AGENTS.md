@@ -45,6 +45,8 @@ This is a library for competitive programming. Files are expected to be included
 - Library Checker tests live in `test/library_checker/<category>/<problem>.test.cpp`, where `<category>` and `<problem>` follow the directory names of [library-checker-problems](https://github.com/yosupo06/library-checker-problems) (e.g. `geo/static_convex_hull`).
 - AOJ tests live in `test/aoj/<problem id>_<problem name>.test.cpp` (e.g. `test/aoj/CGL_7_A_intersection_of_circles.test.cpp`). Add `#define ERROR <tolerance>` for problems with floating-point output.
 - Tests for judges that oj-verify cannot run (e.g. CSES) live in `test/<judge>/` and add `#define IGNORE`.
+- Tests with no suitable judge problem check the library against a brute force or another header by themselves. They live in `test/self_check/<name>.test.cpp`, have `#define IGNORE` and no `PROBLEM`, read no input, and fail by `assert` (compile with the flags in `.verify-helper/config.toml` and run).
+- `IGNORE` tests are recorded in `.verify-helper/timestamps.remote.json` by hand after they pass: commit the test and the library first, then add `"<test path>": "<time>"`, where `<time>` is the output of `git log -1 --date=iso --pretty=%ad -- <test> <headers it includes>` (the same rule as oj-verify and cplib-web). Commit it with `chore: record manual verification of ...`.
 - Each test starts with `#define PROBLEM "<url>"`, then the library headers are included.
 - Every test must `#include <cassert>` and `#include <bits/stdc++.h>` (in this order, before the library headers), even if it does not use `assert` itself.
 - Tests must not use `using namespace std` and must not include `Basic/DefaultCode.hpp`.
