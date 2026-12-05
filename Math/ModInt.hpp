@@ -20,7 +20,7 @@ struct ModInt {
     ModInt &operator-=(ModInt rhs) { return (val -= rhs.val) < 0 ? val += MOD : val, *this; }
     ModInt &operator*=(ModInt rhs) { return val = val * V(rhs.val) % MOD, *this; }
     ModInt &operator/=(ModInt rhs) { return val = val * V(rhs.inv().val) % MOD, *this; }
-    ModInt pow(auto b) const { return fast_pow(*this, b, ModInt(1)); }
+    ModInt pow(auto b) const { return fast_pow(*this, b); }
     ModInt inv() const { return pow(MOD - 2); }
     friend std::ostream &operator<<(std::ostream &o, const ModInt &v) {
         return o << v.val;

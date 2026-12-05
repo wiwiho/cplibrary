@@ -22,7 +22,7 @@ int main(){
         for (int j = 0; j < n; j++)
             std::cin >> a[i][j];
 
-    matrix c = fast_pow(a, K, matrix::identity(n));
+    matrix c = fast_pow(a, K, std::multiplies<>(), matrix::identity(n));
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
             std::cout << c[i][j] << " \n"[j == n - 1];
