@@ -20,7 +20,6 @@ int main(){
     for (int i = 0; i < n; i++)
         for (int j = 0; j < m; j++)
             std::cin >> a[i][j];
-    GaussJordan elim(a);
-    std::cout << elim.rank << "\n";
+    std::cout << matrix_rank(a) << "\n";
 
 }

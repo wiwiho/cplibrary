@@ -21,14 +21,14 @@ int main(){
         for (int j = 0; j < n; j++)
             std::cin >> a[i][j];
 
-    GaussJordan elim(a, true);
-    if (elim.rank < n) {
+    auto inv = matrix_inverse(a);
+    if (!inv) {
         std::cout << "-1\n";
         return 0;
     }
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            std::cout << elim.inv[i][j] << " \n"[j == n - 1];
+            std::cout << (*inv)[i][j] << " \n"[j == n - 1];
 
 
 }

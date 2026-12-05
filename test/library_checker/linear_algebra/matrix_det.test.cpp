@@ -21,7 +21,6 @@ int main(){
         for (int j = 0; j < n; j++)
             std::cin >> a[i][j];
 
-    GaussJordan elim(a);
-    std::cout << elim.det << "\n";
+    std::cout << matrix_det(a) << "\n";
 
 }

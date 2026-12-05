@@ -2,40 +2,68 @@
 
 #include "Matrix.hpp"
 
-template<typename T>
+// eps is used only when T is floating-point
+template<typename T, auto eps = 1e-9>
 struct GaussJordan {
-    int rank = 0; T det = 1; // UB if n!=m
-    Matrix<T> rref, inv;
-    std::vector<int> cols;
-    GaussJordan(const Matrix<T> &_rref, bool compute_inv = false): 
-            rref(_rref), inv(compute_inv ? Matrix<T>::identity(rref.n) : 0) {
-        if (rref.mat.empty()) return;
+    int rank = 0;
+    T det = T(1); // meaningful only when n == m
+    Matrix<T> rref, inv; // inv * a == rref
+    std::vector<int> cols; // pivot column of each of the first rank rows
+    static bool is_zero(const T &x) {
+        if constexpr (std::floating_point<T>) return std::abs(x) <= eps;
+        else return x == T(0);
+    }
+    GaussJordan(const Matrix<T> &a, bool compute_inv = false):
+            rref(a), inv(compute_inv ? Matrix<T>::identity(a.n) : Matrix<T>()) {
         int n = rref.n, m = rref.m;
-        auto swap_row = [&](int x, int y) {
-            rref[x].swap(rref[y]); 
-            if (compute_inv) inv[x].swap(inv[y]);
-            if (x != y) det = -det;
-        };
-        auto mul_row = [&](int x, T mul) {
-            rref[x] *= mul;
-            if (compute_inv) inv[x] *= mul;
-            det = det / mul;
-        };
-        auto minus_row = [&](int x, int y, T mul) {
-            rref[x] -= rref[y] * mul;
-            if (compute_inv) inv[x] -= inv[y] * mul;
-        };
-        for (int i = 0; i < m; i++) {
-            int cnt = -1;
-            for (int j = n - 1; j >= rank; j--)
-                if (rref[j][i] != T(0)) cnt = j;
-            if (cnt == -1) continue;
-            swap_row(rank, cnt);
-            mul_row(rank, T(1) / rref[rank][i]);
-            for (int j = 0; j < n; j++)
-                if (j != rank) minus_row(j, rank, rref[j][i]);
-            cols.emplace_back(i); rank++;
+        for (int i = 0; i < m && rank < n; i++) {
+            int piv = -1;
+            for (int j = rank; j < n; j++) {
+                if (is_zero(rref[j][i])) continue;
+                if constexpr (std::floating_point<T>) {
+                    if (piv == -1 || std::abs(rref[j][i]) > std::abs(rref[piv][i])) piv = j;
+                } else {
+                    piv = j;
+                    break;
+                }
+            }
+            if (piv == -1) continue;
+            if (piv != rank) {
+                rref[piv].swap(rref[rank]);
+                if (compute_inv) inv[piv].swap(inv[rank]);
+                det = -det;
+            }
+            T p = rref[rank][i];
+            det = det * p;
+            rref[rank] *= T(1) / p;
+            if (compute_inv) inv[rank] *= T(1) / p;
+            for (int j = 0; j < n; j++) {
+                if (j == rank || rref[j][i] == T(0)) continue;
+                T c = rref[j][i];
+                rref[j] -= rref[rank] * c;
+                if (compute_inv) inv[j] -= inv[rank] * c;
+            }
+            cols.emplace_back(i);
+            rank++;
         }
         if (rank < n) det = T(0);
     }
 };
+
+template<typename T>
+int matrix_rank(const Matrix<T> &a) { return GaussJordan(a).rank; }
+
+template<typename T>
+T matrix_det(const Matrix<T> &a) {
+    assert(a.n == a.m);
+    return GaussJordan(a).det;
+}
+
+// nullopt if a is singular
+template<typename T>
+std::optional<Matrix<T>> matrix_inverse(const Matrix<T> &a) {
+    assert(a.n == a.m);
+    GaussJordan elim(a, true);
+    if (elim.rank < a.n) return std::nullopt;
+    return std::move(elim.inv);
+}
