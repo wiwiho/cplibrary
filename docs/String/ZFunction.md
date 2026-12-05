@@ -1,17 +1,21 @@
 ---
 title: Z Function
 documentation_of: ../../String/ZFunction.hpp
+status: stable
 ---
 
 The Z function: the longest common prefix of a string and each of its suffixes.
+
+:::function[$O(n)$]{name="z_function"}
 
 ```cpp
 std::vector<int> z_function(const auto &s);
 ```
 
-* `z[i]` is the lcp of `s` and `s[i, n)`, with `z[0]` $= n$.
-* `s` can be any random access range compared with `==`, e.g. `std::vector<int>`.
-* $O(n)$.
+`z[i]` is the lcp of `s` and `s[i, n)`, with `z[0]` $= n$.
+
+- `s`: any random access range compared with `==`, e.g. `std::vector<int>`.
+:::
 
 ## Examples
 

@@ -1,18 +1,30 @@
 ---
 title: Main-Lorentz
 documentation_of: ../../String/MainLorentz.hpp
+status: stable
 ---
 
 All tandem repeats (squares $ww$) of a string, grouped, by the Main-Lorentz divide and conquer.
 
+:::struct{name="TandemRepeats"}
+
 ```cpp
 struct TandemRepeats { int l, r, len; };
+```
+
+A group of tandem repeats: `s[p, p + len) == s[p + len, p + 2 len)` for every $p \in [l, r]$.
+:::
+
+:::function[$O(n \log n)$]{name="main_lorentz"}
+
+```cpp
 std::vector<TandemRepeats> main_lorentz(const auto &s);
 ```
 
-* Each group `{l, r, len}` means `s[p, p + len) == s[p + len, p + 2 len)` for every $p \in [l, r]$. Every tandem repeat $(p, \mathit{len})$ is in exactly one group.
-* $O(n \log n)$ time and groups; the number of tandem repeats itself can be $\Theta(n^2)$, e.g. for `aaa...a`.
-* `s` can be any random access range compared with `==`.
+Every tandem repeat $(p, \mathit{len})$ is in exactly one group. There are $O(n \log n)$ groups, but the number of tandem repeats itself can be $\Theta(n^2)$, e.g. for `aaa...a`.
+
+- `s`: any random access range compared with `==`.
+:::
 
 ## Examples
 

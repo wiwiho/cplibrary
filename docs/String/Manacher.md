@@ -1,18 +1,23 @@
 ---
 title: Manacher
 documentation_of: ../../String/Manacher.hpp
+status: stable
 ---
 
 The longest palindrome at every center of a string, both odd and even.
+
+:::function[$O(n)$]{name="manacher"}
 
 ```cpp
 std::vector<int> manacher(const auto &s);
 ```
 
-* Returns $2n - 1$ values (none for an empty `s`). `res[i]` is the length of the longest palindrome centered at $i / 2$: at the character `s[i / 2]` for even $i$, and between `s[(i - 1) / 2]` and `s[(i + 1) / 2]` for odd $i$ (it can be $0$).
-* `s[l, r)` is a palindrome iff `res[l + r - 1] >= r - l`.
-* `s` can be any random access range compared with `==`.
-* $O(n)$.
+Returns $2n - 1$ values (none for an empty `s`). `res[i]` is the length of the longest palindrome centered at $i / 2$: at the character `s[i / 2]` for even $i$, and between `s[(i - 1) / 2]` and `s[(i + 1) / 2]` for odd $i$ (it can be $0$).
+
+`s[l, r)` is a palindrome iff `res[l + r - 1] >= r - l`.
+
+- `s`: any random access range compared with `==`.
+:::
 
 ## Examples
 

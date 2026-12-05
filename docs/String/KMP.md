@@ -1,33 +1,62 @@
 ---
 title: KMP
 documentation_of: ../../String/KMP.hpp
+status: stable
 ---
 
 The failure function of a pattern, viewed as an automaton whose state is the number of matched characters.
 
+::::struct{name="KMP<S>"}
+
 ```cpp
 template<typename S = std::string> struct KMP;
-KMP(const S &s);
-int go(int st, const Char &c) const; // the state after reading c
-std::vector<int> match(const auto &t) const; // starting positions of s in t
 ```
 
-* `S` can be any random access range compared with `==`, e.g. `std::vector<int>`; no alphabet is needed.
-* States are $0, \dots, n$, where $n = \lvert s \rvert$. State $n$ is a full match, and `go` from it continues as if from `link[n]`.
-* `link[i]` is the length of the longest proper border of `s[0, i)`, with `link[0]` $= -1$. Its tree is the border tree: [`link_tree(kmp)`](AutomatonGraph.hpp.html), rooted at $0$.
-* $O(n)$ to build. `go` is amortized $O(1)$ when reading a text in order, and `match` is $O(\lvert t \rvert)$.
-* `match` requires $n \ge 1$.
-* For $O(1)$ `go` from any state (e.g. DP over the automaton), use [`AhoCorasick<Next, true>`](AhoCorasick.hpp.html) with the single word $s$; its states and `link` are the same.
+States are $0, \dots, n$, where $n = \lvert s \rvert$. State $n$ is a full match, and `transition` from it continues as if from `link[n]`.
 
-## Members
+- `typename S`: any random access range compared with `==`, e.g. `std::vector<int>`; no alphabet is needed.
+- `S s`, `int n`: the pattern and its length.
+- `std::vector<int> link`: `link[i]` is the length of the longest proper border of `s[0, i)`, with `link[0]` $= -1$. Its tree is the border tree: [`link_tree(kmp)`](AutomatonGraph.hpp), rooted at $0$.
 
-| Member | Description |
-| --- | --- |
-| `s`, `n` | the pattern and its length |
-| `link[i]` | the longest proper border of `s[0, i)`, $-1$ for $i = 0$ |
-| `size()` | number of states, $n + 1$ |
-| `go(st, c)` | the next state |
-| `match(t)` | starting positions of the occurrences of `s` in `t` |
+> [!TIP]
+> For $O(1)$ `transition` from any state (e.g. DP over the automaton), use [`AhoCorasick<Next, true>`](AhoCorasick.hpp) with the single word $s$; its states and `link` are the same.
+
+:::function[$O(n)$]{name="KMP"}
+
+```cpp
+KMP(const S &s);
+```
+
+:::
+
+:::function[$O(1)$]{name="size"}
+
+```cpp
+int size() const;
+```
+
+The number of states, $n + 1$.
+:::
+
+:::function[amortized $O(1)$]{name="transition"}
+
+```cpp
+int transition(int st, const Char &c) const;
+```
+
+The state after reading `c` in state `st`. Amortized $O(1)$ when reading a text in order.
+:::
+
+:::function[$O(\lvert t \rvert)$]{name="match"}
+
+```cpp
+std::vector<int> match(const auto &t) const;
+```
+
+The starting positions of the occurrences of `s` in `t`. Requires $n \ge 1$.
+:::
+
+::::
 
 ## Examples
 

@@ -1,18 +1,34 @@
 ---
 title: Automaton Graph
 documentation_of: ../../String/AutomatonGraph.hpp
+status: stable
 ---
 
 Converts an automaton into the graph structures, so that the graph and tree templates apply to it directly.
 
+Both functions copy the data, so later changes to the automaton are not reflected.
+
+:::function[$O(n)$]{name="link_tree"}
+
 ```cpp
 RootedTree link_tree(const LinkedAutomaton auto &a);
+```
+
+The tree of `a.link`: `RootedTree::from_parents(a.link)`, so vertex $v$ of the tree is state $v$.
+
+- `a`: a `LinkedAutomaton` (see [Automaton](Automaton.hpp)).
+:::
+
+:::function{name="transition_graph"}
+
+```cpp
 template<TableAutomaton A> Graph<true, typename A::Char> transition_graph(const A &a);
 ```
 
-* `link_tree` takes a `LinkedAutomaton` (see [Automaton](Automaton.hpp.html)), e.g. [KMP](KMP.hpp.html). It is `RootedTree::from_parents(a.link)`, $O(n)$, so vertex $v$ of the tree is state $v$.
-* `transition_graph` takes a `TableAutomaton`, e.g. [Trie](Trie.hpp.html). It adds an edge `v -> u` with weight `c` for every transition, in increasing order of `v` and then `c`.
-* Both copy the data, so later changes to the automaton are not reflected.
+A directed graph with an edge `v -> u` with weight `c` for every transition, in increasing order of `v` and then `c`.
+
+- `a`: a `TableAutomaton`.
+:::
 
 ## Examples
 

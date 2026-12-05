@@ -1,29 +1,48 @@
 ---
 title: Suffix Tree
 documentation_of: ../../String/SuffixTree.hpp
+status: stable
 ---
 
-The suffix tree of a string, built from its [SuffixArray](SuffixArray.hpp.html).
+The suffix tree of a string, built from its [SuffixArray](SuffixArray.hpp).
+
+::::struct{name="SuffixTree"}
+
+```cpp
+struct SuffixTree;
+```
+
+* It is the compressed trie of all suffixes, where every suffix also ends at a node (no terminator is added, so a suffix that is a prefix of another one is an internal node). The nodes are the root, the suffixes, and the substrings followed by at least two distinct characters.
+* It is exactly the link tree of the [SuffixAutomaton](SuffixAutomaton.hpp) of the reversed string, with the same `len`. SA-IS does not depend on the alphabet size, so this is faster when only the tree is needed, especially for large alphabets.
+* The string of $v$ is `s[sa[lo[v]], sa[lo[v]] + len[v])`, and it occurs `hi[v] - lo[v]` times. The edge to $v$ holds the strings with lengths in `(len[par[v]], len[v]]`.
+
+- `std::vector<int> par`: the parent, $-1$ for the root.
+- `std::vector<int> len`: the length of the string of $v$.
+- `std::vector<int> lo, hi`: the suffixes in the subtree of $v$ are `sa[lo[v], hi[v])`.
+- `std::vector<int> suf`: `suf[i]` is the node of the suffix starting at $i$.
+
+> [!WARNING]
+> Node $0$ is the root, but nodes are not in topological order, so use `RootedTree::from_parents(st.par)` for traversals.
+
+:::function[$O(n)$]{name="SuffixTree"}
 
 ```cpp
 SuffixTree(const SuffixArray &sa);
 ```
 
-* It is the compressed trie of all suffixes, where every suffix also ends at a node (no terminator is added, so a suffix that is a prefix of another one is an internal node). The nodes are the root, the suffixes, and the substrings followed by at least two distinct characters.
-* It is exactly the link tree of the [SuffixAutomaton](SuffixAutomaton.hpp.html) of the reversed string, with the same `len`. SA-IS does not depend on the alphabet size, so this is faster when only the tree is needed, especially for large alphabets.
-* $O(n)$ after the suffix array, at most $2n$ nodes. Node $0$ is the root; nodes are not in topological order, so use `RootedTree::from_parents(st.par)` for traversals.
+$O(n)$ after the suffix array, at most $2n$ nodes.
+:::
 
-## Members
+:::function[$O(1)$]{name="size"}
 
-| Member | Description |
-| --- | --- |
-| `par[v]` | parent, $-1$ for the root |
-| `len[v]` | length of the string of $v$ |
-| `lo[v]`, `hi[v]` | the suffixes in the subtree of $v$ are `sa[lo[v], hi[v])` |
-| `suf[i]` | node of the suffix starting at $i$ |
-| `size()` | number of nodes |
+```cpp
+int size() const;
+```
 
-The string of $v$ is `s[sa[lo[v]], sa[lo[v]] + len[v])`, and it occurs `hi[v] - lo[v]` times. The edge to $v$ holds the strings with lengths in `(len[par[v]], len[v]]`.
+The number of nodes.
+:::
+
+::::
 
 ## Examples
 

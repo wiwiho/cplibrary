@@ -1,34 +1,67 @@
 ---
 title: Trie
 documentation_of: ../../String/Trie.hpp
+status: stable
 ---
 
-A trie over any alphabet given by a `NextTable` (see [Automaton](Automaton.hpp.html)).
+A trie over any alphabet given by a `TransitionTable` (see [Automaton](Automaton.hpp)).
+
+::::struct{name="Trie<Next>"}
 
 ```cpp
-template<NextTable Next> struct Trie;
-Trie();
-int insert(const auto &s); // returns the node of s
-int find(const auto &s) const; // the node of s, -1 if absent
-int add(int v, Char c); // the child of v by c, created if absent
-int go(int v, Char c) const; // the child of v by c, -1 if absent
+template<TransitionTable Next> struct Trie;
 ```
 
-* Node $0$ is the root (the empty string). `s` can be any range of characters, e.g. `std::string`, `std::vector<int>` or a view.
-* $O(\lvert s \rvert)$ per operation with `ArrayNext`, times $O(\log \sigma)$ with `MapNext`.
-* `par[v] < v`, so increasing node order is a BFS-like order: loop in reverse to accumulate over subtrees.
-* The trie stores no counts; keep your own arrays indexed by node and resize them to `size()` after inserting.
+Node $0$ is the root (the empty string). Creating a node also creates an empty table: $O(\sigma)$ time and memory with `ArrayNext`, $O(1)$ with `MapNext`.
 
-## Members
+- `TransitionTable Next`: the transition table, which sets the alphabet, e.g. `Lower`.
+- `std::vector<Next> next`: `next[v]` is the transitions of $v$. Every transition is stored, so `next[v].get(c)` is the same as `transition(v, c)`.
+- `std::vector<int> par`: the parent, $-1$ for the root. `par[v] < v`, so increasing node order is a BFS-like order: loop in reverse to accumulate over subtrees.
+- `std::vector<int> len`: the depth, i.e. the length of the string of $v$.
 
-| Member | Description |
-| --- | --- |
-| `next[v]` | transitions of $v$ |
-| `par[v]` | parent, $-1$ for the root |
-| `len[v]` | depth, i.e. the length of the string of $v$ |
-| `size()` | number of nodes |
+For graph algorithms, `RootedTree::from_parents(trie.par)` gives the trie as a tree, and [`transition_graph(trie)`](AutomatonGraph.hpp) gives it as a `Graph` with the characters on the edges.
 
-For graph algorithms, `RootedTree::from_parents(trie.par)` gives the trie as a tree, and [`transition_graph(trie)`](AutomatonGraph.hpp.html) gives it as a `Graph` with the characters on the edges.
+:::function{name="Trie"}
+
+```cpp
+Trie();
+```
+
+A trie with only the root.
+:::
+
+:::function[$O(1)$]{name="size"}
+
+```cpp
+int size() const;
+```
+
+The number of nodes.
+:::
+
+:::function[$O(1)$ transition table access]{name="transition, add"}
+
+```cpp
+int transition(int v, Char c) const;  // -1 if absent
+int add(int v, Char c);               // created if absent
+```
+
+The child of $v$ by `c`. `add` also creates a table if the child is new.
+:::
+
+:::function[$O(\lvert s \rvert)$ transition table access]{name="insert, find"}
+
+```cpp
+int insert(const auto &s);
+int find(const auto &s) const;  // -1 if absent
+```
+
+The node of `s`; `insert` creates the missing nodes, each with a new table, so it is $O(\sigma \lvert s \rvert)$ with `ArrayNext` in the worst case.
+
+- `s`: any range of characters, e.g. `std::string`, `std::vector<int>` or a view.
+:::
+
+::::
 
 ## Examples
 
@@ -62,9 +95,9 @@ for (int x : {5, 9, 12}) trie.insert(bits(x));
 auto max_xor = [&](int x) {
     int v = 0, res = 0;
     for (int b : bits(x)) {
-        int u = trie.go(v, b ^ 1);
+        int u = trie.transition(v, b ^ 1);
         if (u != -1) res = res << 1 | 1, v = u;
-        else res <<= 1, v = trie.go(v, b);
+        else res <<= 1, v = trie.transition(v, b);
     }
     return res;
 };
