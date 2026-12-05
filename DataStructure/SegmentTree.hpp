@@ -169,13 +169,14 @@ private:
         pull(id, L, R);
         return id;
     }
+    // With leaves, goes down to the leaves instead of stopping at the covering nodes.
     template<std::size_t K>
-    void visit(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &f) {
-        if (ql <= L && R <= qr) return call(f, ids), void();
+    void visit(const std::array<int, K> &ids, int L, int R, int ql, int qr, auto &f, bool leaves) {
+        if (ql <= L && R <= qr && (!leaves || R - L == 1)) return call(f, ids), void();
         auto [a, b] = down(ids, L, R);
         int M = mid(L, R);
-        if (ql < M) visit(a, L, M, ql, qr, f);
-        if (M < qr) visit(b, M, R, ql, qr, f);
+        if (ql < M) visit(a, L, M, ql, qr, f, leaves);
+        if (M < qr) visit(b, M, R, ql, qr, f, leaves);
     }
     int update(int id, int L, int R, int ql, int qr, auto &add_tag) {
         id = s.touch(id, L, R);
@@ -256,12 +257,35 @@ public:
     void visit(const std::array<int, K> &roots, int ql, int qr, F &&f) {
         check_range(ql, qr);
         check_roots(roots);
-        if (ql < qr) visit(roots, lo, hi, ql, qr, f);
+        if (ql < qr) visit(roots, lo, hi, ql, qr, f, false);
     }
     template<std::invocable<const Node &> F>
     void visit(int root, int ql, int qr, F &&f) { visit(std::array{root}, ql, qr, f); }
     template<std::invocable<const Node &> F>
     void visit(int ql, int qr, F &&f) { visit(rt, ql, qr, f); }
+
+    template<std::size_t K, NodesInvocable<Node, K> F>
+    void traverse(const std::array<int, K> &roots, int ql, int qr, F &&f) {
+        check_range(ql, qr);
+        check_roots(roots);
+        if (ql < qr) visit(roots, lo, hi, ql, qr, f, true);
+    }
+    template<std::invocable<const Node &> F>
+    void traverse(int root, int ql, int qr, F &&f) { traverse(std::array{root}, ql, qr, f); }
+    template<std::invocable<const Node &> F>
+    void traverse(int ql, int qr, F &&f) { traverse(rt, ql, qr, f); }
+
+    // The leaves in [ql, qr), separated by spaces. With lazy_tag only the values are printed.
+    std::string to_string(int root, int ql, int qr) {
+        std::ostringstream os;
+        traverse(root, ql, qr, [&](const Node &x) {
+            if (os.tellp()) os << ' ';
+            if constexpr (is_lazy_node<Node>) os << x.val;
+            else os << x;
+        });
+        return os.str();
+    }
+    std::string to_string(int ql, int qr) { return to_string(rt, ql, qr); }
 
     template<NodeModifier<Node> F>
     int modify(int root, int ql, int qr, F &&add_tag) {

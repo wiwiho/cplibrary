@@ -17,7 +17,7 @@ A recursive segment tree. `SegTree` implements the basic framework of a segment 
 | `add_tag(x)` | `modify` | Changes a node that covers the range: both its value and its tag. |
 | `fold(a, b)` | `query` | Combines the covering nodes into the answer; `combine` by default. |
 | `pred(x)` | `binary_search_from_left`, `binary_search_from_right` | Tells whether the node `x` can be taken, i.e. the condition still holds with it. |
-| `f(x)` | `visit` | Reads each covering node. |
+| `f(x)` | `visit`, `traverse` | Reads each covering node, or each leaf. |
 
 The concepts below describe these functions. A callback that takes nodes can also take a type that `Node` converts to, e.g. `V` for `LazyNode<V, T>`.
 
@@ -153,6 +153,32 @@ Calls `f(x)` on the nodes covering $[ql, qr)$, from left to right.
 
 - `roots`: with $K$ roots, `f(x_1, ..., x_K)` receives the nodes at the same position in each tree.
   :::
+
+:::function[$O(qr - ql + \log n)$]{name="traverse"}
+
+```cpp
+void traverse(int ql, int qr, std::invocable<const Node &> auto &&f);
+template<std::size_t K> void traverse(const std::array<int, K> &roots, int ql, int qr, auto &&f);
+```
+
+Calls `f(x)` on each leaf in $[ql, qr)$, from left to right, pushing the tags down on the way. Meant for debugging.
+
+- `roots`: as in `visit`.
+
+> [!WARNING]
+> With the dynamic and persistent storages it creates the nodes on the way like any other read, so with `init(L, R)` or `Push` it may create $O(qr - ql)$ nodes.
+
+:::
+
+:::function[$O(qr - ql + \log n)$]{name="to_string"}
+
+```cpp
+std::string to_string(int ql, int qr);
+std::string to_string(int root, int ql, int qr);
+```
+
+The leaves in $[ql, qr)$ printed with `operator<<` and separated by spaces, e.g. `std::cerr << st.to_string(0, n) << '\n';`. With `lazy_tag`, only the values `x.val` are printed. Requires `operator<<` for `Node` (or `V`).
+:::
 
 :::function[$O(\log n)$]{name="get, set"}
 
