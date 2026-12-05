@@ -39,20 +39,20 @@ inline std::vector<int> sa_is(const std::vector<int> &s) {
     return sa;
 }
 
-// s is any random access range compared with <
 struct SuffixArray {
     int n;
     // sa[i]: the i-th smallest suffix, rank[sa[i]] = i, lcp[i] = lcp of suffixes sa[i] and sa[i + 1]
     std::vector<int> sa, rank, lcp;
-    SuffixArray(const auto &s): n(std::ssize(s)), rank(n), lcp(std::max(n - 1, 0)) {
+    template<std::ranges::random_access_range R> requires std::integral<std::ranges::range_value_t<R>>
+    SuffixArray(const R &s): n(std::ssize(s)), rank(n), lcp(std::max(n - 1, 0)) {
         std::vector<int> t(n + 1);
-        if constexpr (std::same_as<std::ranges::range_value_t<decltype(s)>, char>) {
-            for (int i = 0; i < n; i++) t[i] = s[i] - CHAR_MIN + 1;
-        } else {
-            std::vector v(std::ranges::begin(s), std::ranges::end(s));
-            std::ranges::sort(v);
-            v.erase(std::ranges::unique(v).begin(), v.end());
-            for (int i = 0; i < n; i++) t[i] = std::ranges::lower_bound(v, s[i]) - v.begin() + 1;
+        for (int i = 0; i < n; i++) {
+            if constexpr (std::same_as<std::ranges::range_value_t<R>, char>) {
+                t[i] = s[i] - CHAR_MIN + 1;
+            } else {
+                assert(s[i] >= 0);
+                t[i] = int(s[i]) + 1;
+            }
         }
         sa = sa_is(t);
         sa.erase(sa.begin());

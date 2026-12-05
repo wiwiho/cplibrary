@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <bits/stdc++.h>
+#include "DataStructure/Discretizer.hpp"
 #include "String/SuffixArray.hpp"
 
 int main() {
@@ -10,8 +11,9 @@ int main() {
 
     std::string s;
     std::cin >> s;
-    // as integers, to test the general path
-    SuffixArray sa(s | std::views::transform([](char c) { return (long long)c * 1'000'000'007; }) | std::ranges::to<std::vector>());
+    // as large integers compressed by Discretizer, to test the integer path
+    auto a = s | std::views::transform([](char c) { return (long long)c * 1'000'000'007; }) | std::ranges::to<std::vector>();
+    SuffixArray sa(Discretizer<long long>(a).compress(a));
     long long n = sa.n, ans = n * (n + 1) / 2;
     for (int x : sa.lcp) ans -= x;
     std::cout << ans << "\n";
