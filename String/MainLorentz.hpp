@@ -7,12 +7,10 @@ struct TandemRepeats {
     int l, r, len;
 };
 
-// every tandem repeat is in exactly one group, O(n log n) groups
 std::vector<TandemRepeats> main_lorentz(const auto &s) {
     using T = std::ranges::range_value_t<decltype(s)>;
     std::vector<T> a(std::ranges::begin(s), std::ranges::end(s));
     std::vector<TandemRepeats> res;
-    // lcp of p and t[i, |t|) for each i, 0 for i = |t|
     auto lcp_with = [](const std::vector<T> &p, const std::vector<T> &t) {
         std::vector<T> u = p;
         u.insert(u.end(), t.begin(), t.end());
@@ -29,7 +27,6 @@ std::vector<TandemRepeats> main_lorentz(const auto &s) {
         std::vector<T> u(a.begin() + lo, a.begin() + mid), v(a.begin() + mid, a.begin() + hi);
         std::vector<T> ru(u.rbegin(), u.rend()), rv(v.rbegin(), v.rend());
         auto z1 = z_function(ru), z2 = lcp_with(v, u), z3 = lcp_with(ru, rv), z4 = z_function(v);
-        // repeats of length l centered at c, k1 and k2 are the matches to the left and right
         for (int c = 0; c < n; c++) {
             bool left = c < nu;
             int l = left ? nu - c : c - nu + 1;

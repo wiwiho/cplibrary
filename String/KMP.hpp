@@ -2,8 +2,6 @@
 
 #include "Automaton.hpp"
 
-// states are matched lengths 0..n
-// link[i] is the longest proper border of s[0, i), link[0] = -1
 template<typename S = std::string>
 struct KMP {
     using Char = std::ranges::range_value_t<S>;
@@ -19,7 +17,6 @@ struct KMP {
     }
 
     int size() const { return n + 1; }
-    // the state after reading c in state st, n means a full match
     int transition(int st, const Char &c) const {
         if (st == n) st = link[n];
         while (st != -1 && s[st] != c) st = link[st];

@@ -38,18 +38,15 @@ struct MapNext {
     }
 };
 
-// states are 0..size()-1 with root 0, transition(v, c) is the next state or -1
 template<typename A>
 concept Automaton = requires(const A &a, int v, const typename A::Char &c) {
     { a.size() } -> std::same_as<int>;
     { a.transition(v, c) } -> std::same_as<int>;
 };
-// link[v] is the fail / suffix link, -1 for the root
 template<typename A>
 concept LinkedAutomaton = Automaton<A> && requires(const A &a) {
     { a.link } -> std::convertible_to<const std::vector<int> &>;
 };
-// next[v] stores the transitions of v
 template<typename A>
 concept TableAutomaton = Automaton<A> && TransitionTable<std::ranges::range_value_t<decltype(A::next)>>;
 

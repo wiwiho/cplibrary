@@ -2,9 +2,6 @@
 
 #include "Trie.hpp"
 
-// full = false: next is the trie, transition walks up the links
-// full = true: next is the complete automaton, a missing transition goes to 0,
-//     and u is a trie child of v iff par[u] == v
 template<TransitionTable Next, bool full = false>
 struct AhoCorasick {
     using Char = typename Next::Char;

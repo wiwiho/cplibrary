@@ -12,7 +12,6 @@ struct Trie {
 
     int size() const { return std::ssize(next); }
     int transition(int v, Char c) const { return next[v].get(c); }
-    // the child of v by c, created if absent
     int add(int v, Char c) {
         if (int u = transition(v, c); u != -1) return u;
         int u = size();
@@ -20,13 +19,11 @@ struct Trie {
         next.emplace_back(), par.push_back(v), len.push_back(len[v] + 1);
         return u;
     }
-    // returns the node of s
     int insert(const auto &s) {
         int v = 0;
         for (auto c : s) v = add(v, c);
         return v;
     }
-    // the node of s, -1 if absent
     int find(const auto &s) const {
         int v = 0;
         for (auto c : s)
