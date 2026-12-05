@@ -13,7 +13,7 @@ This is a library for competitive programming. Files are expected to be included
 - A header file may assume the file including it has `#include <cassert>` and `#include <bits/stdc++.h>`, but neither `using namespace std` nor `#include "Basic/DefaultCode.hpp"`.
 - Do not rely on any other macro or alias from `Basic/DefaultCode.hpp` either (e.g. `ll`, `pii`, `iter`, `pb`, `StarBurstStream`).
 - Qualify every standard library name with `std::`. Be careful with math functions such as `abs` and `sqrt`: an unqualified call may silently resolve to the C version in the global namespace (e.g. `::abs(int)` truncates `long long`).
-- Include other headers of this library by a path relative to the current file (e.g. `#include "Point.hpp"`) or to the repository root (e.g. `#include "Basic/Type.hpp"`).
+- Include other headers of this library by a path relative to the current file (e.g. `#include "Point.hpp"`) or to the repository root (e.g. `#include "Graph/Graph.hpp"`).
 - Files in `Basic/` (`DefaultCode.hpp`, `template.cpp`, `Debug.hpp`) are the contest template, not library headers, so the rules above do not apply to them.
 
 ## Design

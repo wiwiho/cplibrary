@@ -2,9 +2,9 @@
 
 #include "FlowNetwork.hpp"
 
-// cost_type of F, or Empty if F has no costs
+// cost_type of F, or std::monostate if F has no costs
 template<typename F>
-struct FlowCost { using type = Empty; };
+struct FlowCost { using type = std::monostate; };
 template<typename F> requires requires { typename F::cost_type; }
 struct FlowCost<F> { using type = typename F::cost_type; };
 

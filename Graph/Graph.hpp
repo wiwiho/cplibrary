@@ -1,12 +1,10 @@
 #pragma once
 
-#include "Basic/Type.hpp"
-
 template<typename EdgeWeight = void>
 struct GraphEdge {
     static constexpr bool has_edge_weight = !std::is_void_v<EdgeWeight>;
     int from, to;
-    [[no_unique_address]] std::conditional_t<has_edge_weight, EdgeWeight, Empty> weight;
+    [[no_unique_address]] std::conditional_t<has_edge_weight, EdgeWeight, std::monostate> weight;
     GraphEdge() {}
     GraphEdge(int u, int v): from(u), to(v) {}
     GraphEdge(int u, int v, const auto &w) requires has_edge_weight : from(u), to(v), weight(w) {}
