@@ -2,7 +2,7 @@
 
 // transitions of one automaton state, -1 if absent
 template<typename N>
-concept NextTable = std::default_initializable<N> && requires(N &n, const N &cn, typename N::Char c, int v) {
+concept TransitionTable = std::default_initializable<N> && requires(N &n, const N &cn, typename N::Char c, int v) {
     { cn.get(c) } -> std::same_as<int>;
     n.set(c, v);
     cn.for_each([](typename N::Char, int) {});
@@ -38,11 +38,11 @@ struct MapNext {
     }
 };
 
-// states are 0..size()-1 with root 0, go(v, c) is the next state or -1
+// states are 0..size()-1 with root 0, transition(v, c) is the next state or -1
 template<typename A>
 concept Automaton = requires(const A &a, int v, const typename A::Char &c) {
     { a.size() } -> std::same_as<int>;
-    { a.go(v, c) } -> std::same_as<int>;
+    { a.transition(v, c) } -> std::same_as<int>;
 };
 // link[v] is the fail / suffix link, -1 for the root
 template<typename A>
@@ -51,7 +51,7 @@ concept LinkedAutomaton = Automaton<A> && requires(const A &a) {
 };
 // next[v] stores the transitions of v
 template<typename A>
-concept TableAutomaton = Automaton<A> && NextTable<std::ranges::range_value_t<decltype(A::next)>>;
+concept TableAutomaton = Automaton<A> && TransitionTable<std::ranges::range_value_t<decltype(A::next)>>;
 
 using Lower = ArrayNext<26, 'a'>;
 using Upper = ArrayNext<26, 'A'>;

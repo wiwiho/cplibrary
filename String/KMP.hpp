@@ -20,7 +20,7 @@ struct KMP {
 
     int size() const { return n + 1; }
     // the state after reading c in state st, n means a full match
-    int go(int st, const Char &c) const {
+    int transition(int st, const Char &c) const {
         if (st == n) st = link[n];
         while (st != -1 && s[st] != c) st = link[st];
         return st + 1;
@@ -30,7 +30,7 @@ struct KMP {
         assert(n > 0);
         std::vector<int> res;
         for (int i = 0, st = 0; i < std::ssize(t); i++)
-            if ((st = go(st, t[i])) == n) res.push_back(i - n + 1);
+            if ((st = transition(st, t[i])) == n) res.push_back(i - n + 1);
         return res;
     }
 };

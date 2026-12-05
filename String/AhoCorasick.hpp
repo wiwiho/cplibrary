@@ -2,10 +2,10 @@
 
 #include "Trie.hpp"
 
-// full = false: next is the trie, go walks up the links
+// full = false: next is the trie, transition walks up the links
 // full = true: next is the complete automaton, a missing transition goes to 0,
 //     and u is a trie child of v iff par[u] == v
-template<NextTable Next, bool full = false>
+template<TransitionTable Next, bool full = false>
 struct AhoCorasick {
     using Char = typename Next::Char;
     std::vector<Next> next;
@@ -23,7 +23,7 @@ struct AhoCorasick {
     }
 
     int size() const { return std::ssize(next); }
-    int go(int v, const Char &c) const {
+    int transition(int v, const Char &c) const {
         if constexpr (full) {
             int u = next[v].get(c);
             return u == -1 ? 0 : u;
@@ -40,7 +40,7 @@ private:
         for (int i = 0; i < size(); i++) {
             int v = order[i];
             next[v].for_each([&](const Char &c, int u) {
-                link[u] = v == 0 ? 0 : go(link[v], c);
+                link[u] = v == 0 ? 0 : transition(link[v], c);
                 order.push_back(u);
             });
             if constexpr (full) {

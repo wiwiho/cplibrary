@@ -19,7 +19,7 @@ int main() {
     assert(full.link == kmp.link && lazy.link == kmp.link);
     int n = kmp.n;
     for (int i = 0, a = 0, b = 0, c = 0; i < std::ssize(t); i++) {
-        a = full.go(a, t[i]), b = lazy.go(b, t[i]), c = kmp.go(c, t[i]);
+        a = full.transition(a, t[i]), b = lazy.transition(b, t[i]), c = kmp.transition(c, t[i]);
         assert(a == b && a == c);
         if (a == n) std::cout << i - n + 1 << "\n";
     }

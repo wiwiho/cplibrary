@@ -22,8 +22,8 @@ int main() {
         if (t == 2) {
             int v = 0, res = 0;
             for (int b : bits(x)) {
-                int u = trie.go(v, b);
-                if (u == -1 || cnt[u] == 0) u = trie.go(v, b ^ 1), res = res << 1 | 1;
+                int u = trie.transition(v, b);
+                if (u == -1 || cnt[u] == 0) u = trie.transition(v, b ^ 1), res = res << 1 | 1;
                 else res <<= 1;
                 v = u;
             }

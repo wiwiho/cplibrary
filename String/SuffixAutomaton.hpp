@@ -3,7 +3,7 @@
 #include "Trie.hpp"
 
 // generalized suffix automaton, state 0 is the empty string
-template<NextTable Next>
+template<TransitionTable Next>
 struct SuffixAutomaton {
     using Char = typename Next::Char;
     std::vector<Next> next;
@@ -11,7 +11,7 @@ struct SuffixAutomaton {
     SuffixAutomaton(): next(1), link{-1}, len{0} {}
 
     int size() const { return std::ssize(next); }
-    int go(int v, const Char &c) const { return next[v].get(c); }
+    int transition(int v, const Char &c) const { return next[v].get(c); }
 
     // the state of (the longest string of last) + c
     int extend(int last, const Char &c) {
@@ -20,15 +20,15 @@ struct SuffixAutomaton {
             Next t = next[q];
             next.push_back(std::move(t)), link.push_back(link[q]), len.push_back(len[p] + 1);
             link[q] = cl;
-            for (; p != -1 && go(p, c) == q; p = link[p]) next[p].set(c, cl);
+            for (; p != -1 && transition(p, c) == q; p = link[p]) next[p].set(c, cl);
             return cl;
         };
-        if (int q = go(last, c); q != -1) return len[q] == len[last] + 1 ? q : split(last, q);
+        if (int q = transition(last, c); q != -1) return len[q] == len[last] + 1 ? q : split(last, q);
         int cur = size(), p = last;
         next.emplace_back(), link.push_back(0), len.push_back(len[last] + 1);
-        for (; p != -1 && go(p, c) == -1; p = link[p]) next[p].set(c, cur);
+        for (; p != -1 && transition(p, c) == -1; p = link[p]) next[p].set(c, cur);
         if (p != -1) {
-            int q = go(p, c);
+            int q = transition(p, c);
             link[cur] = len[q] == len[p] + 1 ? q : split(p, q);
         }
         return cur;

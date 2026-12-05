@@ -3,7 +3,7 @@
 #include "Automaton.hpp"
 
 // node 0 is the root, and par[v] < v for every other node
-template<NextTable Next>
+template<TransitionTable Next>
 struct Trie {
     using Char = typename Next::Char;
     std::vector<Next> next;
@@ -11,10 +11,10 @@ struct Trie {
     Trie(): next(1), par{-1}, len{0} {}
 
     int size() const { return std::ssize(next); }
-    int go(int v, Char c) const { return next[v].get(c); }
+    int transition(int v, Char c) const { return next[v].get(c); }
     // the child of v by c, created if absent
     int add(int v, Char c) {
-        if (int u = go(v, c); u != -1) return u;
+        if (int u = transition(v, c); u != -1) return u;
         int u = size();
         next[v].set(c, u);
         next.emplace_back(), par.push_back(v), len.push_back(len[v] + 1);
@@ -30,7 +30,7 @@ struct Trie {
     int find(const auto &s) const {
         int v = 0;
         for (auto c : s)
-            if ((v = go(v, c)) == -1) break;
+            if ((v = transition(v, c)) == -1) break;
         return v;
     }
 };
