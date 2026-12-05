@@ -12,7 +12,7 @@ int main() {
     std::string s;
     std::cin >> s;
     SuffixAutomaton<Lower> sam;
-    std::vector<int> pre = sam.insert(s);
+    std::vector<int> pre = sam.build(s);
     std::vector<long long> cnt(sam.size());
     for (int v : pre) cnt[v]++;
     long long ans = 0;

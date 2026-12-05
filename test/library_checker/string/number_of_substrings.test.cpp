@@ -11,7 +11,7 @@ int main() {
     std::string s;
     std::cin >> s;
     SuffixAutomaton<Lower> sam;
-    sam.insert(s);
+    sam.build(s);
     long long ans = 0;
     for (int v = 1; v < sam.size(); v++) ans += sam.len[v] - sam.len[sam.link[v]];
     std::cout << ans << "\n";

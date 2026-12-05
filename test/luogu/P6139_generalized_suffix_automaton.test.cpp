@@ -11,14 +11,13 @@ int main() {
 
     int n;
     std::cin >> n;
-    Trie<Lower> trie;
+    SuffixAutomaton<Lower> sam;
     for (int i = 0; i < n; i++) {
         std::string s;
         std::cin >> s;
-        trie.insert(s);
+        sam.insert(s);
     }
-    SuffixAutomaton<Lower> sam;
-    sam.insert(trie);
+    sam.build();
     long long ans = 0;
     for (int v = 1; v < sam.size(); v++) ans += sam.len[v] - sam.len[sam.link[v]];
     std::cout << ans << "\n" << sam.size() << "\n";
