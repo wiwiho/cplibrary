@@ -87,6 +87,7 @@
 "test/library_checker/tree/vertex_add_subtree_sum.test.cpp": "2026-12-05 23:21:39 +0800",
 "test/luogu/P4897_gomory_hu_tree.test.cpp": "2026-12-05 23:21:39 +0800",
 "test/luogu/P5632_stoer_wagner.test.cpp": "2026-12-05 23:21:39 +0800",
+"test/self_check/dsu.test.cpp": "2026-12-07 23:55:22 +0800",
 "test/self_check/dynamic_bitset.test.cpp": "2026-12-05 22:12:49 +0800",
 "test/self_check/gauss_jordan_floating.test.cpp": "2026-12-05 21:47:55 +0800",
 "test/self_check/linear_sieve.test.cpp": "2026-12-05 21:19:10 +0800",
