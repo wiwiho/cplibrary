@@ -15,8 +15,5 @@ int main() {
     std::cin >> n >> c.r;
     std::vector<C::Pt> pts(n);
     for (auto &p : pts) std::cin >> p.x >> p.y;
-    double ans = 0;
-    for (int i = 0; i < n; i++)
-        ans += triangle_circle_intersection_area(c, pts[i], pts[(i + 1) % n]);
-    std::cout << std::fixed << std::setprecision(10) << ans << '\n';
+    std::cout << std::fixed << std::setprecision(10) << polygon_circle_intersection_area(pts, c) << '\n';
 }

@@ -129,7 +129,17 @@ template<typename F = DefaultFloat<T>>
 friend F triangle_circle_intersection_area(const Circle &c, const Pt &a, const Pt &b);
 ```
 
-The signed area of the intersection of the disk and the triangle $(c.o, a, b)$: positive if $(c.o, a, b)$ is counterclockwise. Summing it over the edges of a polygon gives the area of the intersection of the polygon and the disk.
+The signed area of the intersection of the disk and the triangle $(c.o, a, b)$: positive if $(c.o, a, b)$ is counterclockwise.
+:::
+
+:::function[$O(n)$]{name="polygon_circle_intersection_area"}
+
+```cpp
+template<typename F = DefaultFloat<T>>
+friend F polygon_circle_intersection_area(const std::vector<Pt> &poly, const Circle &c);
+```
+
+The signed area of the intersection of the polygon and the disk: positive if the polygon is counterclockwise. The polygon may be non-convex. It sums `triangle_circle_intersection_area` over the edges.
 :::
 
 :::function[$O(1)$]{name="circle_intersection_area"}
@@ -185,10 +195,7 @@ std::ranges::sort(res);   // (0, -1), (0, 1), (1, 0)
 using C = Circle<int>;
 C c(C::Pt(0, 0), 2);
 std::vector<C::Pt> poly{ {-1, -1}, {3, -1}, {3, 3}, {-1, 3} };
-double s = 0;
-for (int i = 0; i < std::ssize(poly); i++)
-    s += triangle_circle_intersection_area(c, poly[i], poly[(i + 1) % std::ssize(poly)]);
-// s is negative for a clockwise polygon
+double s = polygon_circle_intersection_area(poly, c);   // negative for a clockwise polygon
 ```
 
 ### Example: tangent lines from a point

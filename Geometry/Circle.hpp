@@ -157,6 +157,15 @@ struct Circle {
         return cross(p1, p2) / 2;
     }
 
+    // signed area of the intersection of the polygon and the circle, positive if counterclockwise
+    template<typename F = DefaultFloat<T>>
+    friend F polygon_circle_intersection_area(const std::vector<Pt> &poly, const Circle &c) {
+        F res = 0;
+        for (int i = 0; i < std::ssize(poly); i++)
+            res += triangle_circle_intersection_area<F>(c, poly[i], poly[(i + 1) % std::ssize(poly)]);
+        return res;
+    }
+
     template<typename F = DefaultFloat<T>>
     friend F circle_intersection_area(const Circle &c1, const Circle &c2) {
         int type = count_common_tangents(c1, c2);
