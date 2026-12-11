@@ -18,7 +18,7 @@ int main(){
     std::vector<Pt> pts(n);
     for (int i = 0; i < n; i++) std::cin >> pts[i].x >> pts[i].y;
 
-    auto convex_hull = get_convex_hull_nonstrict(pts);
+    auto convex_hull = get_convex_hull(pts, false);
 
     std::cout << std::ssize(convex_hull) << "\n";
     for (auto id : convex_hull) {
