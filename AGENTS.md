@@ -33,11 +33,11 @@ This is a library for competitive programming. Files are expected to be included
 
 ## Geometry
 
-- Points are `Point<T, eps, MulT>` (`Geometry/Point.hpp`). `T` is the coordinate type, `eps` the tolerance, and `MulT` the type of products such as `dot` and `cross` (e.g. `Point<int, 0, long long>`).
-- Compare with `Pt::sign` and `Pt::cmp` instead of raw comparisons, so that `eps` is respected.
-- Functions that produce non-exact results take a `Ret` template parameter (default `DefaultFloat<T>`). Use `eps_for<Ret, T, eps>` to choose the eps of the returned point type.
+- Points are `Point<T, C>` (`Geometry/Point.hpp`). `T` is the coordinate type and `C` a bound on $|x|, |y|$ (a `Bound`, so `1e9` and `1'000'000'000` are the same). `Line` and `Circle` take the same parameters.
+- Exact results get their type from the bound: `a - b` has bound `Pa + Pb`, `dot` and `cross` return `Fit<T, 2 * Pa * Pb>`. When a function needs more (e.g. a product of two crosses), compute the bound of every intermediate value and use `Fit<T, bound>`; `Fit` fails with a `static_assert` beyond `__int128` unless `GEOMETRY_NO_RANGE_CHECK` is defined. Write a short comment with the derivation when it is not obvious.
+- Compare with `sgn(x)` and `sgn(x, y)` (`Geometry/utils.hpp`) instead of raw comparisons: they use the global tolerance `geo_eps<F>` for floating-point values and are exact otherwise.
+- Functions that produce non-exact results take a floating-point template parameter `F` (default `DefaultFloat<T>`, or `F = void` with `FloatOr<F, T>` for free functions) and return `Point<F>`.
 - Prefer integer coordinates when exact results are not needed.
-- Geometry templates must also work with `Fraction` (`Numeric/Fraction.hpp`) as `T`. It only converts to floating-point types explicitly, so write `Ret(x)` instead of relying on an implicit conversion (e.g. `Ret r(c.r);`, not `Ret r = c.r;`), and convert to `Ret` before calling math functions such as `std::abs`.
 
 ## Tests
 

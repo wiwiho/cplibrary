@@ -5,7 +5,7 @@
 #include "Geometry/Point.hpp"
 #include "Geometry/ConvexHull.hpp"
 
-using Pt = Point<int, 0, long long>;
+using Pt = Point<int>;
 
 void solve() {
 

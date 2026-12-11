@@ -5,7 +5,7 @@
 #include <bits/stdc++.h>
 #include "Geometry/Circle.hpp"
 
-using C = Circle<long long>;
+using C = Circle<int>;
 
 int main() {
     std::ios_base::sync_with_stdio(false);

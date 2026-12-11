@@ -5,7 +5,7 @@
 #include <bits/stdc++.h>
 #include "Geometry/Centers.hpp"
 
-using Pt = Point<long long>;
+using Pt = Point<int>;
 
 int main() {
     std::ios_base::sync_with_stdio(false);

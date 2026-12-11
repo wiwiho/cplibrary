@@ -7,17 +7,18 @@
 
 // whether the intersection of l1 and l2 is on the left of l0
 // l1 and l2 shouldn't be parallel
-template<typename Ln, typename MulT = typename Ln::wide_mul_type>
-bool line_contain(const Ln &l0, const Ln &l1, const Ln &l2, bool strict = true) {
-    return intersection_side<MulT>(l1, l2, l0) >= int(strict);
+template<typename T, Bound C>
+bool line_contain(const Line<T, C> &l0, const Line<T, C> &l1, const Line<T, C> &l2, bool strict = true) {
+    return intersection_side(l1, l2, l0) >= int(strict);
 }
 
 // half-planes are on the left of the lines, arr shouldn't be empty
 // the result must be bounded (add a bounding box if needed), otherwise the output may be wrong
 // fewer than 3 lines in the output means the intersection is empty or has zero area
-// MulT should hold the product of two cross products, i.e. O(C^4) where C includes the bounding box
-template<typename Ln, typename MulT = typename Ln::wide_mul_type>
-std::vector<Ln> half_plane_intersection(std::vector<Ln> arr, bool need_sort = true) {
+// the bound C must include the bounding box, and 64C^4 must fit in __int128
+template<typename T, Bound C>
+std::vector<Line<T, C>> half_plane_intersection(std::vector<Line<T, C>> arr, bool need_sort = true) {
+    using Ln = Line<T, C>;
     if (need_sort) {
         std::ranges::sort(arr, [&](const Ln &a, const Ln &b) {
             if (!same_direction(a, b)) return polar_compare(a.direction(), b.direction());
@@ -26,16 +27,16 @@ std::vector<Ln> half_plane_intersection(std::vector<Ln> arr, bool need_sort = tr
     }
     std::deque<Ln> dq(1, arr[0]);
     auto pop_back = [&](int t, const Ln &p) {
-        while (std::ssize(dq) >= t && !line_contain<Ln, MulT>(p, dq.end()[-2], dq.back()))
+        while (std::ssize(dq) >= t && !line_contain(p, dq.end()[-2], dq.back()))
             dq.pop_back();
     };
     auto pop_front = [&](int t, const Ln &p) {
-        while (std::ssize(dq) >= t && !line_contain<Ln, MulT>(p, dq[0], dq[1]))
+        while (std::ssize(dq) >= t && !line_contain(p, dq[0], dq[1]))
             dq.pop_front();
     };
     for (auto &p : arr)
         if (!same_direction(dq.back(), p))
-            pop_back(2, p), pop_front(2, p), dq.push_back(p);
+            pop_back(2, p), pop_front(2, p), dq.emplace_back(p);
     pop_back(3, dq[0]), pop_front(3, dq.back());
     return std::vector<Ln>(dq.begin(), dq.end());
 }

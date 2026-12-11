@@ -2,123 +2,131 @@
 
 #include "utils.hpp"
 
-template<typename T, T eps = default_eps<T>, typename MulT = T>
+// C: |x|, |y| <= C, which decides the types of exact products (ignored for non-integer T)
+template<typename T, Bound C = default_bound<T>>
 struct Point {
     using value_type = T;
-    using mul_type = MulT;
-    static constexpr T eps_val = eps;
+    static constexpr double bound = C.v;
 
     T x, y;
     Point(): x(0), y(0) {}
     Point(T _x, T _y): x(_x), y(_y) {}
 
-    template<typename U, U _eps, typename _MulT>
-    Point(const Point<U, _eps, _MulT> &other): x(static_cast<T>(other.x)), y(static_cast<T>(other.y)) {}
-
-    static int sign(auto x) { return (x > eps) - (x < -eps); }
-    static int cmp(auto x, auto y) { return sign(x - y); }
+    // implicit only if the bound does not shrink
+    template<typename U, Bound D>
+    explicit(geometry_range_check ? !(D.v <= C.v) : std::floating_point<U> && !std::floating_point<T>)
+    Point(const Point<U, D> &p): x(static_cast<T>(p.x)), y(static_cast<T>(p.y)) {}
 
     friend std::ostream &operator<<(std::ostream &o, const Point &p) {
         return o << '(' << p.x << ',' << p.y << ')';
     }
 
-    friend std::strong_ordering operator<=>(const Point &a, const Point &b) {
-        if (auto res = cmp(a.x, b.x); res != 0)
-            return res <=> 0;
-        return cmp(a.y, b.y) <=> 0;
-    }
-    friend bool operator==(const Point &a, const Point &b) {
-        return cmp(a.x, b.x) == 0 && cmp(a.y, b.y) == 0;
-    }
-
+    // these keep the type, so the bound is not checked
     Point operator-() const { return Point(-x, -y); }
-
-    Point &operator+=(const Point &p) {
-        x += p.x, y += p.y;
-        return *this;
-    }
-    Point &operator-=(const Point &p) {
-        x -= p.x, y -= p.y;
-        return *this;
-    }
-    Point &operator*=(T v) {
-        x *= v, y *= v;
-        return *this;
-    }
-    Point &operator/=(T v) {
-        x /= v, y /= v;
-        return *this;
-    }
-
-    friend Point operator+(const Point &a, const Point &b) { return Point(a) += b; }
-    friend Point operator-(const Point &a, const Point &b) { return Point(a) -= b; }
+    Point &operator+=(const Point &p) { x += p.x, y += p.y; return *this; }
+    Point &operator-=(const Point &p) { x -= p.x, y -= p.y; return *this; }
+    Point &operator*=(T v) { x *= v, y *= v; return *this; }
+    Point &operator/=(T v) { x /= v, y /= v; return *this; }
     friend Point operator*(const Point &p, T v) { return Point(p) *= v; }
     friend Point operator/(const Point &p, T v) { return Point(p) /= v; }
-
-    friend MulT dot(const Point &a, const Point &b) {
-        return MulT(a.x) * MulT(b.x) + MulT(a.y) * MulT(b.y);
-    }
-    friend MulT cross(const Point &a, const Point &b) {
-        return MulT(a.x) * MulT(b.y) - MulT(a.y) * MulT(b.x);
-    }
-    // the one-argument versions are the distance from the origin
-    friend MulT dist2(const Point &p) {
-        return dot(p, p);
-    }
-    friend MulT dist2(const Point &a, const Point &b) {
-        return dist2(a - b);
-    }
-
-    template<typename Ret = DefaultFloat<T>>
-    friend Ret dist(const Point &a) {
-        return std::sqrt(static_cast<Ret>(dist2(a))); 
-    }
-    template<typename Ret = DefaultFloat<T>>
-    friend Ret dist(const Point &a, const Point &b) {
-        return dist<Ret>(a - b); 
-    }
-    template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
-    friend Point<Ret, _eps, _MulT> normal(const Point &a) {
-        return Point<Ret, _eps, _MulT>(a) / dist<Ret>(a);
-    }
-
-    friend MulT area(const Point &a, const Point &b, const Point &c) {
-        return cross(b - a, c - a);
-    }
-    friend int ori(const Point &a, const Point &b, const Point &c) {
-        return sign(area(a, b, c));
-    }
-    friend bool collinear(const Point &a, const Point &b, const Point &c) {
-        return ori(a, b, c) == 0;
-    }
-    friend bool parallel(const Point &a, const Point &b) {
-        return sign(cross(a, b)) == 0;
-    }
-    friend bool same_direction(const Point &a, const Point &b) {
-        return parallel(a, b) && sign(dot(a, b)) > 0;
-    }
-
-    friend Point rotate90(const Point &p) {
-        return Point(-p.y, p.x);
-    }
-    friend Point rotate270(const Point &p) {
-        return rotate90(-p);
-    }
-    template<typename Ret = DefaultFloat<T>, Ret _eps = eps_for<Ret, T, eps>, typename _MulT = Ret>
-    friend Point<Ret, _eps, _MulT> rotate(const Point &p, Ret ang) {
-        return Point<Ret, _eps, _MulT>(Ret(p.x) * std::cos(ang) - Ret(p.y) * std::sin(ang), Ret(p.x) * std::sin(ang) + Ret(p.y) * std::cos(ang));
-    }
-    template<typename Ret = DefaultFloat<T>>
-    friend Ret angle(const Point &p) {
-        return std::atan2(Ret(p.y), Ret(p.x));
-    }
-
-    friend bool _between_angle(const Point &o, const Point &a, const Point &b, const Point &p, int strict) {
-        return ori(o, a, p) >= strict && ori(o, p, b) >= strict;
-    }
-    // whether op located between the counter-clockwise interval of oa and ob
-    friend bool between_angle(const Point &o, const Point &a, const Point &b, const Point &p, int strict) {
-        if (ori(o, a, b) >= 0) return _between_angle(o, a, b, p, strict);
-        return !_between_angle(o, b, a, p, !strict);
-    }
 };
+
+template<typename P>
+inline constexpr bool is_point = false;
+template<typename T, Bound C>
+inline constexpr bool is_point<Point<T, C>> = true;
+template<typename P>
+concept GeoPoint = is_point<P>;
+
+template<GeoPoint P, GeoPoint Q>
+using CommonValue = std::common_type_t<typename P::value_type, typename Q::value_type>;
+
+// the bound of a + b and a - b is the sum of the bounds
+template<GeoPoint P, GeoPoint Q>
+auto operator+(const P &a, const Q &b) {
+    constexpr double B = P::bound + Q::bound;
+    using R = Fit<CommonValue<P, Q>, B>;
+    return Point<R, B>(R(a.x) + R(b.x), R(a.y) + R(b.y));
+}
+template<GeoPoint P, GeoPoint Q>
+auto operator-(const P &a, const Q &b) {
+    constexpr double B = P::bound + Q::bound;
+    using R = Fit<CommonValue<P, Q>, B>;
+    return Point<R, B>(R(a.x) - R(b.x), R(a.y) - R(b.y));
+}
+
+template<GeoPoint P, GeoPoint Q>
+std::strong_ordering operator<=>(const P &a, const Q &b) {
+    if (int s = sgn(a.x, b.x); s != 0) return s <=> 0;
+    return sgn(a.y, b.y) <=> 0;
+}
+template<GeoPoint P, GeoPoint Q>
+bool operator==(const P &a, const Q &b) {
+    return sgn(a.x, b.x) == 0 && sgn(a.y, b.y) == 0;
+}
+
+template<GeoPoint P, GeoPoint Q>
+auto dot(const P &a, const Q &b) {
+    using R = Fit<CommonValue<P, Q>, 2 * P::bound * Q::bound>;
+    return R(a.x) * R(b.x) + R(a.y) * R(b.y);
+}
+template<GeoPoint P, GeoPoint Q>
+auto cross(const P &a, const Q &b) {
+    using R = Fit<CommonValue<P, Q>, 2 * P::bound * Q::bound>;
+    return R(a.x) * R(b.y) - R(a.y) * R(b.x);
+}
+// (a - o) and (b - o)
+template<GeoPoint P>
+auto dot(const P &o, const P &a, const P &b) { return dot(a - o, b - o); }
+template<GeoPoint P>
+auto cross(const P &o, const P &a, const P &b) { return cross(a - o, b - o); }
+
+template<GeoPoint P>
+auto dist2(const P &p) { return dot(p, p); }
+template<GeoPoint P, GeoPoint Q>
+auto dist2(const P &a, const Q &b) { return dist2(a - b); }
+template<typename F = void, GeoPoint P>
+auto dist(const P &p) {
+    using R = FloatOr<F, typename P::value_type>;
+    return std::sqrt(R(dist2(p)));
+}
+template<typename F = void, GeoPoint P, GeoPoint Q>
+auto dist(const P &a, const Q &b) { return dist<F>(a - b); }
+
+template<GeoPoint P>
+int ori(const P &a, const P &b, const P &c) { return sgn(cross(a, b, c)); }
+template<GeoPoint P>
+bool collinear(const P &a, const P &b, const P &c) { return ori(a, b, c) == 0; }
+template<GeoPoint P, GeoPoint Q>
+bool parallel(const P &a, const Q &b) { return sgn(cross(a, b)) == 0; }
+template<GeoPoint P, GeoPoint Q>
+bool same_direction(const P &a, const Q &b) { return parallel(a, b) && sgn(dot(a, b)) > 0; }
+
+template<GeoPoint P>
+P rotate90(const P &p) { return P(-p.y, p.x); }
+template<GeoPoint P>
+P rotate270(const P &p) { return P(p.y, -p.x); }
+
+template<typename F = void, GeoPoint P>
+auto normal(const P &p) {
+    using R = FloatOr<F, typename P::value_type>;
+    return Point<R>(p) / dist<R>(p);
+}
+template<std::floating_point F, GeoPoint P>
+Point<F> rotate(const P &p, F ang) {
+    F x(p.x), y(p.y), c = std::cos(ang), s = std::sin(ang);
+    return Point<F>(x * c - y * s, x * s + y * c);
+}
+template<typename F = void, GeoPoint P>
+auto angle(const P &p) {
+    using R = FloatOr<F, typename P::value_type>;
+    return std::atan2(R(p.y), R(p.x));
+}
+
+// whether o -> p is in the angle swept counterclockwise from o -> a to o -> b
+template<GeoPoint P>
+bool between_angle(const P &o, const P &a, const P &b, const P &p, bool strict) {
+    auto in = [&](const P &u, const P &v, int s) { return ori(o, u, p) >= s && ori(o, p, v) >= s; };
+    if (ori(o, a, b) >= 0) return in(a, b, strict);
+    return !in(b, a, !strict);
+}

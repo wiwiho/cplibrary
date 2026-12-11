@@ -5,7 +5,7 @@
 #include <bits/stdc++.h>
 #include "Geometry/Centers.hpp"
 
-using Pt = Point<long long>;
+using Pt = Point<int>;
 
 int main() {
     std::ios_base::sync_with_stdio(false);
@@ -13,5 +13,5 @@ int main() {
     Pt a, b, c;
     std::cin >> a.x >> a.y >> b.x >> b.y >> c.x >> c.y;
     auto o = circumcenter(a, b, c);
-    std::cout << std::fixed << std::setprecision(10) << o.x << ' ' << o.y << ' ' << dist(o, decltype(o)(a)) << '\n';
+    std::cout << std::fixed << std::setprecision(10) << o.x << ' ' << o.y << ' ' << dist(o, a) << '\n';
 }
