@@ -7,9 +7,9 @@
 
 // whether the intersection of l1 and l2 is on the left of l0
 // l1 and l2 shouldn't be parallel
-template<typename T, Bound C>
-bool line_contain(const Line<T, C> &l0, const Line<T, C> &l1, const Line<T, C> &l2, bool strict = true) {
-    return intersection_side(l1, l2, l0) >= int(strict);
+template<typename F = void, GeoLine L0, GeoLine L1, GeoLine L2>
+bool line_contain(const L0 &l0, const L1 &l1, const L2 &l2, bool strict = true) {
+    return intersection_side<F>(l1, l2, l0) >= int(strict);
 }
 
 // half-planes are on the left of the lines, arr shouldn't be empty

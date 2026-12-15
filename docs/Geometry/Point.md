@@ -16,7 +16,7 @@ The bound `C` promises $|x|, |y| \le C$, and decides the types of exact results:
 
 For non-integer `T` the bound is infinite and nothing is checked or widened. All comparisons go through [sgn](utils.hpp), so floating-point coordinates are compared with the tolerance `geo_eps`.
 
-Most operations are free function templates that accept points with different `T` and `C`, e.g. `cross(a, b)` for a `Point<int>` and a `Point<long long>`.
+The operations are free function templates that accept points with different `T` and `C`, e.g. `cross(a, b, c)` for a `Point<int>`, a `Point<long long, 1e6>` and a `Point<double>`: they compute in the common type, with the bounds widened as needed. So do the functions of the other geometry headers.
 
 - `typename T`: the coordinate type, e.g. `int`, `long long` or `double`.
 - `Bound C`: the bound of $|x|$ and $|y|$. Defaults to [default_bound](utils.hpp)`<T>`: $10^9$ for `int`, $10^{18}$ for `long long`, infinity for floating-point types.
@@ -87,8 +87,8 @@ Lexicographic by `(x, y)`, with `sgn`.
 ```cpp
 template<GeoPoint P, GeoPoint Q> auto dot(const P &a, const Q &b);    // Fit<common type, 2 * Ca * Cb>
 template<GeoPoint P, GeoPoint Q> auto cross(const P &a, const Q &b);
-template<GeoPoint P> auto dot(const P &o, const P &a, const P &b);    // dot(a - o, b - o)
-template<GeoPoint P> auto cross(const P &o, const P &a, const P &b);  // cross(a - o, b - o)
+template<GeoPoint O, GeoPoint P, GeoPoint Q> auto dot(const O &o, const P &a, const Q &b);    // dot(a - o, b - o)
+template<GeoPoint O, GeoPoint P, GeoPoint Q> auto cross(const O &o, const P &a, const Q &b);  // cross(a - o, b - o)
 ```
 
 $a_x b_x + a_y b_y$ and $a_x b_y - a_y b_x$. `cross(a, b) > 0` iff `b` is counterclockwise from `a`. `cross(o, a, b)` is twice the signed area of the triangle $(o, a, b)$, positive if it is counterclockwise.
@@ -109,8 +109,8 @@ Squared distances are exact; `dist` takes the square root in [FloatOr](utils.hpp
 :::function[$O(1)$]{name="ori, collinear" pattern="int ori"}
 
 ```cpp
-template<GeoPoint P> int ori(const P &a, const P &b, const P &c);   // sgn(cross(a, b, c))
-template<GeoPoint P> bool collinear(const P &a, const P &b, const P &c);
+template<GeoPoint P, GeoPoint Q, GeoPoint R> int ori(const P &a, const Q &b, const R &c);   // sgn(cross(a, b, c))
+template<GeoPoint P, GeoPoint Q, GeoPoint R> bool collinear(const P &a, const Q &b, const R &c);
 ```
 
 `ori` is `1` if `c` is on the left of $a \to b$, `-1` on the right and `0` if collinear.
@@ -160,8 +160,8 @@ auto angle(const P &p);   // FloatOr<F, T>
 :::function[$O(1)$]{name="between_angle"}
 
 ```cpp
-template<GeoPoint P>
-bool between_angle(const P &o, const P &a, const P &b, const P &p, bool strict);
+template<GeoPoint O, GeoPoint A, GeoPoint B, GeoPoint P>
+bool between_angle(const O &o, const A &a, const B &b, const P &p, bool strict);
 ```
 
 Whether the ray $o \to p$ lies in the angle swept counterclockwise from $o \to a$ to $o \to b$. The angle may be larger than $\pi$. If $o \to a$ and $o \to b$ point the same way, the angle is $0$, not $2\pi$.
@@ -178,7 +178,7 @@ template<typename P>
 concept GeoPoint = is_point<P>;   // P is some Point<T, C>
 ```
 
-The points accepted by the free functions. `CommonValue<P, Q>` is the common type of their coordinate types.
+The points accepted by the free functions.
 :::
 
 ## Examples

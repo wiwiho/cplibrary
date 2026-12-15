@@ -12,7 +12,7 @@ template<typename T, Bound C = default_bound<T>>
 struct Circle;
 ```
 
-Most operations are friend functions found by argument-dependent lookup. Exact relations (`count_common_tangents`, `point_to_circle`, `seg_circle_intersect`, ...) compare squared distances in `Sq`; functions that return new points compute in a floating-point type `F`.
+Exact relations (`count_common_tangents`, `point_to_circle`, `seg_circle_intersect`, ...) compare squared distances in `Sq`; functions that return new points compute in a floating-point type `F`. As in [Line](Line.hpp), the functions are free function templates whose arguments may have different types: points of any type, and several circles or lines converted by [as_common](utils.hpp)`<F>` first, e.g. `count_common_tangents<double>(c1, c2)`.
 
 - `typename T`, `Bound C`: as in [Point](Point.hpp). `C` bounds the coordinates of the center and the radius.
 - `Pt o`: the center.
@@ -40,7 +40,8 @@ The converting constructor is implicit under the same rule as that of [Point](Po
 :::function[$O(1)$]{name="count_common_tangents"}
 
 ```cpp
-friend int count_common_tangents(const Circle &c1, const Circle &c2);
+template<typename F = void, GeoCircle C1, GeoCircle C2>
+int count_common_tangents(const C1 &c1, const C2 &c2);
 ```
 
 The relation of two circles, as the number of common tangent lines:
@@ -52,7 +53,8 @@ The relation of two circles, as the number of common tangent lines:
 :::function[$O(1)$]{name="circle_in_circle"}
 
 ```cpp
-friend bool circle_in_circle(const Circle &c1, const Circle &c2);
+template<typename F = void, GeoCircle C1, GeoCircle C2>
+bool circle_in_circle(const C1 &c1, const C2 &c2);
 ```
 
 Whether the disk `c1` is inside the disk `c2`, touching allowed. Identical circles are allowed and give `true`.
@@ -61,7 +63,8 @@ Whether the disk `c1` is inside the disk `c2`, touching allowed. Identical circl
 :::function[$O(1)$]{name="point_to_circle"}
 
 ```cpp
-friend int point_to_circle(const Pt &p, const Circle &c);
+template<typename F = void, GeoPoint P, GeoCircle C>
+int point_to_circle(const P &p, const C &c);
 ```
 
 `-1` if `p` is inside `c`, `0` on it, `1` outside.
@@ -70,8 +73,8 @@ friend int point_to_circle(const Pt &p, const Circle &c);
 :::function[$O(1)$]{name="circle_line_intersection"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend std::vector<Point<F>> circle_line_intersection(const Circle &c, const Ln &l);
+template<typename F = void, GeoCircle C, GeoLine L>
+auto circle_line_intersection(const C &c, const L &l);   // std::vector<Point<F>>
 ```
 
 The intersections of the circle and the (infinite) line, ordered in the direction $l.a \to l.b$. Empty if they do not meet; two equal points if the line is tangent.
@@ -80,7 +83,8 @@ The intersections of the circle and the (infinite) line, ordered in the directio
 :::function[$O(1)$]{name="seg_circle_intersect"}
 
 ```cpp
-friend bool seg_circle_intersect(const Ln &l, const Circle &c);
+template<typename F = void, GeoLine L, GeoCircle C>
+bool seg_circle_intersect(const L &l, const C &c);
 ```
 
 Whether the segment meets the circle itself (the boundary, not the disk). A segment strictly inside the circle does not. Exact; for integer coordinates it needs $64C^4$ in `__int128`, i.e. $C \le 1.27 \cdot 10^9$.
@@ -89,8 +93,8 @@ Whether the segment meets the circle itself (the boundary, not the disk). A segm
 :::function[$O(1)$]{name="circle_intersection"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend std::vector<Point<F>> circle_intersection(const Circle &c1, const Circle &c2);
+template<typename F = void, GeoCircle C1, GeoCircle C2>
+auto circle_intersection(const C1 &c1, const C2 &c2);   // std::vector<Point<F>>
 ```
 
 The intersections of the two circles: the first on the right of $c_1.o \to c_2.o$, the second on the left. Empty if they do not meet; two equal points if they are tangent.
@@ -99,8 +103,8 @@ The intersections of the two circles: the first on the right of $c_1.o \to c_2.o
 :::function[$O(1)$]{name="point_circle_tangent"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend std::vector<Point<F>> point_circle_tangent(const Pt &p, const Circle &c);
+template<typename F = void, GeoPoint P, GeoCircle C>
+auto point_circle_tangent(const P &p, const C &c);   // std::vector<Point<F>>
 ```
 
 The tangent points of the tangent lines from `p`: the first on the right of $c.o \to p$, the second on the left. Empty if `p` is on or inside the circle.
@@ -109,10 +113,10 @@ The tangent points of the tangent lines from `p`: the first on the right of $c.o
 :::function[$O(1)$]{name="external_tangent, internal_tangent"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend std::vector<Line<F>> external_tangent(const Circle &c1, const Circle &c2);
-template<typename F = DefaultFloat<T>>
-friend std::vector<Line<F>> internal_tangent(const Circle &c1, const Circle &c2);
+template<typename F = void, GeoCircle C1, GeoCircle C2>
+auto external_tangent(const C1 &c1, const C2 &c2);   // std::vector<Line<F>>
+template<typename F = void, GeoCircle C1, GeoCircle C2>
+auto internal_tangent(const C1 &c1, const C2 &c2);
 ```
 
 The common tangents that do not cross the segment $c_1.o\,c_2.o$ (external) or do (internal). Each line goes from its tangent point on `c1` (`a`) to its tangent point on `c2` (`b`). The order of the two lines is unspecified.
@@ -125,8 +129,8 @@ The common tangents that do not cross the segment $c_1.o\,c_2.o$ (external) or d
 :::function[$O(1)$]{name="triangle_circle_intersection_area"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend F triangle_circle_intersection_area(const Circle &c, const Pt &a, const Pt &b);
+template<typename F = void, GeoCircle C, GeoPoint A, GeoPoint B>
+auto triangle_circle_intersection_area(const C &c, const A &a, const B &b);   // F
 ```
 
 The signed area of the intersection of the disk and the triangle $(c.o, a, b)$: positive if $(c.o, a, b)$ is counterclockwise.
@@ -135,8 +139,8 @@ The signed area of the intersection of the disk and the triangle $(c.o, a, b)$: 
 :::function[$O(n)$]{name="polygon_circle_intersection_area"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend F polygon_circle_intersection_area(const std::vector<Pt> &poly, const Circle &c);
+template<typename F = void, typename T, Bound B, GeoCircle C>
+auto polygon_circle_intersection_area(const std::vector<Point<T, B>> &poly, const C &c);   // F
 ```
 
 The signed area of the intersection of the polygon and the disk: positive if the polygon is counterclockwise. The polygon may be non-convex. It sums `triangle_circle_intersection_area` over the edges.
@@ -145,14 +149,23 @@ The signed area of the intersection of the polygon and the disk: positive if the
 :::function[$O(1)$]{name="circle_intersection_area"}
 
 ```cpp
-template<typename F = DefaultFloat<T>>
-friend F circle_intersection_area(const Circle &c1, const Circle &c2);
+template<typename F = void, GeoCircle C1, GeoCircle C2>
+auto circle_intersection_area(const C1 &c1, const C2 &c2);   // F
 ```
 
 The area of the intersection of the two disks.
 :::
 
 ::::
+
+:::concept{name="GeoCircle"}
+
+```cpp
+template<typename O>
+concept GeoCircle = is_circle<O>;   // O is some Circle<T, C>
+```
+
+:::
 
 :::struct{name="CircleType<Pt>" pattern="struct CircleType<Point"}
 

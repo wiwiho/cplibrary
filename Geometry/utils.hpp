@@ -65,6 +65,30 @@ inline constexpr double default_bound = !ExactInt<T> ? std::numeric_limits<doubl
                                       : std::same_as<T, long long> ? 1e18
                                       : double(std::numeric_limits<std::conditional_t<sizeof(T) <= 8, T, long long>>::max());
 
+// the common value type of geometric objects (points, lines, circles)
+template<typename... Os>
+using CommonValue = std::common_type_t<typename Os::value_type...>;
+
+// X<T, C> with another value type and bound
+template<typename O, typename V, double B>
+struct Rebind;
+template<template<typename, Bound> typename X, typename T, Bound C, typename V, double B>
+struct Rebind<X<T, C>, V, B> {
+    using type = X<V, B>;
+};
+
+// the objects converted to one type: F with its default bound if given, otherwise the common value
+// type and the largest bound, which needs no range check
+template<typename F = void, typename... Os>
+auto as_common(const Os &...os) {
+    if constexpr (std::is_void_v<F>) {
+        constexpr double B = std::max({Os::bound...});
+        return std::tuple<typename Rebind<Os, CommonValue<Os...>, B>::type...>(os...);
+    } else {
+        return std::tuple<typename Rebind<Os, F, default_bound<F>>::type...>(os...);
+    }
+}
+
 // exact num / den with den > 0, |num| <= N, den <= D, for squared distances of integer points
 template<typename T, double N, double D>
 struct Ratio {

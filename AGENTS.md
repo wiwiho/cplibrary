@@ -35,8 +35,9 @@ This is a library for competitive programming. Files are expected to be included
 
 - Points are `Point<T, C>` (`Geometry/Point.hpp`). `T` is the coordinate type and `C` a bound on $|x|, |y|$ (a `Bound`, so `1e9` and `1'000'000'000` are the same). `Line` and `Circle` take the same parameters.
 - Exact results get their type from the bound: `a - b` has bound `Pa + Pb`, `dot` and `cross` return `Fit<T, 2 * Pa * Pb>`. When a function needs more (e.g. a product of two crosses), compute the bound of every intermediate value and use `Fit<T, bound>`; `Fit` fails with a `static_assert` beyond `__int128` unless `GEOMETRY_NO_RANGE_CHECK` is defined. Write a short comment with the derivation when it is not obvious.
+- Functions are free function templates whose arguments may have different types. Take each point as its own `GeoPoint` parameter (operations on mixed points widen the type and bound by themselves). Take lines and circles as `GeoLine` / `GeoCircle` parameters, and when there are several of them, or the analysis of a bound needs one `C`, start with `auto [x, y] = as_common<F>(...)` and a leading `typename F = void` parameter, so that `f<double>(...)` computes in `double`. Functions with a non-exact result use `F` as the floating-point type of the result instead.
 - Compare with `sgn(x)` and `sgn(x, y)` (`Geometry/utils.hpp`) instead of raw comparisons: they use the global tolerance `geo_eps<F>` for floating-point values and are exact otherwise.
-- Functions that produce non-exact results take a floating-point template parameter `F` (default `DefaultFloat<T>`, or `F = void` with `FloatOr<F, T>` for free functions) and return `Point<F>`.
+- Functions that produce non-exact results take a floating-point template parameter `F = void` and use `FloatOr<F, CommonValue<...>>`, e.g. returning `Point<R>`.
 - Prefer integer coordinates when exact results are not needed.
 
 ## Tests

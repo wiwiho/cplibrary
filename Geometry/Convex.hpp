@@ -8,8 +8,8 @@
 // Convex polygons are counterclockwise without collinear points, as get_convex_hull returns them.
 
 // -1: inside, 0: on the boundary, 1: outside; poly must not be empty
-template<typename T, Bound C>
-int point_to_convex(const Point<T, C> &p, const std::vector<Point<T, C>> &poly) {
+template<GeoPoint P, typename T, Bound C>
+int point_to_convex(const P &p, const std::vector<Point<T, C>> &poly) {
     using L = Line<T, C>;
     int n = std::ssize(poly);
     if (n < 3) return point_on_seg(p, L(poly[0], poly.back())) ? 0 : 1;
@@ -36,8 +36,8 @@ int convex_extreme(const std::vector<Point<T, C>> &poly, const P &dir) {
 
 // the vertices touched by the two tangents from p, which must be strictly outside:
 // poly is on the left of p -> poly[first] and on the right of p -> poly[second]
-template<typename T, Bound C>
-std::pair<int, int> convex_tangents(const Point<T, C> &p, const std::vector<Point<T, C>> &poly) {
+template<GeoPoint P, typename T, Bound C>
+std::pair<int, int> convex_tangents(const P &p, const std::vector<Point<T, C>> &poly) {
     auto find = [&](int s) {
         return cyclic_bitonic_search(std::ssize(poly), [&](int a, int b) { return ori(p, poly[a], poly[b]) == s; });
     };
@@ -48,8 +48,8 @@ std::pair<int, int> convex_tangents(const Point<T, C> &p, const std::vector<Poin
 // (i, j): crosses edges (i, i + 1) and (j, j + 1) in the order of l.a -> l.b,
 // where crossing at vertex i counts as edge (i, i + 1)
 // the part of poly on the left of l is the vertices j + 1, ..., i
-template<typename T, Bound C>
-std::pair<int, int> line_convex_intersection(const Line<T, C> &l, const std::vector<Point<T, C>> &poly) {
+template<GeoLine L, typename T, Bound C>
+std::pair<int, int> line_convex_intersection(const L &l, const std::vector<Point<T, C>> &poly) {
     int n = std::ssize(poly);
     auto d = l.direction();
     // -1: left of l, 1: right of l

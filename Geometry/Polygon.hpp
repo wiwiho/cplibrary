@@ -19,8 +19,8 @@ auto twice_area(const std::vector<Point<T, C>> &poly) {
 }
 
 // -1: inside, 0: on the boundary, 1: outside; the polygon may be in either order
-template<typename T, Bound C>
-int point_to_polygon(const Point<T, C> &p, const std::vector<Point<T, C>> &poly) {
+template<GeoPoint P, typename T, Bound C>
+int point_to_polygon(const P &p, const std::vector<Point<T, C>> &poly) {
     int n = std::ssize(poly);
     bool in = false;
     for (int i = 0; i < n; i++) {

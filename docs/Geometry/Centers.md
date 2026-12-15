@@ -8,8 +8,8 @@ The incenter, circumcenter and orthocenter of a triangle, and an exact test of w
 :::function[$O(1)$]{name="incenter"}
 
 ```cpp
-template<typename F = void, GeoPoint P>
-auto incenter(const P &a, const P &b, const P &c);   // Point<FloatOr<F, T>>
+template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C>
+auto incenter(const A &a, const B &b, const C &c);   // Point<FloatOr<F, T>>
 ```
 
 The center of the inscribed circle. Its radius is $2S / (|ab| + |bc| + |ca|)$, where $2S$ is `std::abs(cross(a, b, c))`.
@@ -20,8 +20,8 @@ The center of the inscribed circle. Its radius is $2S / (|ab| + |bc| + |ca|)$, w
 :::function[$O(1)$]{name="circumcenter"}
 
 ```cpp
-template<typename F = void, GeoPoint P>
-auto circumcenter(const P &a, const P &b, const P &c);   // Point<FloatOr<F, T>>
+template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C>
+auto circumcenter(const A &a, const B &b, const C &c);   // Point<FloatOr<F, T>>
 ```
 
 The center of the circumscribed circle; its radius is `dist(o, a)`. The points must not be collinear. The squared lengths and the cross product are computed exactly before the division.
@@ -30,8 +30,8 @@ The center of the circumscribed circle; its radius is `dist(o, a)`. The points m
 :::function[$O(1)$]{name="orthocenter"}
 
 ```cpp
-template<typename F = void, GeoPoint P>
-auto orthocenter(const P &a, const P &b, const P &c);   // Point<FloatOr<F, T>>
+template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C>
+auto orthocenter(const A &a, const B &b, const C &c);   // Point<FloatOr<F, T>>
 ```
 
 The intersection of the altitudes, computed as $a + b + c - 2O$ with the circumcenter $O$. The points must not be collinear.
@@ -40,15 +40,15 @@ The intersection of the altitudes, computed as $a + b + c - 2O$ with the circumc
 :::function[$O(1)$]{name="point_in_circumcircle"}
 
 ```cpp
-template<GeoPoint P>
-int point_in_circumcircle(const P &a, const P &b, const P &c, const P &q);
+template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C, GeoPoint Q>
+int point_in_circumcircle(const A &a, const B &b, const C &c, const Q &q);
 ```
 
 Whether `q` is inside the circumcircle of `a`, `b`, `c`: `-1` inside, `0` on, `1` outside. Exact for integer coordinates.
 
 - `a`, `b`, `c`: must be in counterclockwise order; clockwise order flips the sign.
 
-The determinant is at most $16C^4$, but its intermediate sums reach $128C^4$, so it needs $C \le 2^{30} \approx 1.07 \cdot 10^9$ for integer coordinates: `Point<int>` works, `Point<long long>` needs a smaller bound than its default.
+The determinant is at most $16C^4$, but its intermediate sums reach $128C^4$, so it needs $C \le 2^{30} \approx 1.07 \cdot 10^9$ for integer coordinates: `Point<int>` works, `Point<long long>` needs a smaller bound than its default. The points are converted by [as_common](utils.hpp)`<F>` first, so `point_in_circumcircle<double>(a, b, c, q)` computes in floating point instead.
 :::
 
 ## Examples

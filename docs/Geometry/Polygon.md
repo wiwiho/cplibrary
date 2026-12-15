@@ -20,11 +20,11 @@ The type holds $8C^2$, the most for a simple polygon in the box $[-C, C]^2$. Par
 :::function[$O(n)$]{name="point_to_polygon"}
 
 ```cpp
-template<typename T, Bound C>
-int point_to_polygon(const Point<T, C> &p, const std::vector<Point<T, C>> &poly);
+template<GeoPoint P, typename T, Bound C>
+int point_to_polygon(const P &p, const std::vector<Point<T, C>> &poly);
 ```
 
-`-1` if `p` is strictly inside, `0` on the boundary, `1` outside, like `point_to_circle` of [Circle](Circle.hpp). The vertices may be in either order. For self-intersecting polygons, "inside" follows the even-odd rule. Exact for integer coordinates.
+`-1` if `p` is strictly inside, `0` on the boundary, `1` outside, like `point_to_circle` of [Circle](Circle.hpp). The vertices may be in either order. For self-intersecting polygons, "inside" follows the even-odd rule. Exact for integer coordinates. `p` may be of another type than the vertices, e.g. a `Point<double>`.
 :::
 
 :::function[$O(N^2 \log N)$]{name="polygon_union_area"}

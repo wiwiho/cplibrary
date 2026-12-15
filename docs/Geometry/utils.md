@@ -100,6 +100,34 @@ inline constexpr double default_bound;
 The bound of `Point<T>` when none is given: $10^9$ for `int`, $10^{18}$ for `long long`, the maximum of the type for other integer types, and infinity for non-integer types.
 :::
 
+:::type{name="CommonValue<Os...>" pattern="using CommonValue"}
+
+```cpp
+template<typename... Os>
+using CommonValue = std::common_type_t<typename Os::value_type...>;
+```
+
+The common coordinate type of points, lines or circles, e.g. `double` for a `Point<int>` and a `Line<double>`.
+:::
+
+:::function[$O(1)$]{name="as_common"}
+
+```cpp
+template<typename F = void, typename... Os>
+auto as_common(const Os &...os);   // std::tuple<...>
+```
+
+The objects (points, lines, circles) converted to one value type and bound, as a tuple: to `CommonValue<Os...>` and the largest bound if `F` is `void`, otherwise to `F` and `default_bound<F>`. Since no bound shrinks without `F`, no range check is needed. Each object keeps its kind, e.g. `as_common(Point<int>(), Line<double>())` is a `std::tuple<Point<double>, Line<double>>`.
+
+The functions on several lines or circles call it first, so that they can take arguments of different types, and `F` forces the type, e.g. `seg_intersect<double>(l1, l2)`. Use it the same way in your own functions:
+
+```cpp
+auto [a, b] = as_common<F>(x, y);
+```
+
+`Rebind<X<T, C>, V, B>::type` is `X<V, B>`, the type it converts to.
+:::
+
 ::::struct{name="Ratio<T, N, D>" pattern="struct Ratio"}
 
 ```cpp

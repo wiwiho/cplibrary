@@ -5,13 +5,13 @@ documentation_of: ../../Geometry/Convex.hpp
 
 Queries on a convex polygon in $O(\log n)$: point containment, extreme vertices, tangents from a point and intersection with a line, and the Minkowski sum of two convex polygons. The queries use [cyclic_bitonic_search](Misc/CyclicBitonicSearch.hpp).
 
-A convex polygon is a `std::vector<Point<T, C>>` in counterclockwise order without collinear vertices, as [get_convex_hull](ConvexHull.hpp) returns it: `get_convex_hull(pts) | index_into(pts) | to_vector` with [Views](Misc/Views.hpp).
+A convex polygon is a `std::vector<Point<T, C>>` in counterclockwise order without collinear vertices, as [get_convex_hull](ConvexHull.hpp) returns it: `get_convex_hull(pts) | index_into(pts) | to_vector` with [Views](Misc/Views.hpp). Query points, directions and lines may be of other types than the vertices.
 
 :::function[$O(\log n)$]{name="point_to_convex"}
 
 ```cpp
-template<typename T, Bound C>
-int point_to_convex(const Point<T, C> &p, const std::vector<Point<T, C>> &poly);
+template<GeoPoint P, typename T, Bound C>
+int point_to_convex(const P &p, const std::vector<Point<T, C>> &poly);
 ```
 
 `-1` if `p` is strictly inside, `0` on the boundary, `1` outside, like [point_to_polygon](Polygon.hpp). `poly` must not be empty; with one or two vertices it is a point or a segment.
@@ -30,8 +30,8 @@ The index of a vertex with the largest `dot(dir, poly[i])`, i.e. the farthest in
 :::function[$O(\log n)$]{name="convex_tangents"}
 
 ```cpp
-template<typename T, Bound C>
-std::pair<int, int> convex_tangents(const Point<T, C> &p, const std::vector<Point<T, C>> &poly);
+template<GeoPoint P, typename T, Bound C>
+std::pair<int, int> convex_tangents(const P &p, const std::vector<Point<T, C>> &poly);
 ```
 
 The vertices touched by the two tangent lines from `p`, as a pair `(i, j)`: `poly` is on the left of $p \to poly_i$ and on the right of $p \to poly_j$ (touching allowed). `p` must be strictly outside, and `poly` must have at least two vertices. If a tangent goes along an edge, either end of the edge.
@@ -40,8 +40,8 @@ The vertices touched by the two tangent lines from `p`, as a pair `(i, j)`: `pol
 :::function[$O(\log n)$]{name="line_convex_intersection"}
 
 ```cpp
-template<typename T, Bound C>
-std::pair<int, int> line_convex_intersection(const Line<T, C> &l, const std::vector<Point<T, C>> &poly);
+template<GeoLine L, typename T, Bound C>
+std::pair<int, int> line_convex_intersection(const L &l, const std::vector<Point<T, C>> &poly);
 ```
 
 How the line `l` meets `poly`, which must have at least three vertices:

@@ -28,11 +28,11 @@ It also works with floating-point coordinates, with the tolerance `geo_eps`.
 :::function[$O(1)$]{name="line_contain"}
 
 ```cpp
-template<typename T, Bound C>
-bool line_contain(const Line<T, C> &l0, const Line<T, C> &l1, const Line<T, C> &l2, bool strict = true);
+template<typename F = void, GeoLine L0, GeoLine L1, GeoLine L2>
+bool line_contain(const L0 &l0, const L1 &l1, const L2 &l2, bool strict = true);
 ```
 
-Whether the intersection of `l1` and `l2` is on the left of `l0`, strictly if `strict`. `l1` and `l2` must not be parallel. See `intersection_side` in [Line](Line.hpp).
+Whether the intersection of `l1` and `l2` is on the left of `l0`, strictly if `strict`. `l1` and `l2` must not be parallel. See `intersection_side` in [Line](Line.hpp), including `F` and the conversion of the lines.
 :::
 
 ## Examples

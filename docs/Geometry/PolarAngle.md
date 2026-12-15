@@ -8,8 +8,8 @@ Exact comparison of vectors by polar angle, for sorting points around a center w
 :::function[$O(1)$]{name="half_plane"}
 
 ```cpp
-template<GeoPoint P>
-int half_plane(const P &a, const P &base = P(1, 0));
+template<GeoPoint P, GeoPoint Base = P>
+int half_plane(const P &a, const Base &base = Base(1, 0));
 ```
 
 `0` if the angle from `base` counterclockwise to `a` is in $[0, \pi)$, `1` if it is in $[\pi, 2\pi)$. The zero vector gives `0`.
@@ -18,13 +18,12 @@ int half_plane(const P &a, const P &base = P(1, 0));
 :::function[$O(1)$]{name="polar_compare"}
 
 ```cpp
-template<GeoPoint P>
-bool polar_compare(const P &a, const P &b, const P &base = P(1, 0));
+template<GeoPoint P, GeoPoint Q, GeoPoint Base = P>
+bool polar_compare(const P &a, const Q &b, const Base &base = Base(1, 0));
 ```
 
 Whether `a` comes before `b` when vectors are ordered by the angle from `base`, counterclockwise in $[0, 2\pi)$. Vectors in the same direction are ordered by length, and the zero vector comes first. It is a strict weak order, so it can be passed to `std::ranges::sort`. Exact for integer coordinates.
 
-- `a`, `b`, `base`: of the same point type; for differences of points such as `p - o`, that is the type of the difference.
 
 - `base`: the direction of angle $0$; must not be zero.
 :::

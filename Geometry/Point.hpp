@@ -38,8 +38,6 @@ inline constexpr bool is_point<Point<T, C>> = true;
 template<typename P>
 concept GeoPoint = is_point<P>;
 
-template<GeoPoint P, GeoPoint Q>
-using CommonValue = std::common_type_t<typename P::value_type, typename Q::value_type>;
 
 // the bound of a + b and a - b is the sum of the bounds
 template<GeoPoint P, GeoPoint Q>
@@ -76,10 +74,10 @@ auto cross(const P &a, const Q &b) {
     return R(a.x) * R(b.y) - R(a.y) * R(b.x);
 }
 // (a - o) and (b - o)
-template<GeoPoint P>
-auto dot(const P &o, const P &a, const P &b) { return dot(a - o, b - o); }
-template<GeoPoint P>
-auto cross(const P &o, const P &a, const P &b) { return cross(a - o, b - o); }
+template<GeoPoint O, GeoPoint P, GeoPoint Q>
+auto dot(const O &o, const P &a, const Q &b) { return dot(a - o, b - o); }
+template<GeoPoint O, GeoPoint P, GeoPoint Q>
+auto cross(const O &o, const P &a, const Q &b) { return cross(a - o, b - o); }
 
 template<GeoPoint P>
 auto dist2(const P &p) { return dot(p, p); }
@@ -93,10 +91,10 @@ auto dist(const P &p) {
 template<typename F = void, GeoPoint P, GeoPoint Q>
 auto dist(const P &a, const Q &b) { return dist<F>(a - b); }
 
-template<GeoPoint P>
-int ori(const P &a, const P &b, const P &c) { return sgn(cross(a, b, c)); }
-template<GeoPoint P>
-bool collinear(const P &a, const P &b, const P &c) { return ori(a, b, c) == 0; }
+template<GeoPoint P, GeoPoint Q, GeoPoint R>
+int ori(const P &a, const Q &b, const R &c) { return sgn(cross(a, b, c)); }
+template<GeoPoint P, GeoPoint Q, GeoPoint R>
+bool collinear(const P &a, const Q &b, const R &c) { return ori(a, b, c) == 0; }
 template<GeoPoint P, GeoPoint Q>
 bool parallel(const P &a, const Q &b) { return sgn(cross(a, b)) == 0; }
 template<GeoPoint P, GeoPoint Q>
@@ -124,9 +122,9 @@ auto angle(const P &p) {
 }
 
 // whether o -> p is in the angle swept counterclockwise from o -> a to o -> b
-template<GeoPoint P>
-bool between_angle(const P &o, const P &a, const P &b, const P &p, bool strict) {
-    auto in = [&](const P &u, const P &v, int s) { return ori(o, u, p) >= s && ori(o, p, v) >= s; };
+template<GeoPoint O, GeoPoint A, GeoPoint B, GeoPoint P>
+bool between_angle(const O &o, const A &a, const B &b, const P &p, bool strict) {
+    auto in = [&](const auto &u, const auto &v, int s) { return ori(o, u, p) >= s && ori(o, p, v) >= s; };
     if (ori(o, a, b) >= 0) return in(a, b, strict);
     return !in(b, a, !strict);
 }
