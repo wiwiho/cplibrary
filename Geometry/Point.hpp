@@ -21,14 +21,14 @@ struct Point {
         return o << '(' << p.x << ',' << p.y << ')';
     }
 
-    // these keep the type, so the bound is not checked
+    // these keep the type, so the bound is not checked; like x *= v for numbers
     Point operator-() const { return Point(-x, -y); }
     Point &operator+=(const Point &p) { x += p.x, y += p.y; return *this; }
     Point &operator-=(const Point &p) { x -= p.x, y -= p.y; return *this; }
-    Point &operator*=(T v) { x *= v, y *= v; return *this; }
-    Point &operator/=(T v) { x /= v, y /= v; return *this; }
-    friend Point operator*(const Point &p, T v) { return Point(p) *= v; }
-    friend Point operator/(const Point &p, T v) { return Point(p) /= v; }
+    template<typename V> requires std::is_arithmetic_v<V> || ExactInt<V>
+    Point &operator*=(V v) { x = static_cast<T>(x * v), y = static_cast<T>(y * v); return *this; }
+    template<typename V> requires std::is_arithmetic_v<V> || ExactInt<V>
+    Point &operator/=(V v) { x = static_cast<T>(x / v), y = static_cast<T>(y / v); return *this; }
 };
 
 template<typename P>
@@ -51,6 +51,29 @@ auto operator-(const P &a, const Q &b) {
     constexpr double B = P::bound + Q::bound;
     using R = Fit<CommonValue<P, Q>, B>;
     return Point<R, B>(R(a.x) - R(b.x), R(a.y) - R(b.y));
+}
+
+template<typename V>
+concept GeoScalar = std::is_arithmetic_v<V> || ExactInt<V>;
+
+// p * v and p / v are computed in the common type R of the coordinates and v;
+// the bound is kept unchecked as *= does, unless integers turn into floating point
+template<GeoPoint P, GeoScalar V, typename R = std::common_type_t<typename P::value_type, V>>
+using ScaledPoint = Point<R, ExactInt<R> || std::same_as<R, typename P::value_type> ? P::bound : default_bound<R>>;
+
+template<GeoPoint P, GeoScalar V>
+auto operator*(const P &p, V v) {
+    using Q = ScaledPoint<P, V>;
+    using R = typename Q::value_type;
+    return Q(R(p.x) * R(v), R(p.y) * R(v));
+}
+template<GeoPoint P, GeoScalar V>
+auto operator*(V v, const P &p) { return p * v; }
+template<GeoPoint P, GeoScalar V>
+auto operator/(const P &p, V v) {
+    using Q = ScaledPoint<P, V>;
+    using R = typename Q::value_type;
+    return Q(R(p.x) / R(v), R(p.y) / R(v));
 }
 
 template<GeoPoint P, GeoPoint Q>

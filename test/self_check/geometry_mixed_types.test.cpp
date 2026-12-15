@@ -37,6 +37,28 @@ int main() {
     static_assert(std::same_as<decltype(line_intersection(Li(), Ll())), Pd>);
     static_assert(std::same_as<decltype(line_intersection<long double>(Li(), Ll())), Point<long double>>);
 
+    // scalar products follow the common type, in both orders
+    static_assert(std::same_as<decltype(Pi() * 1.5), Pd>);
+    static_assert(std::same_as<decltype(1.5 * Pi()), Pd>);
+    static_assert(std::same_as<decltype(Pi() / 2.0), Pd>);
+    static_assert(std::same_as<decltype(Pi() * 2), Pi>);
+    static_assert(std::same_as<decltype(2LL * Pi()), Point<long long, 1e9>>);
+    static_assert(std::same_as<decltype(Point<float>() * 2.0), Pd>);
+    static_assert(std::same_as<decltype(Point<double, 5>() * 2.0), Point<double, 5>>);
+    {
+        Pi p(3, -5);
+        assert((p * 1.5 == Pd(4.5, -7.5)) && (0.5 * p == Pd(1.5, -2.5)) && (p / 2.0 == Pd(1.5, -2.5)));
+        assert((p / 2 == Pi(1, -2)) && (2 * p == Pi(6, -10)));
+        Pi q = p;
+        q *= 1.5;   // like int x *= 1.5: computed in double, then truncated
+        assert(q == Pi(4, -7));
+        q /= 2.0;
+        assert(q == Pi(2, -3));
+        Pd r(1, 2);
+        r *= 3;
+        assert(r == Pd(3, 6));
+    }
+
     for (int it = 0; it < 100000; it++) {
         int m = rnd(1, 6);
         auto rp = [&] { return Pi(rnd(-m, m), rnd(-m, m)); };

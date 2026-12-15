@@ -25,7 +25,7 @@ The operations are free function templates that accept points with different `T`
 - `bound`: `C` as a `double`.
 
 > [!NOTE]
-> Operations that return a new value track the bound: `a + b`, `a - b`, `dot`, `cross`, `dist2`. Operations that write into an existing type keep it and do not check it: `+=`, `-=`, `*=`, `/=`, `p * v`, `p / v`. As with `short`, where `s + t` is an `int` but `s += t` stays a `short`, keeping the value within the bound is then up to you.
+> Operations that return a new value track the bound: `a + b`, `a - b`, `dot`, `cross`, `dist2`. Operations that write into an existing type keep it and do not check it: `+=`, `-=`, `*=`, `/=`, and `p * v`, `p / v` with integer results. As with `short`, where `s + t` is an `int` but `s += t` stays a `short`, keeping the value within the bound is then up to you.
 
 :::function{name="Point" pattern="Point\(\): x"}
 
@@ -49,23 +49,34 @@ template<GeoPoint P, GeoPoint Q> auto operator-(const P &a, const Q &b);
 A point with bound $B = C_a + C_b$ and coordinates `Fit<common type, B>`. E.g. the difference of two `Point<int>` is a `Point<int, 2e9>`, since $2 \cdot 10^9$ still fits in `int`, and the difference of two `Point<long long>` is a `Point<__int128, 2e18>`.
 :::
 
-:::function[$O(1)$]{name="operator-, +=, -=, *=, /=, operator*, operator/" pattern="Point operator-\(\) const"}
+:::function[$O(1)$]{name="operator-, +=, -=, *=, /=" pattern="Point operator-\(\) const"}
 
 ```cpp
 Point operator-() const;
 Point &operator+=(const Point &p);
 Point &operator-=(const Point &p);
-Point &operator*=(T v);
-Point &operator/=(T v);
-friend Point operator*(const Point &p, T v);
-friend Point operator/(const Point &p, T v);
+template<typename V> Point &operator*=(V v);   // V: an arithmetic type or __int128
+template<typename V> Point &operator/=(V v);
 ```
 
-They keep the type, so the bound is not checked (unary `-` cannot exceed it). Only `p * v` is defined, not `v * p`. With integer `T`, `/` truncates each coordinate.
+They keep the type, so the bound is not checked (unary `-` cannot exceed it). Like `x *= v` for numbers, `*=` and `/=` compute in the common type of `T` and `V`, then convert back to `T`: for `Point<int> p(3, 5)`, `p *= 1.5` gives `(4, 7)`.
 
 > [!WARNING]
 > Accumulating points with `+=` silently exceeds the bound. To sum $n$ points of `Point<int>` into `Point<long long> s`, declare it with the bound of the sum, e.g. `Point<long long, 1e15> s;` for $n \le 10^6$, so that later products of `s` are computed in a wide enough type.
 
+:::
+
+:::function[$O(1)$]{name="operator*, operator/" pattern="auto operator\*\(const P &p, V v\)"}
+
+```cpp
+template<GeoPoint P, GeoScalar V> auto operator*(const P &p, V v);
+template<GeoPoint P, GeoScalar V> auto operator*(V v, const P &p);
+template<GeoPoint P, GeoScalar V> auto operator/(const P &p, V v);
+```
+
+Computed in `R`, the common type of the coordinates and `v`, so `Point<int>(3, 5) * 1.5` is `Point<double>(4.5, 7.5)`, and `/` truncates only if both are integers. The result is `Point<R>` with the bound of `p` if `R` is an integer or the type of `p`, which is not checked as with `*=`, or the default bound if integers turn into floating point.
+
+- `GeoScalar V`: an arithmetic type or `__int128`.
 :::
 
 :::function[$O(1)$]{name="operator<=>, operator==" pattern="std::strong_ordering operator<=>"}
