@@ -98,14 +98,15 @@ int intersection_side(const L1 &l1, const L2 &l2, const L3 &l);
 `side` of the intersection of `l1` and `l2` relative to `l`, computed exactly without the intersection itself, in `Fit<T, 64C^4>`. `l1` and `l2` must not be parallel.
 :::
 
-:::function[$O(1)$]{name="point_on_seg, point_strictly_on_seg"}
+:::function[$O(1)$]{name="point_on_line, point_on_seg, point_strictly_on_seg"}
 
 ```cpp
+template<GeoPoint P, GeoLine L> bool point_on_line(const P &p, const L &l);           // side(p, l) == 0
 template<GeoPoint P, GeoLine L> bool point_on_seg(const P &p, const L &l);            // endpoints included
 template<GeoPoint P, GeoLine L> bool point_strictly_on_seg(const P &p, const L &l);   // endpoints excluded
 ```
 
-`point_on_seg` also works when `l.a == l.b`.
+`point_on_line` requires `l.a != l.b`; `point_on_seg` also works when `l.a == l.b`.
 :::
 
 :::function[$O(1)$]{name="seg_intersect, seg_strictly_intersect"}

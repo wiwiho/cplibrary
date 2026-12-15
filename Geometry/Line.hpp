@@ -83,6 +83,11 @@ int intersection_side(const L1 &x, const L2 &y, const L3 &z) {
     return sgn(q0 * p1, p0 * q1);
 }
 
+// l.a != l.b
+template<GeoPoint P, GeoLine L>
+bool point_on_line(const P &p, const L &l) {
+    return side(p, l) == 0;
+}
 template<GeoPoint P, GeoLine L>
 bool point_on_seg(const P &p, const L &l) {
     return side(p, l) == 0 && sgn(dot(p, l.a, l.b)) <= 0;

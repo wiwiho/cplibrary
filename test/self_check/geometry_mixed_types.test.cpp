@@ -57,6 +57,7 @@ int main() {
         // lines with points and lines of other types
         assert(side(pd, l1) == side(p, l1) && side(pl, d2) == side(p, l2));
         assert(point_on_seg(pd, l1) == point_on_seg(p, l1));
+        if (c != d) assert(point_on_line(pl, d2) == point_on_line(p, l2));
         assert(seg_intersect(l1, m2) == seg_intersect(l1, l2) && seg_intersect(l1, d2) == seg_intersect(l1, l2));
         assert(seg_intersect<double>(l1, l2) == seg_intersect(l1, l2));
         assert(seg_strictly_intersect(m2, l1) == seg_strictly_intersect(l2, l1));

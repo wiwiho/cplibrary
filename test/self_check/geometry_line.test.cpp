@@ -97,6 +97,8 @@ int main() {
 
         bool on = brute_seg_intersect(l1, Ln(p, p));
         assert(point_on_seg(p, l1) == on);
+        if (l1.a != l1.b)
+            assert(point_on_line(p, l1) == (cr(l1.b.x - l1.a.x, l1.b.y - l1.a.y, p.x - l1.a.x, p.y - l1.a.y) == 0));
         assert(point_strictly_on_seg(p, l1) == (on && p != l1.a && p != l1.b));
 
         auto d = point_to_seg_dist2(p, l1);
