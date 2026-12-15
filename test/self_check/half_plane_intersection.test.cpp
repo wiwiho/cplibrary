@@ -76,6 +76,40 @@ int main() {
     }
     assert(nonempty > 10000);
 
+    // half_plane_unbounded: some direction d with cross(u, d) >= 0 for the direction u of every line,
+    // where d can be taken among the +-u; with positive area, it is unbounded iff the area grows
+    // with the box
+    int unbounded = 0, bounded = 0;
+    for (int it = 0; it < 100000; it++) {
+        int c = it % 3 == 0 ? 2 : 10;
+        std::vector<Ln> ls;
+        int n = rnd(0, 6);
+        for (int i = 0; i < n; i++) {
+            Pt a(rnd(-c, c), rnd(-c, c)), b = a;
+            while (b == a) b = Pt(rnd(-c, c), rnd(-c, c));
+            ls.emplace_back(a, b);
+            Pt p(b.x, b.y + rnd(-1, 1)), q(a.x, a.y + rnd(-1, 1));
+            if (rnd(0, 4) == 0 && p != q) ls.emplace_back(p, q);   // nearly opposite
+        }
+        bool expect = ls.empty();
+        for (auto &l : ls)
+            for (auto d : {l.direction(), -l.direction()})
+                expect |= std::ranges::all_of(ls, [&](const Ln &m) { return cross(m.direction(), d) >= 0; });
+        bool got = half_plane_unbounded(ls);
+        assert(got == expect);
+        auto area = [&](long double s) {
+            std::vector<FP> poly{FP(-s, -s), FP(s, -s), FP(s, s), FP(-s, s)};
+            for (auto &l : ls) poly = clip(poly, l);
+            return poly.size() >= 3 ? poly_area(poly) : 0;
+        };
+        long double a1 = area(1e5), a2 = area(2e5);
+        if (a1 > 1e-6) {
+            assert(got == (a2 > a1 * (1 + 1e-9)));
+            (got ? unbounded : bounded)++;
+        }
+    }
+    assert(unbounded > 1000 && bounded > 1000);
+
     // large coordinates: 64C^4 fits in __int128 with C = 1e9, and the predicates are exact
     using BigLn = Line<long long, 1e9>;
     using BigPt = BigLn::Pt;

@@ -25,6 +25,22 @@ It also works with floating-point coordinates, with the tolerance `geo_eps`.
 
 :::
 
+:::function[$O(n \log n)$]{name="half_plane_unbounded"}
+
+```cpp
+template<typename T, Bound C>
+bool half_plane_unbounded(const std::vector<Line<T, C>> &arr);
+```
+
+Whether the intersection of the half-planes on the left of `arr` is unbounded, assuming that it is not empty. It is unbounded exactly when the directions of the lines lie within a closed half-circle, so only the directions are looked at; the result for an empty intersection means nothing. An empty `arr` is the whole plane, so the result is `true`.
+
+Exact for integer coordinates, and it needs no bounding box.
+
+> [!TIP]
+> To tell an empty intersection apart, run `half_plane_intersection` with a bounding box first.
+
+:::
+
 :::function[$O(1)$]{name="line_contain"}
 
 ```cpp
@@ -56,6 +72,17 @@ if (k >= 3) {
     for (int i = 0; i < k; i++) s += cross(v[i], v[(i + 1) % k]);
     s /= 2;   // 4.5
 }
+```
+
+### Example: bounded or not
+
+```cpp
+using Ln = Line<int>;
+using Pt = Ln::Pt;
+std::vector<Ln> ls{ Ln(Pt(0, 0), Pt(1, 0)), Ln(Pt(1, 0), Pt(1, 1)) };   // y >= 0, x <= 1
+bool a = half_plane_unbounded(ls);                                      // true
+ls.emplace_back(Pt(1, 1), Pt(0, 0));                                    // y <= x: a triangle
+bool b = half_plane_unbounded(ls);                                      // false
 ```
 
 ### Example: whether the intersection is nonempty
