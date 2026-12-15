@@ -39,6 +39,17 @@ bool brute_seg_intersect(const Ln &l1, const Ln &l2) {
     return std::max(std::min(a1, b1), std::min(a2, b2)) <= std::min(std::max(a1, b1), std::max(a2, b2));
 }
 
+// line a + s(b - a) (a != b) and segment c + t(d - c), t in [0, 1], or (0, 1) if strict
+bool brute_line_seg_intersect(const Ln &l1, const Ln &l2, bool strict) {
+    i128 dx = l1.b.x - l1.a.x, dy = l1.b.y - l1.a.y, ex = l2.b.x - l2.a.x, ey = l2.b.y - l2.a.y;
+    i128 fx = l2.a.x - l1.a.x, fy = l2.a.y - l1.a.y;
+    i128 den = cr(dx, dy, ex, ey);
+    if (den == 0) return !strict && cr(dx, dy, fx, fy) == 0;
+    i128 t = cr(fx, fy, dx, dy);
+    if (den < 0) t = -t, den = -den;
+    return strict ? 0 < t && t < den : 0 <= t && t <= den;
+}
+
 // min over s in [0, 1] of |a + s(b - a) - p|^2, as num / den
 std::pair<i128, i128> brute_point_seg_dist2(const Pt &p, const Ln &l) {
     i128 dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, wx = p.x - l.a.x, wy = p.y - l.a.y;
@@ -78,6 +89,11 @@ int main() {
         assert(seg_intersect(l1, l2) == brute_seg_intersect(l1, l2));
         assert(seg_intersect(l1, l2) == seg_intersect(l2, l1));
         if (seg_strictly_intersect(l1, l2)) assert(seg_intersect(l1, l2));
+        if (l1.a != l1.b) {
+            assert(line_seg_intersect(l1, l2) == brute_line_seg_intersect(l1, l2, false));
+            assert(line_seg_strictly_intersect(l1, l2) == brute_line_seg_intersect(l1, l2, true));
+            if (seg_intersect(l1, l2)) assert(line_seg_intersect(l1, l2));
+        }
 
         bool on = brute_seg_intersect(l1, Ln(p, p));
         assert(point_on_seg(p, l1) == on);

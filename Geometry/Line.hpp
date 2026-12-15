@@ -107,6 +107,18 @@ bool seg_strictly_intersect(const L1 &x, const L2 &y) {
     auto [l1, l2] = as_common<F>(x, y);
     return side(l1.a, l2) * side(l1.b, l2) < 0 && side(l2.a, l1) * side(l2.b, l1) < 0;
 }
+// line l (l.a != l.b) and segment s
+template<typename F = void, GeoLine L1, GeoLine L2>
+bool line_seg_intersect(const L1 &x, const L2 &y) {
+    auto [l, s] = as_common<F>(x, y);
+    return side(s.a, l) * side(s.b, l) <= 0;
+}
+// a single crossing point that is not an endpoint of s
+template<typename F = void, GeoLine L1, GeoLine L2>
+bool line_seg_strictly_intersect(const L1 &x, const L2 &y) {
+    auto [l, s] = as_common<F>(x, y);
+    return side(s.a, l) * side(s.b, l) < 0;
+}
 // rays from a towards b; parallel rays or meeting at a source don't count
 template<typename F = void, GeoLine L1, GeoLine L2>
 bool ray_intersect(const L1 &x, const L2 &y) {

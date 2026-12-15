@@ -62,6 +62,10 @@ int main() {
         assert(seg_strictly_intersect(m2, l1) == seg_strictly_intersect(l2, l1));
         assert(ray_intersect(l1, d2) == ray_intersect(l1, l2));
         if (a != b) {
+            assert(line_seg_intersect(l1, m2) == line_seg_intersect(l1, l2));
+            assert(line_seg_strictly_intersect<double>(l1, l2) == line_seg_strictly_intersect(l1, l2));
+        }
+        if (a != b) {
             // comparing ratios needs 512C^6, so use small bounds
             assert(point_to_seg_dist2(Point<long long, 100>(p), Line<int, 10>(l1)) ==
                    point_to_seg_dist2(Point<int, 100>(p), Line<int, 100>(l1)));

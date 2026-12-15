@@ -118,6 +118,16 @@ template<typename F = void, GeoLine L1, GeoLine L2> bool seg_strictly_intersect(
 Whether the two segments share a point. `seg_strictly_intersect` is true only if they cross at a single point that is not an endpoint of either; overlapping collinear segments are not strictly intersecting.
 :::
 
+:::function[$O(1)$]{name="line_seg_intersect, line_seg_strictly_intersect"}
+
+```cpp
+template<typename F = void, GeoLine L1, GeoLine L2> bool line_seg_intersect(const L1 &l, const L2 &s);
+template<typename F = void, GeoLine L1, GeoLine L2> bool line_seg_strictly_intersect(const L1 &l, const L2 &s);
+```
+
+Whether the line `l` meets the segment `s`; `l.a != l.b` is required. `line_seg_strictly_intersect` is true only if they cross at a single point that is not an endpoint of `s`; a segment lying on the line or touching it at an endpoint does not count.
+:::
+
 :::function[$O(1)$]{name="ray_intersect"}
 
 ```cpp
@@ -185,6 +195,10 @@ using Pt = Ln::Pt;
 Ln s1(Pt(0, 0), Pt(4, 4)), s2(Pt(0, 4), Pt(4, 0)), s3(Pt(4, 4), Pt(6, 6));
 bool x = seg_intersect(s1, s2);             // true
 bool y = seg_strictly_intersect(s1, s3);    // false: they touch at (4, 4)
+bool z = line_seg_intersect(s3, s2);        // true: the line y = x through s3 meets s2 at (2, 2)
+Ln h(Pt(0, 4), Pt(1, 4));
+bool w = line_seg_strictly_intersect(h, s1);   // false: y = 4 meets s1 only at its endpoint (4, 4)
+bool v = line_seg_intersect(h, s1);            // true
 auto p = line_intersection(s1, s2);         // Point<double>(2, 2)
 ```
 
