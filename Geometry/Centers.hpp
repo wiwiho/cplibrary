@@ -3,6 +3,13 @@
 #include "utils.hpp"
 #include "Point.hpp"
 
+// (a + b + c) / 3
+template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C>
+auto centroid(const A &a, const B &b, const C &c) {
+    using R = FloatOr<F, CommonValue<A, B, C>>;
+    return Point<R>(a + b + c) / R(3);
+}
+
 // radius = 2 * area / perimeter
 template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C>
 auto incenter(const A &a, const B &b, const C &c) {

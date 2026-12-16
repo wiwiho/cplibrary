@@ -84,6 +84,7 @@ int main() {
         assert(close(circumcenter(a, b, c), 2, 1.5));
         assert(close(orthocenter(a, b, c), 0, 0));
         assert(close(incenter(a, b, c), 1, 1));
+        assert(close(centroid(a, b, c), 4.0 / 3, 1));
         static_assert(std::same_as<decltype(circumcenter<long double>(a, b, c)), Point<long double>>);
         const int M = 1'000'000'000;
         assert(close(circumcenter(P(M, 0), P(0, M), P(-M, 0)), 0, 0));

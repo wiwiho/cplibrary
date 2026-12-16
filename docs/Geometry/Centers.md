@@ -3,7 +3,17 @@ title: Triangle Centers
 documentation_of: ../../Geometry/Centers.hpp
 ---
 
-The incenter, circumcenter and orthocenter of a triangle, and an exact test of whether a point is inside the circumcircle.
+The centroid, incenter, circumcenter and orthocenter of a triangle, and an exact test of whether a point is inside the circumcircle.
+
+:::function[$O(1)$]{name="centroid"}
+
+```cpp
+template<typename F = void, GeoPoint A, GeoPoint B, GeoPoint C>
+auto centroid(const A &a, const B &b, const C &c);   // Point<FloatOr<F, T>>
+```
+
+The intersection of the medians, $(a + b + c) / 3$; the sum is computed exactly first.
+:::
 
 :::function[$O(1)$]{name="incenter"}
 
@@ -63,6 +73,7 @@ double ri = std::abs(cross(a, b, c)) / (dist(a, b) + dist(b, c) + dist(c, a));  
 auto o = circumcenter(a, b, c);            // (2, 1.5)
 double ro = dist(o, a);                    // 2.5
 auto h = orthocenter(a, b, c);             // (0, 0)
+auto g = centroid(a, b, c);                // (4/3, 1)
 ```
 
 ### Example: in-circle test with large coordinates
