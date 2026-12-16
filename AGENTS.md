@@ -29,7 +29,7 @@ This is a library for competitive programming. Files are expected to be included
 - Indent with 4 spaces.
 - Types use `PascalCase`; functions and variables use `snake_case`. The only exception is `DSU::findDSU` and `DSU::unionDSU` in `DataStructure/DSU.hpp`; keep them as they are.
 - Constructor parameters that would shadow a member use a leading underscore (e.g. `DSU(int _n): n(_n)`).
-- Comments are in plain English and kept short. Add one only when the behavior is not obvious from the code (e.g. ordering of the output, edge cases, preconditions).
+- Comments are in plain English and kept short, since headers are pasted into submissions. Do not describe what a function does or returns (ordering, return codes, ...): that belongs in the docs. Keep only important caveats (preconditions, degenerate cases, surprising conventions such as doubled coordinates), bound derivations, and explanations of code that is really hard to follow.
 
 ## Geometry
 
