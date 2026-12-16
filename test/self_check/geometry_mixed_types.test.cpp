@@ -122,6 +122,10 @@ int main() {
         if (a != b) assert(seg_circle_intersect(Ll(l1), c2) == seg_circle_intersect(l1, c2));
         if (ori(a, b, c) > 0) assert(point_in_circumcircle(a, Pl(b), Pd(c), p) == point_in_circumcircle(a, b, c, p));
         assert(centroid(a, Pl(b), pd) == centroid(a, b, p));
+        if (c1 != c2) {
+            assert(external_tangent(c1, f2).size() == external_tangent(c1, c2).size());
+            assert(internal_tangent(e2, c1).size() == internal_tangent(c2, c1).size());
+        }
 
         // polygons with query points of other types
         std::vector<Pi> pts(rnd(1, 8));

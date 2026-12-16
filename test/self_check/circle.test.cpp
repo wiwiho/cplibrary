@@ -90,6 +90,33 @@ int main() {
         assert(close(circumcenter(P(M, 0), P(0, M), P(-M, 0)), 0, 0));
     }
 
+    // external_tangent and internal_tangent: the number of lines, tangency, the sides of the centers,
+    // and the tangent points; the tangent at a touching point is included
+    for (int it = 0; it < 200000; it++) {
+        using C = Circle<int, 20>;
+        using P = Point<long double>;
+        int m = rnd(1, 8);
+        C c1(C::Pt(rnd(-m, m), rnd(-m, m)), rnd(1, m)), c2(C::Pt(rnd(-m, m), rnd(-m, m)), rnd(1, m));
+        if (c1 == c2) continue;
+        int type = count_common_tangents(c1, c2);
+        auto ext = external_tangent<long double>(c1, c2), in = internal_tangent<long double>(c1, c2);
+        assert(std::ssize(ext) == (type == 0 ? 0 : type == 1 ? 1 : 2));
+        assert(std::ssize(in) == (type == 4 ? 2 : type == 3 ? 1 : 0));
+        const long double eps = 1e-9;
+        for (int k = 0; k < 2; k++)
+            for (auto &l : k ? in : ext) {
+                P o1(c1.o), o2(c2.o), d = l.direction();
+                long double len = dist(d);
+                assert(len > eps);
+                long double s1 = cross(d, o1 - l.a) / len, s2 = cross(d, o2 - l.a) / len;
+                assert(std::abs(std::abs(s1) - c1.r) < eps && std::abs(std::abs(s2) - c2.r) < eps);
+                assert(k ? s1 * s2 < 0 : s1 * s2 > 0);
+                assert(std::abs(dist(l.a, o1) - c1.r) < eps);
+                if (type == (k ? 3 : 1)) assert(std::abs(dist(l.a, o2) - c2.r) < eps);
+                else assert(std::abs(dist(l.b, o2) - c2.r) < eps);
+            }
+    }
+
     // count_common_tangents and point_to_circle near the bound
     {
         using C = Circle<int>;

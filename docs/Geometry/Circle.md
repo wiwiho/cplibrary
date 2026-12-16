@@ -121,8 +121,10 @@ auto internal_tangent(const C1 &c1, const C2 &c2);
 
 The common tangents that do not cross the segment $c_1.o\,c_2.o$ (external) or do (internal). Each line goes from its tangent point on `c1` (`a`) to its tangent point on `c2` (`b`). The order of the two lines is unspecified.
 
-> [!WARNING]
-> A tangent that touches both circles at the same point, i.e. at the tangency point of tangent circles, is not returned. Get it from `circle_intersection` when `count_common_tangents` is `1` or `3`; see the example.
+The number of lines follows `count_common_tangents`: `external_tangent` returns 2 lines unless one circle is inside the other (1 line if internally tangent, none if strictly inside), and `internal_tangent` returns 2 lines for separated circles, 1 if externally tangent and none otherwise. The circles must not be identical.
+
+> [!NOTE]
+> The tangent at the touching point of tangent circles touches both at the same point, so it has no `a` to `b` direction: `a` is the touching point and `b = a + rotate90(c2.o - c1.o)`.
 
 :::
 
@@ -196,9 +198,7 @@ using C = Circle<int>;
 C c1(C::Pt(0, 0), 1), c2(C::Pt(2, 0), 1);   // externally tangent
 std::vector<Point<double>> res;
 for (auto l : external_tangent(c1, c2)) res.emplace_back(l.a);
-for (auto l : internal_tangent(c1, c2)) res.emplace_back(l.a);   // none here
-if (int type = count_common_tangents(c1, c2); type == 1 || type == 3)
-    res.emplace_back(circle_intersection(c1, c2)[0]);
+for (auto l : internal_tangent(c1, c2)) res.emplace_back(l.a);   // the touching point
 std::ranges::sort(res);   // (0, -1), (0, 1), (1, 0)
 ```
 

@@ -134,31 +134,41 @@ auto point_circle_tangent(const Q &q, const D &dc) {
 }
 
 // circles shouldn't be identical
-// each line goes from c1 to c2, tangent lines touching at one point are not returned
+// each line goes from its tangent point on c1 to the one on c2; if the circles are internally
+// tangent, the single tangent goes from the touching point along rotate90(c2.o - c1.o)
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 auto external_tangent(const C1 &c1, const C2 &c2) {
     using R = FloatOr<F, CommonValue<C1, C2>>;
     Circle<R> d1(c1), d2(c2);
     std::vector<Line<R>> res;
+    int type = count_common_tangents(c1, c2);
+    if (type == 0) return res;
     if (sgn(c1.r, c2.r) == 0) {
         auto dr = rotate90(normal(d2.o - d1.o)) * d1.r;
         res.emplace_back(d1.o + dr, d2.o + dr);
         res.emplace_back(d1.o - dr, d2.o - dr);
-    } else {
-        auto p = (d2.o * d1.r - d1.o * d2.r) / (d1.r - d2.r);
-        auto ps = point_circle_tangent(p, d1), qs = point_circle_tangent(p, d2);
-        for (int i = 0; i < std::ssize(ps) && i < std::ssize(qs); i++)
-            res.emplace_back(ps[i], qs[i]);
+        return res;
     }
+    // the external center of similarity
+    auto p = (d2.o * d1.r - d1.o * d2.r) / (d1.r - d2.r);
+    if (type == 1) return std::vector{Line<R>(p, p + rotate90(d2.o - d1.o))};
+    auto ps = point_circle_tangent(p, d1), qs = point_circle_tangent(p, d2);
+    for (int i = 0; i < std::ssize(ps) && i < std::ssize(qs); i++)
+        res.emplace_back(ps[i], qs[i]);
     return res;
 }
-// each line goes from c1 to c2, tangent lines touching at one point are not returned
+// as external_tangent; if the circles are externally tangent, the single tangent goes from the
+// touching point along rotate90(c2.o - c1.o)
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 auto internal_tangent(const C1 &c1, const C2 &c2) {
     using R = FloatOr<F, CommonValue<C1, C2>>;
     Circle<R> d1(c1), d2(c2);
     std::vector<Line<R>> res;
+    int type = count_common_tangents(c1, c2);
+    if (type <= 2) return res;
+    // the internal center of similarity
     auto p = (d1.o * d2.r + d2.o * d1.r) / (d1.r + d2.r);
+    if (type == 3) return std::vector{Line<R>(p, p + rotate90(d2.o - d1.o))};
     auto ps = point_circle_tangent(p, d1), qs = point_circle_tangent(p, d2);
     for (int i = 0; i < std::ssize(ps) && i < std::ssize(qs); i++)
         res.emplace_back(ps[i], qs[i]);
