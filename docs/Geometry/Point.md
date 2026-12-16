@@ -178,6 +178,8 @@ bool between_angle(const O &o, const A &a, const B &b, const P &p, bool strict);
 Whether the ray $o \to p$ lies in the angle swept counterclockwise from $o \to a$ to $o \to b$. The angle may be larger than $\pi$. If $o \to a$ and $o \to b$ point the same way, the angle is $0$, not $2\pi$.
 
 - `strict`: `true` excludes the two boundary rays, `false` includes them.
+
+For the interior angle at a polygon vertex, see `vertex_ray_inside` in [Polygon](Polygon.hpp).
 :::
 
 ::::

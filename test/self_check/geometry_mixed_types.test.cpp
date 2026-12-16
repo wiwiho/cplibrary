@@ -132,6 +132,8 @@ int main() {
         for (auto &q : pts) q = rp();
         auto hull = get_convex_hull(pts) | index_into(pts) | to_vector;
         assert(point_to_polygon(pd, pts) == point_to_polygon(p, pts));
+        if (int i = rnd(0, std::ssize(hull) - 1); std::ssize(hull) >= 3 && p != hull[i])
+            assert(vertex_ray_inside(hull, i, pl, true) == vertex_ray_inside(hull, i, p, true));
         assert(point_to_convex(pd, hull) == point_to_convex(p, hull));
         assert(point_to_convex(pl, hull) == point_to_convex(p, hull));
         if (std::ssize(hull) >= 2 && point_to_convex(p, hull) == 1) {

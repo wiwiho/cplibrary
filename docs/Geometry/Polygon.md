@@ -3,7 +3,7 @@ title: Polygon
 documentation_of: ../../Geometry/Polygon.hpp
 ---
 
-Area, point containment and union area of polygons, given as `std::vector<Point<T, C>>` of their vertices in order.
+Area, point containment, the inside direction at a vertex and union area of polygons, given as `std::vector<Point<T, C>>` of their vertices in order.
 
 :::function[$O(n)$]{name="twice_area"}
 
@@ -25,6 +25,21 @@ int point_to_polygon(const P &p, const std::vector<Point<T, C>> &poly);
 ```
 
 `-1` if `p` is strictly inside, `0` on the boundary, `1` outside, like `point_to_circle` of [Circle](Circle.hpp). The vertices may be in either order. For self-intersecting polygons, "inside" follows the even-odd rule. Exact for integer coordinates. `p` may be of another type than the vertices, e.g. a `Point<double>`.
+:::
+
+:::function[$O(1)$]{name="vertex_ray_inside"}
+
+```cpp
+template<typename T, Bound C, GeoPoint P>
+bool vertex_ray_inside(const std::vector<Point<T, C>> &poly, int i, const P &p, bool strict);
+```
+
+Whether the ray from `poly[i]` towards `p` starts inside the polygon, i.e. lies in the interior angle at `poly[i]`, which may be reflex. It is [between_angle](Point.hpp)`(poly[i], poly[i + 1], poly[i - 1], p, strict)`, with indices taken cyclically. Useful for testing whether a segment from a vertex lies in a polygon.
+
+- `poly`: counterclockwise, may be non-convex.
+- `p`: must differ from `poly[i]`.
+- `strict`: `true` excludes the rays along the two edges at `poly[i]`, `false` includes them.
+
 :::
 
 :::function[$O(N^2 \log N)$]{name="polygon_union_area"}
@@ -62,6 +77,16 @@ std::vector<Pt> poly{ {0, 0}, {4, 0}, {4, 4}, {2, 1}, {0, 4} };   // non-convex
 int a = point_to_polygon(Pt(1, 1), poly);   // -1: inside
 int b = point_to_polygon(Pt(2, 3), poly);   // 1: in the notch, outside
 int c = point_to_polygon(Pt(4, 2), poly);   // 0: on an edge
+```
+
+### Example: directions at a reflex vertex
+
+```cpp
+using Pt = Point<int>;
+std::vector<Pt> poly{ {0, 0}, {4, 0}, {4, 4}, {2, 1}, {0, 4} };   // poly[3] is reflex
+bool down = vertex_ray_inside(poly, 3, Pt(2, 0), true);    // true
+bool up = vertex_ray_inside(poly, 3, Pt(2, 3), true);      // false: into the notch
+bool edge = vertex_ray_inside(poly, 3, Pt(0, 4), false);   // true: along an edge
 ```
 
 ### Example: union of overlapping squares

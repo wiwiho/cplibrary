@@ -123,6 +123,25 @@ int main() {
         assert(point_to_polygon(p, poly) == brute_point_to_polygon(p, poly));
     }
 
+    // vertex_ray_inside: a point a small step from the vertex towards p, in coordinates scaled by K
+    for (int it = 0; it < 100000; it++) {
+        using P = Point<int, 20>;
+        using Q = Point<long long, 1e6>;
+        const int K = 10000;
+        int m = rnd(1, 8);
+        auto poly = random_star<P>(rnd(3, 8), -m, m);
+        if (poly.empty()) continue;
+        int i = rnd(0, std::ssize(poly) - 1);
+        P p(rnd(-m, m), rnd(-m, m));
+        if (p == poly[i]) continue;
+        std::vector<Q> big;
+        for (auto &v : poly) big.emplace_back(Q(v) * K);
+        Q q(Q(poly[i]) * K + (p - poly[i]));
+        int pos = point_to_polygon(q, big);
+        assert(vertex_ray_inside(poly, i, p, true) == (pos < 0));
+        assert(vertex_ray_inside(poly, i, p, false) == (pos <= 0));
+    }
+
     // polygon_union_area against the slab method
     for (int it = 0; it < 3000; it++) {
         int k = rnd(1, 4), m = rnd(2, 8);

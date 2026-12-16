@@ -33,6 +33,14 @@ int point_to_polygon(const P &p, const std::vector<Point<T, C>> &poly) {
     return in ? -1 : 1;
 }
 
+// whether the ray from poly[i] towards p starts inside the polygon (counterclockwise, may be
+// non-convex); strict: the rays along the two edges at poly[i] don't count; p != poly[i]
+template<typename T, Bound C, GeoPoint P>
+bool vertex_ray_inside(const std::vector<Point<T, C>> &poly, int i, const P &p, bool strict) {
+    int n = std::ssize(poly);
+    return between_angle(poly[i], poly[(i + 1) % n], poly[(i + n - 1) % n], p, strict);
+}
+
 // polygons must be counterclockwise, and may be non-convex
 template<typename F = void, typename T, Bound C>
 auto polygon_union_area(const std::vector<std::vector<Point<T, C>>> &polys) {
