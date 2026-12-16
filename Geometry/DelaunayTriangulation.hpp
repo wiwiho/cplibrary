@@ -3,17 +3,13 @@
 #include "Point.hpp"
 #include "Centers.hpp"
 
-// edges of a Delaunay triangulation as index pairs, each edge once, by divide and conquer on a
-// quad-edge structure; of equal points only the smallest index is used
-// cocircular points give one of the triangulations, collinear points a path
 template<typename T, Bound C>
 std::vector<std::pair<int, int>> delaunay_triangulation(const std::vector<Point<T, C>> &pts) {
     std::vector<int> id(std::ssize(pts));
     std::ranges::iota(id, 0);
     std::ranges::stable_sort(id, [&](int x, int y) { return pts[x] < pts[y]; });
     id.erase(std::ranges::unique(id, [&](int x, int y) { return pts[x] == pts[y]; }).begin(), id.end());
-    // edge e goes from org[e] to org[e ^ 1]; nxt / prv: the next edge counterclockwise / clockwise
-    // around org[e]; deleted edges have org -1
+    // edge e: org[e] -> org[e ^ 1]; nxt / prv: next edge ccw / cw around org[e]; deleted: org -1
     std::vector<int> org, nxt, prv;
     auto make_edge = [&](int u, int v) {
         int e = std::ssize(org);
@@ -42,8 +38,7 @@ std::vector<std::pair<int, int>> delaunay_triangulation(const std::vector<Point<
     auto in_circle = [&](int a, int b, int c, int p) {
         return point_in_circumcircle(pts[a], pts[b], pts[c], pts[p]) < 0;
     };
-    // triangulates id[l..r]; returns the hull edge out of the leftmost point (counterclockwise) and
-    // the one out of the rightmost point (clockwise)
+    // returns {ccw hull edge out of the leftmost point, cw hull edge out of the rightmost point}
     auto solve = [&](this auto &&self, int l, int r) -> std::pair<int, int> {
         if (r - l == 1) {
             int a = make_edge(id[l], id[r]);
@@ -65,7 +60,7 @@ std::vector<std::pair<int, int>> delaunay_triangulation(const std::vector<Point<
         int mid = (l + r) / 2;
         auto [ldo, ldi] = self(l, mid);
         auto [rdi, rdo] = self(mid + 1, r);
-        // the lower common tangent
+        // lower common tangent
         while (true) {
             if (left_of(org[rdi], ldi)) ldi = lnext(ldi);
             else if (right_of(org[ldi], rdi)) rdi = rprev(rdi);
@@ -74,7 +69,6 @@ std::vector<std::pair<int, int>> delaunay_triangulation(const std::vector<Point<
         int base = connect(rdi ^ 1, ldi);
         if (org[ldi] == org[ldo]) ldo = base ^ 1;
         if (org[rdi] == org[rdo]) rdo = base;
-        // zip upwards, deleting the edges whose circumcircles contain the new candidate
         while (true) {
             int lc = rprev(base);
             bool lv = right_of(dest(lc), base);

@@ -5,15 +5,13 @@
 #include "Line.hpp"
 #include "PolarAngle.hpp"
 
-// whether the intersection of l1 and l2 is on the left of l0
 // l1 and l2 shouldn't be parallel
 template<typename F = void, GeoLine L0, GeoLine L1, GeoLine L2>
 bool line_contain(const L0 &l0, const L1 &l1, const L2 &l2, bool strict = true) {
     return intersection_side<F>(l1, l2, l0) >= int(strict);
 }
 
-// whether the intersection of the half-planes on the left of the lines is unbounded, assuming it is
-// not empty: the directions are within a closed half-circle, i.e. some gap between them is >= pi
+// assumes the intersection is not empty
 template<typename T, Bound C>
 bool half_plane_unbounded(const std::vector<Line<T, C>> &arr) {
     if (arr.empty()) return true;
@@ -25,14 +23,11 @@ bool half_plane_unbounded(const std::vector<Line<T, C>> &arr) {
         int s = sgn(cross(a, b));
         if (s < 0 || (s == 0 && sgn(dot(a, b)) < 0)) return true;
     }
-    // otherwise unbounded only if there is a single direction
+    // a single direction
     return same_direction(d[0], d.back());
 }
 
-// half-planes are on the left of the lines, arr shouldn't be empty
-// the result must be bounded (add a bounding box if needed), otherwise the output may be wrong
-// fewer than 3 lines in the output means the intersection is empty or has zero area
-// the bound C must include the bounding box, and 64C^4 must fit in __int128
+// arr shouldn't be empty; the result must be bounded (add a bounding box), and C must include it
 template<typename T, Bound C>
 std::vector<Line<T, C>> half_plane_intersection(std::vector<Line<T, C>> arr, bool need_sort = true) {
     using Ln = Line<T, C>;

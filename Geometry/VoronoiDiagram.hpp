@@ -5,9 +5,7 @@
 #include "HalfPlaneIntersection.hpp"
 #include "DelaunayTriangulation.hpp"
 
-// for each point, the bisectors with its Delaunay neighbours, with the point on the left, in doubled
-// coordinates (2x, 2y) to keep midpoints exact; their half-planes cut out the Voronoi cell
-// of equal points only the smallest index gets lines, as in delaunay_triangulation
+// in doubled coordinates (2x, 2y); of equal points only the smallest index gets lines
 template<typename T, Bound C>
 auto voronoi_bisectors(const std::vector<Point<T, C>> &pts) {
     // the points of the lines are within 4C
@@ -21,9 +19,6 @@ auto voronoi_bisectors(const std::vector<Point<T, C>> &pts) {
     return ls;
 }
 
-// the Voronoi cell of each point clipped to the box [lo.x, hi.x] x [lo.y, hi.y], as counterclockwise
-// vertices; equal points get the same cell, and a cell with zero area (e.g. of a point outside the
-// box) is empty
 template<typename F = void, typename T, Bound C>
 auto voronoi_cells(const std::vector<Point<T, C>> &pts, const Point<T, C> &lo, const Point<T, C> &hi) {
     using R = FloatOr<F, T>;

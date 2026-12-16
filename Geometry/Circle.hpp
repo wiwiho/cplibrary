@@ -4,14 +4,12 @@
 #include "Point.hpp"
 #include "Line.hpp"
 
-// C: |o.x|, |o.y|, r <= C
 template<typename T, Bound C = default_bound<T>>
 struct Circle {
     using Pt = Point<T, C>;
     using Ln = Line<T, C>;
     using value_type = T;
     static constexpr double bound = C.v;
-    // holds squared distances between points of bound C
     using Sq = Fit<T, 8 * bound * bound>;
 
     Pt o;
@@ -40,9 +38,6 @@ inline constexpr bool is_circle<Circle<T, C>> = true;
 template<typename O>
 concept GeoCircle = is_circle<O>;
 
-// Functions on several circles (or lines) first convert them with as_common<F>, as in Line.hpp.
-
-// 4: separated, 3: externally tangent, 2: intersecting, 1: internally tangent, 0: one contains the other
 // circles shouldn't be identical
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 int count_common_tangents(const C1 &x, const C2 &y) {
@@ -58,7 +53,6 @@ int count_common_tangents(const C1 &x, const C2 &y) {
     return 0;
 }
 
-// c1 in c2, non-strict
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 bool circle_in_circle(const C1 &x, const C2 &y) {
     auto [c1, c2] = as_common<F>(x, y);
@@ -67,7 +61,6 @@ bool circle_in_circle(const C1 &x, const C2 &y) {
     return count_common_tangents(c1, c2) == 0;
 }
 
-// -1: inside, 0: on, 1: outside
 template<typename F = void, GeoPoint Q, GeoCircle D>
 int point_to_circle(const Q &q, const D &d) {
     auto [p, c] = as_common<F>(q, d);
@@ -75,7 +68,6 @@ int point_to_circle(const Q &q, const D &d) {
     return sgn(dist2(c.o, p), Sq(c.r) * c.r);
 }
 
-// ordered from l.a to l.b, duplicated if tangent
 template<typename F = void, GeoCircle C, GeoLine L>
 auto circle_line_intersection(const C &c, const L &l) {
     using R = FloatOr<F, CommonValue<C, L>>;
@@ -86,7 +78,6 @@ auto circle_line_intersection(const C &c, const L &l) {
     return std::vector<Point<R>>{p - q, p + q};
 }
 
-// whether the segment intersects the boundary of the circle, exact
 template<typename F = void, GeoLine M, GeoCircle D>
 bool seg_circle_intersect(const M &m, const D &d) {
     auto [l, c] = as_common<F>(m, d);
@@ -103,7 +94,6 @@ bool seg_circle_intersect(const M &m, const D &d) {
 }
 
 // circles shouldn't be identical
-// first on the right of c1.o -> c2.o, second on the left, duplicated if tangent
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 auto circle_intersection(const C1 &c1, const C2 &c2) {
     using R = FloatOr<F, CommonValue<C1, C2>>;
@@ -118,8 +108,6 @@ auto circle_intersection(const C1 &c1, const C2 &c2) {
     return std::vector<Point<R>>{q1 - q2, q1 + q2};
 }
 
-// tangent points, first on the right of c.o -> p, second on the left
-// no tangent if p is on or inside the circle
 template<typename F = void, GeoPoint Q, GeoCircle D>
 auto point_circle_tangent(const Q &q, const D &dc) {
     using R = FloatOr<F, CommonValue<Q, D>>;
@@ -134,8 +122,6 @@ auto point_circle_tangent(const Q &q, const D &dc) {
 }
 
 // circles shouldn't be identical
-// each line goes from its tangent point on c1 to the one on c2; if the circles are internally
-// tangent, the single tangent goes from the touching point along rotate90(c2.o - c1.o)
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 auto external_tangent(const C1 &c1, const C2 &c2) {
     using R = FloatOr<F, CommonValue<C1, C2>>;
@@ -149,7 +135,7 @@ auto external_tangent(const C1 &c1, const C2 &c2) {
         res.emplace_back(d1.o - dr, d2.o - dr);
         return res;
     }
-    // the external center of similarity
+    // external center of similarity
     auto p = (d2.o * d1.r - d1.o * d2.r) / (d1.r - d2.r);
     if (type == 1) return std::vector{Line<R>(p, p + rotate90(d2.o - d1.o))};
     auto ps = point_circle_tangent(p, d1), qs = point_circle_tangent(p, d2);
@@ -157,8 +143,6 @@ auto external_tangent(const C1 &c1, const C2 &c2) {
         res.emplace_back(ps[i], qs[i]);
     return res;
 }
-// as external_tangent; if the circles are externally tangent, the single tangent goes from the
-// touching point along rotate90(c2.o - c1.o)
 template<typename F = void, GeoCircle C1, GeoCircle C2>
 auto internal_tangent(const C1 &c1, const C2 &c2) {
     using R = FloatOr<F, CommonValue<C1, C2>>;
@@ -166,7 +150,7 @@ auto internal_tangent(const C1 &c1, const C2 &c2) {
     std::vector<Line<R>> res;
     int type = count_common_tangents(c1, c2);
     if (type <= 2) return res;
-    // the internal center of similarity
+    // internal center of similarity
     auto p = (d1.o * d2.r + d2.o * d1.r) / (d1.r + d2.r);
     if (type == 3) return std::vector{Line<R>(p, p + rotate90(d2.o - d1.o))};
     auto ps = point_circle_tangent(p, d1), qs = point_circle_tangent(p, d2);
@@ -175,7 +159,6 @@ auto internal_tangent(const C1 &c1, const C2 &c2) {
     return res;
 }
 
-// signed area of the intersection of triangle (c.o, a, b) and the circle
 template<typename F = void, GeoCircle C, GeoPoint A, GeoPoint B>
 auto triangle_circle_intersection_area(const C &c, const A &a, const B &b) {
     using R = FloatOr<F, CommonValue<C, A, B>>;
@@ -197,7 +180,6 @@ auto triangle_circle_intersection_area(const C &c, const A &a, const B &b) {
     return cross(p1, p2) / 2;
 }
 
-// signed area of the intersection of the polygon and the circle, positive if counterclockwise
 template<typename F = void, typename T, Bound B, GeoCircle C>
 auto polygon_circle_intersection_area(const std::vector<Point<T, B>> &poly, const C &c) {
     using R = FloatOr<F, CommonValue<Point<T, B>, C>>;
@@ -217,7 +199,7 @@ auto circle_intersection_area(const C1 &c1, const C2 &c2) {
         return r * r * std::numbers::pi_v<R>;
     }
     R d = dist<R>(c1.o, c2.o);
-    // area of the part of circle r2 cut by the common chord
+    // the circular segment of circle r2 cut by the common chord
     auto segment = [&](R r1, R r2) {
         R alpha = std::acos(std::clamp((r2 * r2 + d * d - r1 * r1) / (2 * r2 * d), R(-1), R(1)));
         return r2 * r2 * (alpha - std::sin(alpha) * std::cos(alpha));

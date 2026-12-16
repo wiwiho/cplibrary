@@ -22,7 +22,6 @@ struct Line {
         return o << l.a << "--" << l.b;
     }
 
-    // b - a, with bound 2C
     auto direction() const { return b - a; }
 };
 
@@ -32,9 +31,6 @@ template<typename T, Bound C>
 inline constexpr bool is_line<Line<T, C>> = true;
 template<typename L>
 concept GeoLine = is_line<L>;
-
-// Functions on several lines (or circles) first convert them with as_common<F>: to the common type,
-// or to F if given, e.g. seg_intersect<double>(l1, l2).
 
 template<typename F = void, GeoLine L1, GeoLine L2>
 bool parallel(const L1 &x, const L2 &y) {
@@ -47,7 +43,6 @@ bool same_direction(const L1 &x, const L2 &y) {
     return same_direction(l1.direction(), l2.direction());
 }
 
-// 1: left, 0: on the line, -1: right
 template<GeoPoint P, GeoLine L>
 int side(const P &p, const L &l) { return ori(l.a, l.b, p); }
 
@@ -70,7 +65,7 @@ auto line_intersection(const L1 &l1, const L2 &l2) {
     auto d1 = l1.direction(), d2 = l2.direction();
     return Point<R>(l1.a) + Point<R>(d1) * (R(cross(l2.a, l2.b, l1.a)) / R(cross(d1, d2)));
 }
-// side of the intersection of l1 and l2 relative to l, exact; l1 and l2 must not be parallel
+// l1 and l2 must not be parallel
 template<typename F = void, GeoLine L1, GeoLine L2, GeoLine L3>
 int intersection_side(const L1 &x, const L2 &y, const L3 &z) {
     auto [l1, l2, l] = as_common<F>(x, y, z);
@@ -106,25 +101,22 @@ bool seg_intersect(const L1 &x, const L2 &y) {
                point_on_seg(l2.a, l1) || point_on_seg(l2.b, l1);
     return s1 * s2 <= 0 && side(l2.a, l1) * side(l2.b, l1) <= 0;
 }
-// a single crossing point that is not an endpoint
 template<typename F = void, GeoLine L1, GeoLine L2>
 bool seg_strictly_intersect(const L1 &x, const L2 &y) {
     auto [l1, l2] = as_common<F>(x, y);
     return side(l1.a, l2) * side(l1.b, l2) < 0 && side(l2.a, l1) * side(l2.b, l1) < 0;
 }
-// line l (l.a != l.b) and segment s
+// l: line (l.a != l.b), s: segment
 template<typename F = void, GeoLine L1, GeoLine L2>
 bool line_seg_intersect(const L1 &x, const L2 &y) {
     auto [l, s] = as_common<F>(x, y);
     return side(s.a, l) * side(s.b, l) <= 0;
 }
-// a single crossing point that is not an endpoint of s
 template<typename F = void, GeoLine L1, GeoLine L2>
 bool line_seg_strictly_intersect(const L1 &x, const L2 &y) {
     auto [l, s] = as_common<F>(x, y);
     return side(s.a, l) * side(s.b, l) < 0;
 }
-// rays from a towards b; parallel rays or meeting at a source don't count
 template<typename F = void, GeoLine L1, GeoLine L2>
 bool ray_intersect(const L1 &x, const L2 &y) {
     auto [l1, l2] = as_common<F>(x, y);
@@ -132,7 +124,6 @@ bool ray_intersect(const L1 &x, const L2 &y) {
     return s != 0 && side(l1.a, l2) == s && side(l2.a, l1) == -s;
 }
 
-// exact squared distances: Ratio for integers, the value type otherwise
 template<typename F = void, GeoPoint Q, GeoLine M>
 auto point_to_line_dist2(const Q &q, const M &m) {
     auto [p, l] = as_common<F>(q, m);

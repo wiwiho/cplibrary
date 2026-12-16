@@ -2,7 +2,6 @@
 
 #include "utils.hpp"
 
-// C: |x|, |y| <= C, which decides the types of exact products (ignored for non-integer T)
 template<typename T, Bound C = default_bound<T>>
 struct Point {
     using value_type = T;
@@ -12,7 +11,6 @@ struct Point {
     Point(): x(0), y(0) {}
     Point(T _x, T _y): x(_x), y(_y) {}
 
-    // implicit only if the bound does not shrink
     template<typename U, Bound D>
     explicit(geometry_range_check ? !(D.v <= C.v) : std::floating_point<U> && !std::floating_point<T>)
     Point(const Point<U, D> &p): x(static_cast<T>(p.x)), y(static_cast<T>(p.y)) {}
@@ -21,7 +19,6 @@ struct Point {
         return o << '(' << p.x << ',' << p.y << ')';
     }
 
-    // these keep the type, so the bound is not checked; like x *= v for numbers
     Point operator-() const { return Point(-x, -y); }
     Point &operator+=(const Point &p) { x += p.x, y += p.y; return *this; }
     Point &operator-=(const Point &p) { x -= p.x, y -= p.y; return *this; }
@@ -39,7 +36,6 @@ template<typename P>
 concept GeoPoint = is_point<P>;
 
 
-// the bound of a + b and a - b is the sum of the bounds
 template<GeoPoint P, GeoPoint Q>
 auto operator+(const P &a, const Q &b) {
     constexpr double B = P::bound + Q::bound;
@@ -56,8 +52,6 @@ auto operator-(const P &a, const Q &b) {
 template<typename V>
 concept GeoScalar = std::is_arithmetic_v<V> || ExactInt<V>;
 
-// p * v and p / v are computed in the common type R of the coordinates and v;
-// the bound is kept unchecked as *= does, unless integers turn into floating point
 template<GeoPoint P, GeoScalar V, typename R = std::common_type_t<typename P::value_type, V>>
 using ScaledPoint = Point<R, ExactInt<R> || std::same_as<R, typename P::value_type> ? P::bound : default_bound<R>>;
 
@@ -96,7 +90,6 @@ auto cross(const P &a, const Q &b) {
     using R = Fit<CommonValue<P, Q>, 2 * P::bound * Q::bound>;
     return R(a.x) * R(b.y) - R(a.y) * R(b.x);
 }
-// (a - o) and (b - o)
 template<GeoPoint O, GeoPoint P, GeoPoint Q>
 auto dot(const O &o, const P &a, const Q &b) { return dot(a - o, b - o); }
 template<GeoPoint O, GeoPoint P, GeoPoint Q>
@@ -144,7 +137,6 @@ auto angle(const P &p) {
     return std::atan2(R(p.y), R(p.x));
 }
 
-// whether o -> p is in the angle swept counterclockwise from o -> a to o -> b
 template<GeoPoint O, GeoPoint A, GeoPoint B, GeoPoint P>
 bool between_angle(const O &o, const A &a, const B &b, const P &p, bool strict) {
     auto in = [&](const auto &u, const auto &v, int s) { return ori(o, u, p) >= s && ori(o, p, v) >= s; };

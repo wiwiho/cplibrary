@@ -2,8 +2,6 @@
 
 #include "Point.hpp"
 
-// indices of the hull counterclockwise from the smallest point
-// strict: drop points in the middle of hull edges
 template<typename T, Bound C>
 std::vector<int> get_convex_hull(const std::vector<Point<T, C>> &pts, bool strict = true, bool sort_and_unique = true) {
     std::vector<int> id(std::ssize(pts));
