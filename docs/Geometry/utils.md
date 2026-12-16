@@ -43,7 +43,7 @@ using FloatOr = std::conditional_t<std::is_void_v<F>, DefaultFloat<T>, F>;
 `DefaultFloat<T>` is the floating-point type of non-exact results: `T` itself if it is a floating-point type, otherwise `double`. Functions with a template parameter `F = void` use `FloatOr<F, T>`, i.e. `F` if given, otherwise `DefaultFloat<T>`.
 :::
 
-:::type{name="geo_eps<F>" pattern="inline F geo_eps"}
+:::variable{name="geo_eps<F>"}
 
 ```cpp
 template<std::floating_point F>
@@ -90,7 +90,7 @@ struct Bound {
 The type of the bound parameter of `Point`, `Line` and `Circle`. It accepts any number, so `Point<int, 1e6>`, `Point<int, 1000000>` and `Point<int, 1'000'000LL>` are the same type.
 :::
 
-:::type{name="default_bound<T>" pattern="inline constexpr double default_bound"}
+:::variable{name="default_bound<T>"}
 
 ```cpp
 template<typename T>
