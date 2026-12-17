@@ -16,7 +16,7 @@ int rnd(int l, int r) { return std::uniform_int_distribution<int>(l, r)(rng); }
 std::vector<Pt> random_convex(int n, int m) {
     std::vector<Pt> pts(n);
     for (auto &p : pts) p = Pt(rnd(-m, m), rnd(-m, m));
-    return get_convex_hull(pts) | index_into(pts) | to_vector;
+    return get_convex_hull(pts) | vw::index_into(pts) | vw::to_vector;
 }
 
 int main() {
@@ -73,7 +73,7 @@ int main() {
         std::vector<decltype(poly[0] + other[0])> all;
         for (auto &u : poly)
             for (auto &v : other) all.emplace_back(u + v);
-        assert(sum == (get_convex_hull(all) | index_into(all) | to_vector));
+        assert(sum == (get_convex_hull(all) | vw::index_into(all) | vw::to_vector));
     }
 
     // near the bound of Point<int>

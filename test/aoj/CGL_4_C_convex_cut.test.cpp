@@ -18,7 +18,7 @@ int main() {
     std::vector<Pt> poly(n);
     for (auto &[x, y] : poly) std::cin >> x >> y;
     // the input may have collinear vertices
-    poly = get_convex_hull(poly) | index_into(poly) | to_vector;
+    poly = get_convex_hull(poly) | vw::index_into(poly) | vw::to_vector;
     n = std::ssize(poly);
     int q;
     std::cin >> q;

@@ -89,7 +89,7 @@ int main() {
     std::vector<Point<int>> hull(n);
     for (auto &p : hull) std::cin >> p.x >> p.y;
 
-    hull = get_convex_hull(hull) | index_into(hull) | to_vector;
+    hull = get_convex_hull(hull) | vw::index_into(hull) | vw::to_vector;
 
     std::cout << std::fixed << std::setprecision(20) << solve(A, B, hull) << "\n";
 }

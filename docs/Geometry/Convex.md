@@ -5,7 +5,7 @@ documentation_of: ../../Geometry/Convex.hpp
 
 Queries on a convex polygon in $O(\log n)$: point containment, extreme vertices, tangents from a point and intersection with a line, and the Minkowski sum of two convex polygons. The queries use [cyclic_bitonic_search](Misc/CyclicBitonicSearch.hpp).
 
-A convex polygon is a `std::vector<Point<T, C>>` in counterclockwise order without collinear vertices, as [get_convex_hull](ConvexHull.hpp) returns it: `get_convex_hull(pts) | index_into(pts) | to_vector` with [Views](Misc/Views.hpp). Query points, directions and lines may be of other types than the vertices.
+A convex polygon is a `std::vector<Point<T, C>>` in counterclockwise order without collinear vertices, as [get_convex_hull](ConvexHull.hpp) returns it: `get_convex_hull(pts) | vw::index_into(pts) | vw::to_vector` with [Views](Misc/Views.hpp). Query points, directions and lines may be of other types than the vertices.
 
 :::function[$O(\log n)$]{name="point_to_convex"}
 
@@ -73,7 +73,7 @@ $\{p + q \mid p \in a, q \in b\}$ as a convex polygon, counterclockwise from its
 ```cpp
 using Pt = Point<int>;
 std::vector<Pt> pts{ {0, 0}, {4, 0}, {4, 4}, {0, 4}, {2, 2}, {2, 0} };
-auto hull = get_convex_hull(pts) | index_into(pts) | to_vector;   // (0, 0), (4, 0), (4, 4), (0, 4)
+auto hull = get_convex_hull(pts) | vw::index_into(pts) | vw::to_vector;   // (0, 0), (4, 0), (4, 4), (0, 4)
 int a = point_to_convex(Pt(1, 3), hull);   // -1
 int b = point_to_convex(Pt(2, 0), hull);   // 0
 int c = point_to_convex(Pt(5, 1), hull);   // 1
@@ -112,6 +112,6 @@ auto s = minkowski_sum(sq, tri);   // (0, 0), (3, 0), (3, 1), (1, 3), (0, 3)
 // a - b: the sum with the reflection of b, which must start from its smallest point again
 std::vector<Pt> neg;
 for (auto p : tri) neg.emplace_back(-p);
-neg = get_convex_hull(neg) | index_into(neg) | to_vector;
+neg = get_convex_hull(neg) | vw::index_into(neg) | vw::to_vector;
 auto diff = minkowski_sum(sq, neg);   // the vectors p - q for p in sq, q in tri
 ```

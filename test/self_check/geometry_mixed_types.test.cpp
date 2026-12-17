@@ -130,7 +130,7 @@ int main() {
         // polygons with query points of other types
         std::vector<Pi> pts(rnd(1, 8));
         for (auto &q : pts) q = rp();
-        auto hull = get_convex_hull(pts) | index_into(pts) | to_vector;
+        auto hull = get_convex_hull(pts) | vw::index_into(pts) | vw::to_vector;
         assert(point_to_polygon(pd, pts) == point_to_polygon(p, pts));
         if (int i = rnd(0, std::ssize(hull) - 1); std::ssize(hull) >= 3 && p != hull[i])
             assert(vertex_ray_inside(hull, i, pl, true) == vertex_ray_inside(hull, i, p, true));
