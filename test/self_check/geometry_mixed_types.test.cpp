@@ -11,6 +11,7 @@
 #include "Geometry/Convex.hpp"
 #include "Geometry/ConvexHull.hpp"
 #include "Geometry/HalfPlaneIntersection.hpp"
+#include "Geometry/ClosedHalfPlaneIntersection.hpp"
 #include "Misc/Views.hpp"
 
 std::mt19937 rng(7122);
@@ -104,6 +105,9 @@ int main() {
                     assert(intersection_side(l1, m2, Ld(l3)) == intersection_side(l1, l2, l3));
                     assert(intersection_side<double>(l1, l2, l3) == intersection_side(l1, l2, l3));
                     assert(line_contain(l3, Ll(l1), l2) == line_contain(l3, l1, l2));
+                    assert(intersection_side_relaxed(l1, m2, Ld(l3)) == intersection_side_relaxed(l1, l2, l3));
+                    assert(intersection_side_relaxed<double>(l1, l2, l3) == intersection_side_relaxed(l1, l2, l3));
+                    assert(intersection_side_relaxed(Ll(l1), l2, l3) == intersection_side_relaxed(l1, l2, l3));
                 }
             }
         }

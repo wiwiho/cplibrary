@@ -23,6 +23,9 @@ It also works with floating-point coordinates, with the tolerance `geo_eps`.
 > [!WARNING]
 > The intersection must be bounded, or the result may be wrong. Add the four sides of a bounding box that is large enough.
 
+> [!TIP]
+> To tell an empty intersection from a point or a segment, or to avoid the box, use [closed_half_plane_intersection](ClosedHalfPlaneIntersection.hpp).
+
 :::
 
 :::function[$O(n \log n)$]{name="half_plane_unbounded"}
