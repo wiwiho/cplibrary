@@ -3,27 +3,91 @@ title: Min Cost Max Flow
 documentation_of: ../../Flow/MCMF.hpp
 ---
 
-Successive shortest paths, with Dijkstra on potentials or with SPFA.
+Minimum cost flow by successive shortest paths, with Dijkstra on potentials or with SPFA. The residual network and the graph of the flow are given by the functions in [FlowNetwork](FlowNetwork.hpp).
+
+::::struct{name="MCMF<Cap, Cost>"}
 
 ```cpp
 template<typename Cap, typename Cost>
 struct MCMF;
 ```
 
-* Negative costs are allowed, but the residual network must not have negative cycles (use `MinCostCirculation` otherwise).
-* Edges can be added after `min_cost_flow`, and calling it again continues from the current flow, as long as the residual network still has no negative cycles.
-* With Dijkstra, potentials are recomputed automatically when an edge with a negative reduced cost is added. SPFA needs no potentials and is sometimes faster in practice.
+Vertices are $0, \dots, n - 1$. Edges can be added after `min_cost_flow`, and calling it again continues from the current flow.
 
-## Members
+> [!WARNING]
+> Negative costs are allowed, but the residual network must not have negative cycles whenever `min_cost_flow` is called, also after adding edges to a network with flow. Otherwise it may not terminate. Use [MinCostCirculation](MinCostCirculation.hpp) for networks with negative cycles.
 
-| Member | Description |
-|---|---|
-| `MCMF(int n, bool use_spfa = false)` | |
-| `INF` | `std::numeric_limits<Cap>::max() / 4`, for infinite capacities in models |
-| `add_edge(u, v, cap, cost)` | returns the edge id |
-| `min_cost_flow(s, t, limit = max, only_negative = false)` | the additional `{flow, cost}`: the min cost flow of value at most `limit`. With `only_negative`, it stops once the cheapest path costs $\ge 0$, i.e. it finds the min cost flow of any value |
-| `flow(id)`, `edge(id)`, `pop_edge()` | as in [Dinic](Dinic.hpp.html) |
-| `g`, `pos` | see [FlowNetwork](FlowNetwork.hpp.html) |
+- `typename Cap`: the type of capacities and flows.
+- `typename Cost`: the type of costs. The total cost must fit in it, not only the cost of an edge.
+- `Cap INF`: `std::numeric_limits<Cap>::max() / 4`, for infinite capacities in models. A few of them can be added together without overflow.
+- `int n`: the number of vertices.
+- `bool use_spfa`: whether SPFA is used instead of Dijkstra.
+- `std::vector<std::vector<Edge>> g`: the edges from each vertex, including the reverse ones. An `Edge` is `{to, rev, cap, flow, cost}`, see [FlowNetwork](FlowNetwork.hpp).
+- `std::vector<std::pair<int, int>> pos`: the edge with id `id` is `g[u][i]`, where `(u, i) = pos[id]`.
+
+:::function[$O(n)$]{name="MCMF" pattern="explicit MCMF\("}
+
+```cpp
+explicit MCMF(int n, bool use_spfa = false);
+```
+
+A network with $n$ vertices and no edges.
+
+- `use_spfa`: finds the shortest paths with SPFA, which needs no potentials and is sometimes faster in practice, instead of Dijkstra.
+:::
+
+:::function[$O(1)$]{name="add_edge"}
+
+```cpp
+int add_edge(int u, int v, Cap cap, Cost cost);
+```
+
+Adds an edge $u \to v$ and returns its id. Ids are $0, 1, 2, \dots$ in the order of the calls.
+
+- `cap`: the capacity.
+- `cost`: the cost of each unit of flow, possibly negative.
+:::
+
+:::function[$O(K E \log V)$]{name="min_cost_flow"}
+
+```cpp
+std::pair<Cap, Cost> min_cost_flow(int s, int t, Cap limit = std::numeric_limits<Cap>::max(),
+                                   bool only_negative = false);
+```
+
+Augments the current flow from $s$ to $t$ along the cheapest paths, and returns the additional `{flow, cost}`. By default this is the minimum cost among maximum flows. Requires $s \ne t$.
+
+- `limit`: the maximum amount of flow to add. The result has the minimum cost among flows of its value, which is less than `limit` only if the network cannot carry more.
+- `only_negative`: stops once the cheapest path costs $\ge 0$, i.e. finds the minimum cost among flows of any value up to `limit`.
+
+$K$ is the number of augmenting paths, at most the amount of flow added. With SPFA, a path takes $O(VE)$ in the worst case instead of $O(E \log V)$. With Dijkstra, a call after adding an edge of negative reduced cost, e.g. the first call when there are negative costs, runs SPFA once to recompute the potentials.
+:::
+
+:::function[$O(1)$]{name="flow, edge"}
+
+```cpp
+Cap flow(int id) const;
+Edge &edge(int id);
+const Edge &edge(int id) const;
+```
+
+The flow on an edge, and the edge itself.
+
+> [!WARNING]
+> The reference returned by `edge` is invalidated by `add_edge`.
+
+:::
+
+:::function[$O(1)$]{name="pop_edge"}
+
+```cpp
+void pop_edge();
+```
+
+Removes the last added edge. Its flow is not undone, so if it has any, the rest is no longer a flow between the same vertices.
+:::
+
+::::
 
 ## Examples
 

@@ -3,29 +3,93 @@ title: Dinic
 documentation_of: ../../Flow/Dinic.hpp
 ---
 
-Maximum flow.
+Maximum flow by Dinic's algorithm. A minimum cut, the residual network and the graph of the flow are given by the functions in [FlowNetwork](FlowNetwork.hpp).
+
+::::struct{name="Dinic<Cap>"}
 
 ```cpp
 template<typename Cap>
 struct Dinic;
 ```
 
-* $O(V^2 E)$; with unit capacities $O(\min(V^{2/3}, E^{1/2}) E)$; bipartite matching $O(\sqrt{V} E)$.
-* Edges can be added after `max_flow`, and calling it again continues from the current flow, so incremental problems have the right complexity.
+Vertices are $0, \dots, n - 1$. Edges can be added after `max_flow`, and calling it again continues from the current flow.
 
-## Members
+- `typename Cap`: the type of capacities and flows. The value of the flow must fit in it too.
+- `Cap INF`: `std::numeric_limits<Cap>::max() / 4`, for infinite capacities in models. A few of them can be added together without overflow.
+- `int n`: the number of vertices.
+- `std::vector<std::vector<Edge>> g`: the edges from each vertex, including the reverse ones. An `Edge` is `{to, rev, cap, flow}`, see [FlowNetwork](FlowNetwork.hpp).
+- `std::vector<std::pair<int, int>> pos`: the edge with id `id` is `g[u][i]`, where `(u, i) = pos[id]`.
 
-| Member | Description |
-|---|---|
-| `Dinic(int n)` | |
-| `INF` | `std::numeric_limits<Cap>::max() / 4`, for infinite capacities in models |
-| `add_edge(u, v, cap, rcap = 0)` | adds $u \to v$ with capacity `cap` and $v \to u$ with `rcap` (`cap` for an undirected edge), returns the edge id |
-| `max_flow(s, t, limit = max)` | the additional flow from $s$ to $t$, at most `limit` |
-| `flow(id)` | the flow on an edge, negative if it goes from $v$ to $u$ |
-| `edge(id)` | the edge `{to, rev, cap, flow}` |
-| `pop_edge()` | removes the last added edge, its flow is not undone |
-| `reset()` | sets all flows to $0$ |
-| `g`, `pos` | see [FlowNetwork](FlowNetwork.hpp.html), which also has `min_cut`, `residual_graph` and `flow_graph` |
+:::function[$O(n)$]{name="Dinic" pattern="explicit Dinic\("}
+
+```cpp
+explicit Dinic(int n);
+```
+
+A network with $n$ vertices and no edges.
+:::
+
+:::function[$O(1)$]{name="add_edge"}
+
+```cpp
+int add_edge(int u, int v, Cap cap, Cap rcap = 0);
+```
+
+Adds an edge $u \to v$ and returns its id. Ids are $0, 1, 2, \dots$ in the order of the calls.
+
+- `cap`: the capacity of $u \to v$.
+- `rcap`: the capacity of $v \to u$. Use `rcap = cap` for an undirected edge.
+:::
+
+:::function[$O(V^2 E)$]{name="max_flow"}
+
+```cpp
+Cap max_flow(int s, int t, Cap limit = std::numeric_limits<Cap>::max());
+```
+
+Augments the current flow from $s$ to $t$ as much as possible, but by at most `limit`, and returns the amount added. Requires $s \ne t$.
+
+It takes $O(\min(V^{2/3}, E^{1/2}) E)$ with unit capacities, and $O(\sqrt{V} E)$ for bipartite matching.
+
+> [!NOTE]
+> The result does not include the flow of earlier calls. After adding edges, add the results up; for an independent flow, e.g. with other $s$ and $t$, call `reset` first.
+
+:::
+
+:::function[$O(1)$]{name="flow, edge"}
+
+```cpp
+Cap flow(int id) const;
+Edge &edge(int id);
+const Edge &edge(int id) const;
+```
+
+The flow on an edge, and the edge itself. The flow is negative if it goes from $v$ to $u$, which needs `rcap > 0`.
+
+> [!WARNING]
+> The reference returned by `edge` is invalidated by `add_edge`.
+
+:::
+
+:::function[$O(1)$]{name="pop_edge"}
+
+```cpp
+void pop_edge();
+```
+
+Removes the last added edge. Its flow is not undone, so if it has any, the rest is no longer a flow between the same vertices.
+:::
+
+:::function[$O(V + E)$]{name="reset"}
+
+```cpp
+void reset();
+```
+
+Sets all flows to $0$ and keeps the edges.
+:::
+
+::::
 
 ## Examples
 
@@ -37,7 +101,7 @@ std::vector<std::pair<int, int>> es{ {0, 0}, {0, 1}, {1, 0}, {2, 2} };
 int s = l + r, t = s + 1;
 Dinic<int> d(l + r + 2);
 std::vector<int> id;
-for (auto [a, b] : es) id.push_back(d.add_edge(a, l + b, 1));
+for (auto [a, b] : es) id.emplace_back(d.add_edge(a, l + b, 1));
 for (int i = 0; i < l; i++) d.add_edge(s, i, 1);
 for (int i = 0; i < r; i++) d.add_edge(l + i, t, 1);
 int k = d.max_flow(s, t);

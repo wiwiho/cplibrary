@@ -3,16 +3,28 @@ title: Gomory-Hu Tree
 documentation_of: ../../Flow/GomoryHu.hpp
 ---
 
+The Gomory-Hu tree (cut tree) of an undirected graph, which represents a minimum cut between every pair of vertices.
+
+:::function[$n - 1$ max flows $+\ O(n^2)$]{name="gomory_hu"}
+
 ```cpp
 template<typename Cap>
 Graph<false, Cap> gomory_hu(const Graph<false, Cap> &g);
 ```
 
-* For an undirected graph, returns a Gomory-Hu tree (cut tree) on the same vertices: removing a tree edge $(u, v, c)$ leaves the two sides of a minimum cut between $u$ and $v$, whose capacity is $c$.
-* Hence the minimum cut between any $u$ and $v$ is the minimum weight on the tree path between them, and removing an edge with that weight on the path gives the cut itself.
-* Edge $i - 1$ is $(i, p, c)$ for $i = 1, \dots, n - 1$, where $p$ is the parent of $i$ when the tree is rooted at $0$. $p < i$ does not hold in general.
-* The graph may be disconnected; components are joined by edges of weight $0$.
-* $n - 1$ max flows (Gusfield's cut tree algorithm), plus $O(n^2)$.
+Returns a tree on the same vertices. Removing a tree edge $(u, v, c)$ leaves the two sides of a minimum cut between $u$ and $v$, whose capacity is $c$. Hence for any $u$ and $v$:
+
+- the capacity of a minimum cut between them is the minimum weight on the tree path between them;
+- removing an edge with that weight on the path gives the two sides of such a cut.
+
+It uses Gusfield's algorithm with [Dinic](Dinic.hpp).
+
+* `g`: an undirected [Graph](Graph/Graph.hpp) with nonnegative weights as capacities. It may be disconnected; its components are joined by edges of weight $0$.
+
+> [!NOTE]
+> Edge $i - 1$ of the result is $(i, p, c)$ for $i = 1, \dots, n - 1$, where $p$ is the parent of $i$ when the tree is rooted at $0$. $p < i$ does not hold in general, so do not process the vertices in the order of their indices as if parents came first; use the `order` of a [RootedTree](Graph/RootedTree.hpp).
+
+:::
 
 ## Examples
 
