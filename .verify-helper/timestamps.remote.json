@@ -116,6 +116,7 @@
 "test/self_check/offset_vector.test.cpp": "2026-12-18 00:22:45 +0800",
 "test/self_check/polar_angle.test.cpp": "2026-12-16 19:28:13 +0800",
 "test/self_check/polygon.test.cpp": "2026-12-16 19:28:13 +0800",
+"test/self_check/rounding.test.cpp": "2026-12-30 20:36:51 +0800",
 "test/self_check/suffix_automaton.test.cpp": "2026-12-06 02:45:00 +0800",
 "test/self_check/views.test.cpp": "2026-12-18 00:22:42 +0800"
 }
